@@ -81,7 +81,7 @@ html {
 /* --- Hero Section Full Screen --- */
 .hero-fullscreen {
   min-height: 100vh;
-  margin-top: -2.5rem;
+  margin-top: -3rem;
   display: flex;
   align-items: center;
   justify-content: center;
