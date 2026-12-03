@@ -282,7 +282,7 @@ stage: "{row['stadium']}"
 
 {opis_pelny}
 {zespol_html}
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 {zakres_html}
 {gallery_html}
@@ -347,6 +347,68 @@ def define_env(env):
         # Sortuj po roku realizacji (malejąco - najnowsze pierwsze)
         projects.sort(key=lambda p: int(p.get('realizacja', 0) or 0), reverse=True)
         return projects
+
+    @env.macro
+    def hero_slider():
+        """Generuj slider hero ze zdjęciami WSZYSTKICH projektów, losowa kolejność, Rossmann pierwszy"""
+        import random
+
+        csv_path = Path(env.project_dir) / "docs" / "projekty.csv"
+        slider_projects = []
+        rossmann_project = None
+
+        if csv_path.exists():
+            with open(csv_path, encoding='utf-8-sig') as f:
+                reader = csv.DictReader(f, delimiter=';')
+                for row in reader:
+                    link = row['link'].strip('/')
+                    slug = link.replace('portfolio/', '')
+                    _, hero = _pobierz_obrazki(img_portfolio_dir, slug, kompresuj=False)
+                    if hero:
+                        row['hero_img'] = f"img/portfolio/{slug}/{hero.name}"
+                        row['slug'] = slug
+                        # Sprawdź czy to Rossmann
+                        if 'rossmann' in slug.lower():
+                            rossmann_project = row
+                        else:
+                            slider_projects.append(row)
+
+        # Losowa kolejność
+        random.shuffle(slider_projects)
+
+        # Rossmann na początek (preload)
+        if rossmann_project:
+            slider_projects.insert(0, rossmann_project)
+
+        if not slider_projects:
+            return ''
+
+        # Generuj HTML slajdów
+        slides_html = '  <!-- Slider zdjęć w tle -->\n  <div class="hero-slider">\n'
+        for i, p in enumerate(slider_projects):
+            active = ' active' if i == 0 else ''
+            slides_html += f'    <div class="hero-slide{active}" style="background-image: url(\'{p["hero_img"]}\')"></div>\n'
+        slides_html += '  </div>\n'
+
+        # Generuj HTML podpisów
+        captions_html = '  <!-- Podpisy slajdów -->\n  <div class="hero-captions">\n'
+        for i, p in enumerate(slider_projects):
+            active = ' active' if i == 0 else ''
+            nazwa = p.get('nazwa', '')
+            typ = p.get('typ', '')
+            lokalizacja = p.get('lokalizacja', '')
+            powierzchnia = p.get('powierzchnia', '')
+            stadium = p.get('stadium', '')
+            # Buduj drugą linię: typ · lokalizacja · powierzchnia · stadium
+            details = ' · '.join(filter(None, [typ, lokalizacja, powierzchnia, stadium]))
+            captions_html += f'''    <div class="hero-caption{active}">
+      <span class="caption-title">{nazwa}</span>
+      <span class="caption-subtitle">{details}</span>
+    </div>
+'''
+        captions_html += '  </div>'
+
+        return slides_html + '\n' + captions_html
 
     @env.macro
     def portfolio_karty():

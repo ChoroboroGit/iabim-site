@@ -29,6 +29,7 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js
   - js/lightbox.js?v=5
   - js/wiedza-filter.js
+  - js/slider.js
   - https://unpkg.com/mermaid@10/dist/mermaid.min.js
   - js/mermaid-init.js
 

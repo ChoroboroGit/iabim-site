@@ -9,7 +9,7 @@ hide:
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "IABIM - Industry Architecture BIM",
+  "name": "IABIM",
   "description": "Dokumentacja BIM dla przemysłu – Revit, IFC, ISO 19650, automatyzacja Python/pyRevit",
   "url": "https://iabim.eu",
   "logo": "https://iabim.eu/img/logo.png",
@@ -21,14 +21,17 @@ hide:
     "addressCountry": "PL"
   },
   "telephone": "+48785195173",
-  "email": "piotrekchoromanski@gmail.com",
+  "email": "biuro@iambim.eu",
   "areaServed": "PL",
   "serviceType": ["Projektowanie BIM", "Dokumentacja BIM", "Koordynacja międzybranżowa", "Automatyzacja Revit"]
 }
 </script>
 
-<!-- Hero Section - Full Screen -->
+<!-- Hero Section - Full Screen with Slider -->
 <div class="hero-fullscreen">
+{{ hero_slider() }}
+
+  <!-- Treść hero -->
   <div class="hero-content">
     <h1 class="hero-title"><span class="accent">iABIM</span> — Industry Architecture</h1>
     <div class="hero-taglines">
@@ -204,12 +207,14 @@ hide:
   <div class="onas-zespol-grid">
     <div class="onas-osoba">
       <h4>Piotr Choromański</h4>
-      <p class="rola">Architekt / BIM Lead</p>
+      <p class="rola">Architekt / BIM Lead / Script Specialist</p>
+      <p class="rola">email / p.choromanski@iabim.eu</p>
       <p>Specjalizuje się w dokumentacji architektonicznej oraz wdrażaniu standardów BIM.</p>
     </div>
     <div class="onas-osoba">
       <h4>Małgorzata Choromańska</h4>
       <p class="rola">Idea / Concept / Script Specialist</p>
+      <p class="rola">email / m.choromanska@iabim.eu</p>
       <p>Tworzy wizję firmy i narzędzia automatyzujące pracę w Revit i pyRevit.</p>
     </div>
   </div>
@@ -219,7 +224,7 @@ hide:
   <div class="onas-kontakt-blok">
     <h4>DANE ADRESOWE</h4>
     <p>ul. Stelmachów 58b/3<br>31-234 Kraków</p>
-    <p><a href="mailto:piotrekchoromanski@gmail.com">piotrekchoromanski@gmail.com</a><br>
+    <p><a href="mailto:biuro@iabim.eu">biuro@iabim.eu</a><br>
     <a href="tel:+48785195173">+48 785 195 173</a></p>
   </div>
   <div class="onas-kontakt-blok">
