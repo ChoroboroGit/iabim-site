@@ -58,7 +58,9 @@
 
 /**
  * Page Transitions - płynne przejścia między stronami
+ * TYMCZASOWO WYŁĄCZONE - test slidera
  */
+/*
 (function() {
   'use strict';
 
@@ -87,3 +89,4 @@
     });
   });
 })();
+*/
