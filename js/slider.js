@@ -55,3 +55,35 @@
     });
   });
 })();
+
+/**
+ * Page Transitions - płynne przejścia między stronami
+ */
+(function() {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Przechwytuj kliknięcia w linki wewnętrzne
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a');
+
+      // Sprawdź czy to link wewnętrzny
+      if (!link) return;
+      if (link.hostname !== window.location.hostname) return;
+      if (link.hash && link.pathname === window.location.pathname) return; // anchor na tej samej stronie
+      if (link.target === '_blank') return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // modifier keys
+
+      e.preventDefault();
+      const href = link.href;
+
+      // Dodaj klasę fade-out
+      document.body.classList.add('page-leaving');
+
+      // Poczekaj na animację i przejdź
+      setTimeout(function() {
+        window.location.href = href;
+      }, 300);
+    });
+  });
+})();
