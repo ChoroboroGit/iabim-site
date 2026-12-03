@@ -412,9 +412,10 @@ def define_env(env):
 
     @env.macro
     def portfolio_karty():
-        """Generuj karty portfolio jako HTML"""
+        """Generuj karty portfolio jako HTML - wszystkie projekty od razu"""
         projects = projekty()
-        html = '<div class="portfolio-preview" id="portfolio-grid">\n'
+        # Klasa 'expanded' - wszystkie projekty widoczne od razu
+        html = '<div class="portfolio-preview expanded" id="portfolio-grid">\n'
 
         for p in projects:
             link = p['link'].replace('portfolio/', '')
@@ -432,14 +433,6 @@ def define_env(env):
 '''
 
         html += '</div>\n'
-
-        # Dodaj przycisk "Pokaż więcej" jeśli więcej niż 8 projektów
-        if len(projects) > 8:
-            html += '''
-<div class="portfolio-toggle">
-  <button class="kategoria-link wiedza-back" onclick="document.getElementById('portfolio-grid').classList.add('expanded'); this.style.display='none';">Pokaż więcej</button>
-</div>
-'''
         return html
 
     @env.macro

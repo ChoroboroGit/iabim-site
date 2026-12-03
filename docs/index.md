@@ -27,6 +27,9 @@ hide:
 }
 </script>
 
+<!-- Preload pierwszego zdjęcia slidera -->
+<link rel="preload" as="image" href="img/portfolio/rossmann/00.jpg">
+
 <!-- Hero Section - Full Screen with Slider -->
 <div class="hero-fullscreen">
 {{ hero_slider() }}
@@ -41,7 +44,7 @@ hide:
     </div>
     <div class="hero-buttons">
       <a href="#oferta" class="btn btn-primary">Oferta</a>
-      <a href="#portfolio" class="btn btn-secondary">Portfolio</a>
+      <a href="portfolio/" class="btn btn-secondary">Portfolio</a>
       <a href="#wiedza" class="btn btn-secondary">Wiedza</a>
       <a href="#onas" class="btn btn-secondary">O nas</a>
     </div>
