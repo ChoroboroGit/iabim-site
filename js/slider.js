@@ -16,7 +16,7 @@
 
     let currentIndex = 0;
     const slideCount = slides.length;
-    const displayTime = 8000; // 8 sekund wyświetlania
+    const displayTime = 10000; // 10 sekund wyświetlania
 
     // Funkcja zmiany slajdu
     function nextSlide() {

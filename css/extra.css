@@ -134,14 +134,19 @@ html {
 }
 
 .hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   opacity: 0;
-  transition: opacity 4s ease-in-out;
-  display: none;
+  visibility: hidden;
+  transition: opacity 4s ease-in-out, visibility 0s linear 4s;
 }
 
 .hero-caption.active {
   opacity: 1;
-  display: block;
+  visibility: visible;
+  transition: opacity 4s ease-in-out, visibility 0s linear 0s;
 }
 
 .hero-caption .caption-title {
@@ -151,15 +156,14 @@ html {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4rem;
 }
 
 .hero-caption .caption-subtitle {
   display: block;
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -177,7 +181,7 @@ html {
     font-size: 0.75rem;
   }
   .hero-caption .caption-subtitle {
-    font-size: 0.6rem;
+    font-size: 0.55rem;
   }
 }
 
