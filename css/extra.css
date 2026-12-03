@@ -98,7 +98,7 @@ html {
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 2s ease-in-out;
+  transition: opacity 4s ease-in-out;
 }
 
 .hero-slide::after {
@@ -135,7 +135,7 @@ html {
 
 .hero-caption {
   opacity: 0;
-  transition: opacity 2s ease-in-out;
+  transition: opacity 4s ease-in-out;
   display: none;
 }
 
