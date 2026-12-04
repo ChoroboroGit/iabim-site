@@ -46,8 +46,8 @@ function initPortfolioFilter() {
       buttons.forEach(b => b.classList.remove('active'));
       this.classList.add('active');
 
-      // Przy filtrowaniu wyłącz limit nth-child
-      grid.classList.toggle('expanded', filter !== 'all');
+      // Zawsze pokazuj wszystkie karty (expanded)
+      grid.classList.add('expanded');
 
       // Filtruj karty
       cards.forEach(card => {
@@ -61,27 +61,17 @@ function initPortfolioFilter() {
   });
 }
 
-// Uruchom przy pierwszym załadowaniu
-document.addEventListener('DOMContentLoaded', function() {
-  initWiedzaFilter();
-  initPortfolioFilter();
-});
-
-// Uruchom przy nawigacji instant (MkDocs Material)
-document.addEventListener('DOMContentSwitch', function() {
-  initWiedzaFilter();
-  initPortfolioFilter();
-});
-
-// Fallback - obserwuj zmiany w DOM
-if (typeof MutationObserver !== 'undefined') {
-  const observer = new MutationObserver(function(mutations) {
-    if (document.getElementById('kategorie-filter')) {
-      initWiedzaFilter();
-    }
-    if (document.querySelector('.portfolio-filter')) {
-      initPortfolioFilter();
-    }
+// Inicjalizacja: obsługa navigation.instant
+if (typeof document$ !== 'undefined') {
+  // Material for MkDocs - subscribe do zmian strony
+  document$.subscribe(function() {
+    initWiedzaFilter();
+    initPortfolioFilter();
   });
-  observer.observe(document.body, { childList: true, subtree: true });
+} else {
+  // Fallback dla standardowego ładowania
+  document.addEventListener('DOMContentLoaded', function() {
+    initWiedzaFilter();
+    initPortfolioFilter();
+  });
 }
