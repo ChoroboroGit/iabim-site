@@ -21,12 +21,10 @@ hide:
 
 <div class="wiedza-content">
 
-## Artykuły
-
 {{ wiedza_karty() }}
 
 <p style="text-align: center; margin-top: 2rem;">
-  <a href="/#wiedza" class="kategoria-link wiedza-back">Powrót</a>
+  <a href="/" class="kategoria-link wiedza-back">Powrót</a>
 </p>
 
 </div>

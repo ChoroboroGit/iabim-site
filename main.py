@@ -16,8 +16,8 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True
 # Ustawienia kompresji
 MAX_WIDTH = 1920       # maksymalna szerokość w px
 MAX_HEIGHT = 1080      # maksymalna wysokość w px
-JPEG_QUALITY = 85      # jakość JPEG (1-100)
-MAX_FILE_SIZE_KB = 500 # maksymalny rozmiar pliku w KB
+JPEG_QUALITY = 80      # jakość JPEG (1-100)
+MAX_FILE_SIZE_KB = 550 # maksymalny rozmiar pliku w KB
 
 def _kompresuj_obrazek(img_path):
     """Kompresuj obrazek jeśli jest za duży. Duże PNG i BMP konwertuje do JPEG."""
@@ -51,7 +51,7 @@ def _kompresuj_obrazek(img_path):
                 if not needs_compress:
                     return False
                 # JPEG już skompresowany - nie da się bardziej
-                if is_jpeg and file_size_kb < 700:
+                if is_jpeg and file_size_kb < 600:
                     return False
 
             # Zmień rozmiar zachowując proporcje

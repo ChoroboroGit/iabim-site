@@ -28,7 +28,7 @@ hide:
 </script>
 
 <!-- Preload pierwszego zdjęcia slidera -->
-<link rel="preload" as="image" href="img/portfolio/rossmann/00.jpg">
+<link rel="preload" as="image" href="img/portfolio/rossmann/000.jpg">
 
 <!-- Hero Section - Full Screen with Slider -->
 <div class="hero-fullscreen">
@@ -45,7 +45,7 @@ hide:
     <div class="hero-buttons">
       <a href="#oferta" class="btn btn-primary">Oferta</a>
       <a href="portfolio/" class="btn btn-secondary">Portfolio</a>
-      <a href="#wiedza" class="btn btn-secondary">Wiedza</a>
+      <a href="wiedza/" class="btn btn-secondary">Wiedza</a>
       <a href="#onas" class="btn btn-secondary">O nas</a>
     </div>
   </div>
@@ -140,47 +140,6 @@ hide:
     <a href="oferta/technologia-rozwinięcie/" class="kategoria-link">Rozwinięcie</a>
     <a href="#oferta" class="kategoria-link wiedza-back">Powrót do oferty</a>
   </div>
-</section>
-
----
-
-<section id="portfolio" class="portfolio-section">
-
-## Portfolio
-
-{{ portfolio_karty_index() }}
-
-<p style="text-align: center; margin-top: 1.5rem;">
-  <a href="portfolio/" class="kategoria-link wiedza-back">Zobacz wszystkie projekty</a>
-</p>
-
-</section>
-
----
-
-<section id="wiedza" class="wiedza-section">
-<div class="wiedza-section-content">
-
-<h2>Centrum Wiedzy</h2>
-<p class="wiedza-lead">Ekspercka wiedza o architekturze przemysłowej, halach produkcyjnych, magazynach i BIM.</p>
-
-<div class="kategorie-nav" id="kategorie-filter">
-  <button class="kategoria-link active" data-filter="all">Wszystkie</button>
-  <button class="kategoria-link" data-filter="flow">Przepływ technologiczny</button>
-  <button class="kategoria-link" data-filter="BIM">BIM</button>
-  <button class="kategoria-link" data-filter="logistyka">Logistyka</button>
-  <button class="kategoria-link" data-filter="technologia">Technologia</button>
-  <button class="kategoria-link" data-filter="koordynacja">Koordynacja</button>
-  <button class="kategoria-link" data-filter="remont">Remont</button>
-</div>
-
-{{ wiedza_karty(from_index=True) }}
-
-<p style="text-align: center;">
-  <a href="wiedza/" class="kategoria-link wiedza-back">Zobacz wszystkie artykuły</a>
-</p>
-
-</div>
 </section>
 
 ---

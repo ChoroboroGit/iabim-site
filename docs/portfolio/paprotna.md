@@ -8,8 +8,8 @@ stage: "Koncepcja"
 # PaprotnaPark
 
 <div class="project-hero">
-  <a href="../../img/portfolio/paprotna/01.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-    <img src="../../img/portfolio/paprotna/01.jpg" alt="PaprotnaPark">
+  <a href="../../img/portfolio/paprotna/00.jpg" class="glightbox" data-gallery="portfolio-paprotna">
+    <img src="../../img/portfolio/paprotna/00.jpg" alt="PaprotnaPark">
   </a>
 </div>
 
@@ -50,7 +50,7 @@ stage: "Koncepcja"
 
 Budynek biurowy o współczesnej, wyrazistej bryle, kształtowanej przez dynamiczne linie dachu i zróżnicowaną wysokość poszczególnych części obiektu. Kompozycja architektoniczna opiera się na zestawieniu przeszklonych elewacji z pełnymi płaszczyznami okładzin, co podkreśla podział funkcjonalny budynku i nadaje mu lekki, nowoczesny charakter. Duże przeszklenia zapewniają dobre doświetlenie przestrzeni biurowych, a rytmiczny układ podziałów elewacyjnych porządkuje skalę obiektu. Forma budynku została ukształtowana w sposób podkreślający reprezentacyjny charakter funkcji biurowej oraz czytelność stref wejściowych.
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Projekt koncepcyjny
 
@@ -58,6 +58,12 @@ Budynek biurowy o współczesnej, wyrazistej bryle, kształtowanej przez dynamic
 ## Galeria
 
 <div class="gallery">
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/paprotna/00.jpg" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/00.jpg" alt="00">
+      <figcaption>00</figcaption>
+    </a>
+  </figure>
   <figure class="gallery-item">
     <a href="../../img/portfolio/paprotna/01.jpg" class="glightbox" data-gallery="portfolio-paprotna">
       <img src="../../img/portfolio/paprotna/01.jpg" alt="01">
@@ -74,12 +80,6 @@ Budynek biurowy o współczesnej, wyrazistej bryle, kształtowanej przez dynamic
     <a href="../../img/portfolio/paprotna/03.jpg" class="glightbox" data-gallery="portfolio-paprotna">
       <img src="../../img/portfolio/paprotna/03.jpg" alt="03">
       <figcaption>03</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/04.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/04.jpg" alt="04">
-      <figcaption>04</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">

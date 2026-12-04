@@ -54,7 +54,7 @@ markdown_extensions:
   - tables
 
 nav:
-  - Centrum wiedzy: /#wiedza
+  - Centrum wiedzy: wiedza.md
   - Oferta: /#oferta
   - Portfolio: portfolio.md
   - O nas: /#onas

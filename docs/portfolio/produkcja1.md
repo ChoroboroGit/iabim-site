@@ -8,8 +8,8 @@ stage: "Koncepcja wielobranżowa"
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja1/CFF_001.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-    <img src="../../img/portfolio/produkcja1/CFF_001.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja1/00.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+    <img src="../../img/portfolio/produkcja1/00.jpg" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -36,7 +36,7 @@ stage: "Koncepcja wielobranżowa"
   </div>
   <div class="meta-item">
     <strong>Realizacja</strong>
-    <span>2021</span>
+    <span>2022</span>
   </div>
   <div class="meta-item">
     <strong>Wykonawca</strong>
@@ -53,7 +53,7 @@ Obiekt przemysłowy dla branży spożywczej wykonany na zlecenie firmy Metroplan
 
 **Zespół autorski:** BMP - konstrukcja, BMP- instalacje sanitarne, BMP - instalacje elektryczne   i teletechniczne, ARC2 - wtępna koncepcja muzeum
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - BIM management
 - Koncepcja wielobrażowa
@@ -65,51 +65,45 @@ Obiekt przemysłowy dla branży spożywczej wykonany na zlecenie firmy Metroplan
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_001.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_001.jpg" alt="Cff 001">
-      <figcaption>Cff 001</figcaption>
+    <a href="../../img/portfolio/produkcja1/00.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00.jpg" alt="00">
+      <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_002.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_002.jpg" alt="Cff 002">
-      <figcaption>Cff 002</figcaption>
+    <a href="../../img/portfolio/produkcja1/00A.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00A.jpg" alt="00A">
+      <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_003.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_003.jpg" alt="Cff 003">
-      <figcaption>Cff 003</figcaption>
+    <a href="../../img/portfolio/produkcja1/00B.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00B.jpg" alt="00B">
+      <figcaption>00B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_003_000.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_003_000.jpg" alt="Cff 003 000">
-      <figcaption>Cff 003 000</figcaption>
+    <a href="../../img/portfolio/produkcja1/00C.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00C.jpg" alt="00C">
+      <figcaption>00C</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_004.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_004.jpg" alt="Cff 004">
-      <figcaption>Cff 004</figcaption>
+    <a href="../../img/portfolio/produkcja1/01.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/01.jpg" alt="01">
+      <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_005.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_005.jpg" alt="Cff 005">
-      <figcaption>Cff 005</figcaption>
+    <a href="../../img/portfolio/produkcja1/01A.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/01A.jpg" alt="01A">
+      <figcaption>01A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_007.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_007.jpg" alt="Cff 007">
-      <figcaption>Cff 007</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/CFF_008.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/CFF_008.jpg" alt="Cff 008">
-      <figcaption>Cff 008</figcaption>
+    <a href="../../img/portfolio/produkcja1/02.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/02.jpg" alt="02">
+      <figcaption>02</figcaption>
     </a>
   </figure>
 </div>

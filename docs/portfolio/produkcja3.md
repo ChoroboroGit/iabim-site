@@ -8,8 +8,8 @@ stage: "Przetarg funkcjonalny"
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja3/1.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-    <img src="../../img/portfolio/produkcja3/1.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja3/01.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+    <img src="../../img/portfolio/produkcja3/01.jpg" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -53,7 +53,7 @@ Budynek biurowo‑laboratoryjny zaprojektowany jako projekt koncepcyjny i przeta
 
 **Zespół autorski:** BMP - konstrukcja, MKJANURA - instalacje sanitarne, MKJANURA - instalacje elektryczne  i teletechniczne
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - BIM management
 - Projekt przetargowy
@@ -65,33 +65,33 @@ Budynek biurowo‑laboratoryjny zaprojektowany jako projekt koncepcyjny i przeta
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja3/1.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-      <img src="../../img/portfolio/produkcja3/1.jpg" alt="1">
-      <figcaption>1</figcaption>
+    <a href="../../img/portfolio/produkcja3/01.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+      <img src="../../img/portfolio/produkcja3/01.jpg" alt="01">
+      <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja3/2.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-      <img src="../../img/portfolio/produkcja3/2.jpg" alt="2">
-      <figcaption>2</figcaption>
+    <a href="../../img/portfolio/produkcja3/02.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+      <img src="../../img/portfolio/produkcja3/02.jpg" alt="02">
+      <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja3/3.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-      <img src="../../img/portfolio/produkcja3/3.jpg" alt="3">
-      <figcaption>3</figcaption>
+    <a href="../../img/portfolio/produkcja3/03.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+      <img src="../../img/portfolio/produkcja3/03.jpg" alt="03">
+      <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja3/4.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-      <img src="../../img/portfolio/produkcja3/4.jpg" alt="4">
-      <figcaption>4</figcaption>
+    <a href="../../img/portfolio/produkcja3/04.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+      <img src="../../img/portfolio/produkcja3/04.jpg" alt="04">
+      <figcaption>04</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja3/5.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
-      <img src="../../img/portfolio/produkcja3/5.jpg" alt="5">
-      <figcaption>5</figcaption>
+    <a href="../../img/portfolio/produkcja3/05.jpg" class="glightbox" data-gallery="portfolio-produkcja3">
+      <img src="../../img/portfolio/produkcja3/05.jpg" alt="05">
+      <figcaption>05</figcaption>
     </a>
   </figure>
 </div>

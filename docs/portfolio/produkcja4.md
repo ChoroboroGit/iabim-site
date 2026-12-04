@@ -1,22 +1,22 @@
 ---
-name: "Budynek produkcyjny"
+name: "Budynek produkcyjny SOPP Packaging"
 type: "Budynek produkcyjny"
 area: "5 500 m²"
 stage: "W przygotowaniu do realizacji"
 ---
 
-# Budynek produkcyjny
+# Budynek produkcyjny SOPP Packaging
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja4/01.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-    <img src="../../img/portfolio/produkcja4/01.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja4/00_1.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
+    <img src="../../img/portfolio/produkcja4/00_1.jpg" alt="Budynek produkcyjny SOPP Packaging">
   </a>
 </div>
 
 <div class="project-meta">
   <div class="meta-item">
     <strong>Klient</strong>
-    <span><b>KOMA TOMASZ MAGIERA</b></span>
+    <span><b>KOMA</b></span>
   </div>
   <div class="meta-item">
     <strong>Typ</strong>
@@ -40,7 +40,7 @@ stage: "W przygotowaniu do realizacji"
   </div>
   <div class="meta-item">
     <strong>Wykonawca</strong>
-    <span><b>TAKENAKA</b></span>
+    <span><b></b></span>
   </div>
 </div>
 
@@ -48,7 +48,7 @@ stage: "W przygotowaniu do realizacji"
 
 ## O projekcie
 
-Obiekt produkcyjno-magazynowy z zapleczem biurowo-socjalnym, zaprojektowany z myślą o sprawnej organizacji procesów produkcyjnych, konfekcjonowania i logistyki. Architektura budynku opiera się na prostej, nowoczesnej formie przemysłowej, w której poszczególne strefy funkcjonalne zostały podporządkowane specyfice działalności zakładu.
+Obiekt produkcyjno-magazynowy z zapleczem biurowo-socjalnym, zaprojektowany z myślą o sprawnej organizacji procesów produkcyjnych, konfekcjonowania i logistyki. Architektura budynku opiera się na prostej, współczesnej formie przemysłowej, w której poszczególne strefy funkcjonalne zostały podporządkowane specyfice działalności zakładu.
 
 Główna część obiektu mieści przestrzenie produkcyjne i magazynowe, umożliwiające realizację procesów związanych z przygotowaniem, obróbką, kompletowaniem i pakowaniem produktów. Układ funkcjonalny zapewnia odpowiednie warunki do organizacji stanowisk pracy, składowania materiałów oraz sprawnej obsługi przepływu towarów. Istotnym elementem założenia jest również zaplecze logistyczne, wspierające codzienną działalność operacyjną przedsiębiorstwa.
 
@@ -57,7 +57,7 @@ Część biurowo-socjalna stanowi integralny element kompleksu, zapewniając zap
 
 **Zespół autorski:** KOMA - konstrukcja, MKJANURA - instalacje sanitarne, MKJANURA - instalacje elektryczne  i teletechniczne
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Projekt wykonawczy
 - LOD350
@@ -67,9 +67,21 @@ Część biurowo-socjalna stanowi integralny element kompleksu, zapewniając zap
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja4/01.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-      <img src="../../img/portfolio/produkcja4/01.jpg" alt="01">
-      <figcaption>01</figcaption>
+    <a href="../../img/portfolio/produkcja4/00_1.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/00_1.jpg" alt="00 1">
+      <figcaption>00 1</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja4/02_B.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/02_B.jpg" alt="02 B">
+      <figcaption>02 B</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja4/02A.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/02A.jpg" alt="02A">
+      <figcaption>02A</figcaption>
     </a>
   </figure>
 </div>

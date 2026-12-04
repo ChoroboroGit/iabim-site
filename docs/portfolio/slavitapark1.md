@@ -2,21 +2,21 @@
 name: "Slavita Park"
 type: "Budynek wielorodzinny"
 area: "3890 m²"
-stage: "Realizacja"
+stage: "Zrealizowany"
 ---
 
 # Slavita Park
 
 <div class="project-hero">
-  <a href="../../img/portfolio/slavitapark1/000_3905f8_eb7b_xbig.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-    <img src="../../img/portfolio/slavitapark1/000_3905f8_eb7b_xbig.jpg" alt="Slavita Park">
+  <a href="../../img/portfolio/slavitapark1/00.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+    <img src="../../img/portfolio/slavitapark1/00.jpg" alt="Slavita Park">
   </a>
 </div>
 
 <div class="project-meta">
   <div class="meta-item">
     <strong>Klient</strong>
-    <span><b>	IG APARTMENTS</b></span>
+    <span><b>IG APARTMENTS</b></span>
   </div>
   <div class="meta-item">
     <strong>Typ</strong>
@@ -28,7 +28,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Stadium</strong>
-    <span>Realizacja</span>
+    <span>Zrealizowany</span>
   </div>
   <div class="meta-item">
     <strong>Lokalizacja</strong>
@@ -40,7 +40,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Wykonawca</strong>
-    <span><b>	IG APARTMENTS</b></span>
+    <span><b>IG APARTMENTS</b></span>
   </div>
 </div>
 
@@ -53,7 +53,7 @@ Wielokondygnacyjny budynek mieszkalny zlokalizowany w ścisłym centrum Kudowy-Z
 
 **Zespół autorski:** RM Projekt - konstrukcja, BILAN - instalacje sanitarne, CORRENTEA- instalacje elektryczne i teletechniczne
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - BIM management
 - Projekt koncepcyjny
@@ -66,33 +66,39 @@ Wielokondygnacyjny budynek mieszkalny zlokalizowany w ścisłym centrum Kudowy-Z
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/000_3905f8_eb7b_xbig.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/000_3905f8_eb7b_xbig.jpg" alt="000 3905F8 Eb7B Xbig">
-      <figcaption>000 3905F8 Eb7B Xbig</figcaption>
+    <a href="../../img/portfolio/slavitapark1/00.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/00.jpg" alt="00">
+      <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-2672625.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-2672625.jpg" alt="Apartamenty Polanica Apartamentowiec Hotel 2672625">
-      <figcaption>Apartamenty Polanica Apartamentowiec Hotel 2672625</figcaption>
+    <a href="../../img/portfolio/slavitapark1/01A.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/01A.jpg" alt="01A">
+      <figcaption>01A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-3185455.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-3185455.jpg" alt="Apartamenty Polanica Apartamentowiec Hotel 3185455">
-      <figcaption>Apartamenty Polanica Apartamentowiec Hotel 3185455</figcaption>
+    <a href="../../img/portfolio/slavitapark1/01B.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/01B.jpg" alt="01B">
+      <figcaption>01B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-4671415.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-4671415.jpg" alt="Apartamenty Polanica Apartamentowiec Hotel 4671415">
-      <figcaption>Apartamenty Polanica Apartamentowiec Hotel 4671415</figcaption>
+    <a href="../../img/portfolio/slavitapark1/02.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/02.jpg" alt="02">
+      <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-668956.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/apartamenty-polanica-apartamentowiec-hotel-668956.jpg" alt="Apartamenty Polanica Apartamentowiec Hotel 668956">
-      <figcaption>Apartamenty Polanica Apartamentowiec Hotel 668956</figcaption>
+    <a href="../../img/portfolio/slavitapark1/03.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/03.jpg" alt="03">
+      <figcaption>03</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/04.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/04.jpg" alt="04">
+      <figcaption>04</figcaption>
     </a>
   </figure>
 </div>

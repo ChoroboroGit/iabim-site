@@ -1,22 +1,22 @@
 ---
-name: "Budynek produkcyjny"
+name: "Budynek produkcyjny TOYOTA BOSHOKU"
 type: "Budynek produkcyjny"
 area: "32 000 m²"
-stage: "Realizacja"
+stage: "Zrealizowany"
 ---
 
-# Budynek produkcyjny
+# Budynek produkcyjny TOYOTA BOSHOKU
 
 <div class="project-hero">
   <a href="../../img/portfolio/produkcja/1A_DSC_1359lrg.jpg" class="glightbox" data-gallery="portfolio-produkcja">
-    <img src="../../img/portfolio/produkcja/1A_DSC_1359lrg.jpg" alt="Budynek produkcyjny">
+    <img src="../../img/portfolio/produkcja/1A_DSC_1359lrg.jpg" alt="Budynek produkcyjny TOYOTA BOSHOKU">
   </a>
 </div>
 
 <div class="project-meta">
   <div class="meta-item">
     <strong>Klient</strong>
-    <span><b>KOMA TOMASZ MAGIERA</b></span>
+    <span><b>KOMA</b></span>
   </div>
   <div class="meta-item">
     <strong>Typ</strong>
@@ -28,7 +28,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Stadium</strong>
-    <span>Realizacja</span>
+    <span>Zrealizowany</span>
   </div>
   <div class="meta-item">
     <strong>Lokalizacja</strong>
@@ -53,7 +53,7 @@ Hala przemysłowa o prostej, funkcjonalnej formie architektonicznej, oparta na g
 
 **Zespół autorski:** KOMA - konstrukcja, MKJANURA - instalacje sanitarne, MKJANURA - instalacje elektryczne  i teletechniczne
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Projekt budowlany
 - Projekt wykonawczy

@@ -2,21 +2,21 @@
 name: "Budynek produkcyjny"
 type: "Budynek produkcyjny"
 area: "5125 m2 "
-stage: "Realizacja"
+stage: "Zrealizowany"
 ---
 
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/lodz/000_2013-02-20 08.32.15.jpg" class="glightbox" data-gallery="portfolio-lodz">
-    <img src="../../img/portfolio/lodz/000_2013-02-20 08.32.15.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/lodz/000.jpg" class="glightbox" data-gallery="portfolio-lodz">
+    <img src="../../img/portfolio/lodz/000.jpg" alt="Budynek produkcyjny">
   </a>
 </div>
 
 <div class="project-meta">
   <div class="meta-item">
     <strong>Klient</strong>
-    <span><b>SUPERDROB</b></span>
+    <span><b>LIPCO FOODS</b></span>
   </div>
   <div class="meta-item">
     <strong>Typ</strong>
@@ -28,7 +28,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Stadium</strong>
-    <span>Realizacja</span>
+    <span>Zrealizowany</span>
   </div>
   <div class="meta-item">
     <strong>Lokalizacja</strong>
@@ -53,7 +53,7 @@ Zakład produkcji spożywczej produktów gotowych, łączący funkcje produkcyjn
 
 **Zespół autorski:** FORT POLSKA - konstrukcja
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Projekt koncepcyjny
 - Projekt budowlany
@@ -66,51 +66,75 @@ Zakład produkcji spożywczej produktów gotowych, łączący funkcje produkcyjn
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/000_2013-02-20 08.32.15.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/000_2013-02-20 08.32.15.jpg" alt="000 2013 02 20 08.32.15">
-      <figcaption>000 2013 02 20 08.32.15</figcaption>
+    <a href="../../img/portfolio/lodz/000.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/000.jpg" alt="000">
+      <figcaption>000</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/00_2013-02-20 08.34.09.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/00_2013-02-20 08.34.09.jpg" alt="00 2013 02 20 08.34.09">
-      <figcaption>00 2013 02 20 08.34.09</figcaption>
+    <a href="../../img/portfolio/lodz/01 (2).jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/01 (2).jpg" alt="01 (2)">
+      <figcaption>01 (2)</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/100.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/100.jpg" alt="100">
-      <figcaption>100</figcaption>
+    <a href="../../img/portfolio/lodz/01.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/01.jpg" alt="01">
+      <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/101lodz.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/101lodz.jpg" alt="101Lodz">
-      <figcaption>101Lodz</figcaption>
+    <a href="../../img/portfolio/lodz/03a.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/03a.jpg" alt="03A">
+      <figcaption>03A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/2013-02-20 08.05.27.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/2013-02-20 08.05.27.jpg" alt="2013 02 20 08.05.27">
-      <figcaption>2013 02 20 08.05.27</figcaption>
+    <a href="../../img/portfolio/lodz/03B.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/03B.jpg" alt="03B">
+      <figcaption>03B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/2013-02-20 08.09.27.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/2013-02-20 08.09.27.jpg" alt="2013 02 20 08.09.27">
-      <figcaption>2013 02 20 08.09.27</figcaption>
+    <a href="../../img/portfolio/lodz/04.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/04.jpg" alt="04">
+      <figcaption>04</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/2013-02-20 08.10.28.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/2013-02-20 08.10.28.jpg" alt="2013 02 20 08.10.28">
-      <figcaption>2013 02 20 08.10.28</figcaption>
+    <a href="../../img/portfolio/lodz/04A.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/04A.jpg" alt="04A">
+      <figcaption>04A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/lodz/lpk.jpg" class="glightbox" data-gallery="portfolio-lodz">
-      <img src="../../img/portfolio/lodz/lpk.jpg" alt="Lpk">
-      <figcaption>Lpk</figcaption>
+    <a href="../../img/portfolio/lodz/05.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/05.jpg" alt="05">
+      <figcaption>05</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/lodz/05A.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/05A.jpg" alt="05A">
+      <figcaption>05A</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/lodz/06.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/06.jpg" alt="06">
+      <figcaption>06</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/lodz/07.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/07.jpg" alt="07">
+      <figcaption>07</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/lodz/08.jpg" class="glightbox" data-gallery="portfolio-lodz">
+      <img src="../../img/portfolio/lodz/08.jpg" alt="08">
+      <figcaption>08</figcaption>
     </a>
   </figure>
 </div>

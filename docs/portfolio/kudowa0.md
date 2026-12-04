@@ -8,15 +8,15 @@ stage: "Koncpecja wielobranżowa"
 # Kudowa-apartamenty
 
 <div class="project-hero">
-  <a href="../../img/portfolio/kudowa0/1.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-    <img src="../../img/portfolio/kudowa0/1.jpg" alt="Kudowa-apartamenty">
+  <a href="../../img/portfolio/kudowa0/00.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+    <img src="../../img/portfolio/kudowa0/00.jpg" alt="Kudowa-apartamenty">
   </a>
 </div>
 
 <div class="project-meta">
   <div class="meta-item">
     <strong>Klient</strong>
-    <span><b>	IG APARTMENTS</b></span>
+    <span><b>IG APARTMENTS</b></span>
   </div>
   <div class="meta-item">
     <strong>Typ</strong>
@@ -50,7 +50,7 @@ stage: "Koncpecja wielobranżowa"
 
 Wielokondygnacyjny budynek wielorodzinny w centrum Kudowy‑Zdrój, składający się z dwóch brył połączonych podziemnym parkingiem. Obiekt posiada wyraźnie wydzielone segmenty funkcjonalne, z balkonami i loggiami porządkującymi elewacje oraz zapewniającymi doświetlenie mieszkań. Bryła uwzględnia zróżnicowane układy mieszkań, a proporcje i stonowana paleta materiałów podkreślają współczesny charakter budynku w miejskim kontekście uzdrowiska.
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Koncpecja wielobranżowa
 
@@ -59,33 +59,33 @@ Wielokondygnacyjny budynek wielorodzinny w centrum Kudowy‑Zdrój, składający
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/1.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/1.jpg" alt="1">
-      <figcaption>1</figcaption>
+    <a href="../../img/portfolio/kudowa0/00.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/00.jpg" alt="00">
+      <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/2.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/2.jpg" alt="2">
-      <figcaption>2</figcaption>
+    <a href="../../img/portfolio/kudowa0/01.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/01.jpg" alt="01">
+      <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/3.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/3.jpg" alt="3">
-      <figcaption>3</figcaption>
+    <a href="../../img/portfolio/kudowa0/02.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/02.jpg" alt="02">
+      <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/4.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/4.jpg" alt="4">
-      <figcaption>4</figcaption>
+    <a href="../../img/portfolio/kudowa0/03.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/03.jpg" alt="03">
+      <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/5.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/5.jpg" alt="5">
-      <figcaption>5</figcaption>
+    <a href="../../img/portfolio/kudowa0/04.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/04.jpg" alt="04">
+      <figcaption>04</figcaption>
     </a>
   </figure>
 </div>

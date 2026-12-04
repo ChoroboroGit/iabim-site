@@ -2,14 +2,14 @@
 name: "Budynek produkcyjny"
 type: "Budynek produkcyjny"
 area: "8 800 m²"
-stage: "Realizacja"
+stage: "Zrealizowany"
 ---
 
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja2/000_89f1al4lgzyrcd6o2.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-    <img src="../../img/portfolio/produkcja2/000_89f1al4lgzyrcd6o2.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja2/00.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+    <img src="../../img/portfolio/produkcja2/00.jpg" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -28,7 +28,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Stadium</strong>
-    <span>Realizacja</span>
+    <span>Zrealizowany</span>
   </div>
   <div class="meta-item">
     <strong>Lokalizacja</strong>
@@ -53,7 +53,7 @@ Obiekt przemysłowy dla branży spożywczej, zaprojektowany zgodnie z wymaganiam
 
 **Zespół autorski:** ACI- PROJEKT - konstrukcja, PROINSTAL - instalacje sanitarne,MKJANURA - instalacje elektryczne  i teletechniczne
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - BIM management
 - Koncepcja wielobrażowa
@@ -66,39 +66,75 @@ Obiekt przemysłowy dla branży spożywczej, zaprojektowany zgodnie z wymaganiam
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/000_89f1al4lgzyrcd6o2.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/000_89f1al4lgzyrcd6o2.jpg" alt="000 89F1Al4Lgzyrcd6O2">
-      <figcaption>000 89F1Al4Lgzyrcd6O2</figcaption>
+    <a href="../../img/portfolio/produkcja2/00.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/00.jpg" alt="00">
+      <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/001_97944_r0_940.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/001_97944_r0_940.jpg" alt="001 97944 R0 940">
-      <figcaption>001 97944 R0 940</figcaption>
+    <a href="../../img/portfolio/produkcja2/01.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/01.jpg" alt="01">
+      <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/001_stoczek_web.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/001_stoczek_web.jpg" alt="001 Stoczek Web">
-      <figcaption>001 Stoczek Web</figcaption>
+    <a href="../../img/portfolio/produkcja2/02.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02.jpg" alt="02">
+      <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/002_Integra_Stoczek_.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/002_Integra_Stoczek_.jpg" alt="002 Integra Stoczek ">
-      <figcaption>002 Integra Stoczek </figcaption>
+    <a href="../../img/portfolio/produkcja2/02A.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02A.jpg" alt="02A">
+      <figcaption>02A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/STL-0088-IA-A-PW-2016-02-26.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/STL-0088-IA-A-PW-2016-02-26.jpg" alt="Stl 0088 Ia A Pw 2016 02 26">
-      <figcaption>Stl 0088 Ia A Pw 2016 02 26</figcaption>
+    <a href="../../img/portfolio/produkcja2/02B.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02B.jpg" alt="02B">
+      <figcaption>02B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/STL-0088-IA-A-PW-2016-02-26_3d koordn.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/STL-0088-IA-A-PW-2016-02-26_3d koordn.jpg" alt="Stl 0088 Ia A Pw 2016 02 26 3D Koordn">
-      <figcaption>Stl 0088 Ia A Pw 2016 02 26 3D Koordn</figcaption>
+    <a href="../../img/portfolio/produkcja2/03.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/03.jpg" alt="03">
+      <figcaption>03</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/04.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/04.jpg" alt="04">
+      <figcaption>04</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/05.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/05.jpg" alt="05">
+      <figcaption>05</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/06A.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06A.jpg" alt="06A">
+      <figcaption>06A</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/06B.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06B.jpg" alt="06B">
+      <figcaption>06B</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/06C.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06C.jpg" alt="06C">
+      <figcaption>06C</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja2/06D.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06D.jpg" alt="06D">
+      <figcaption>06D</figcaption>
     </a>
   </figure>
 </div>

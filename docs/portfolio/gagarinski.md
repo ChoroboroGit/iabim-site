@@ -2,7 +2,7 @@
 name: "Gagarinski center"
 type: "Budynek handlowy"
 area: "208000 m2 "
-stage: "Realizacja"
+stage: "Zrealizowany"
 ---
 
 # Gagarinski center
@@ -28,7 +28,7 @@ stage: "Realizacja"
   </div>
   <div class="meta-item">
     <strong>Stadium</strong>
-    <span>Realizacja</span>
+    <span>Zrealizowany</span>
   </div>
   <div class="meta-item">
     <strong>Lokalizacja</strong>
@@ -50,7 +50,7 @@ stage: "Realizacja"
 
 Wielokondygnacyjne centrum handlowe zlokalizowane w centrum Moskwy, łączące funkcje handlowe, gastronomiczne i biurowe. Obiekt obejmuje dwukondygnacyjny hipermarket, strefę restauracyjną oraz kompleks biur, połączony przestrzennie z pozostałymi częściami centrum. Integralną częścią inwestycji jest trzykondygnacyjny podziemny parking na 2700 miejsc, zapewniający sprawną obsługę komunikacyjną całego kompleksu. Bryła budynku została zaprojektowana w sposób czytelny i funkcjonalny, eksponując podział funkcji oraz umożliwiając wygodne poruszanie się klientów i pracowników.
 
-## Zakres prac pracowni IA
+## Zakres IABIM
 
 - Piotr Choromański (IA) jako LEAD Architect wraz wieloosobowym zespołem Group-Arch
 - Projekt koncepcyjny
