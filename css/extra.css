@@ -1283,7 +1283,7 @@ a.kategoria-link.wiedza-back:hover {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   padding: 3rem 2rem;
   position: relative;
   background: url('../img/o_nas/onas.jpg') center/cover no-repeat fixed;
