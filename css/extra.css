@@ -1418,7 +1418,7 @@ a.kategoria-link.wiedza-back:hover {
 
 @media screen and (max-width: 600px) {
   .onas-section {
-    padding: 2rem 1.5rem;
+    padding: 2rem 1.5rem 0;
     min-height: auto;
     background-attachment: scroll;
   }
