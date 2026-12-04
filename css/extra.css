@@ -1350,6 +1350,53 @@ a.kategoria-link.wiedza-back:hover {
   font-weight: 500;
 }
 
+/* Media */
+.onas-media {
+  max-width: 800px;
+  margin: 0.5rem auto 0 auto;
+  padding-top: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.onas-media::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+}
+
+.onas-media h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.6);
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+
+.onas-social {
+  margin: 0;
+}
+
+.onas-social a {
+  color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+
+.onas-social a:hover {
+  color: #0077b5;
+}
+
+.onas-social svg {
+  width: 36px;
+  height: 36px;
+}
+
 .onas-zespol-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
