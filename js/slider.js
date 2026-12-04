@@ -1,13 +1,20 @@
 /**
  * Hero Slider - iABIM
  * Płynne przenikanie zdjęć (crossfade)
- * 8s wyświetlanie, 2s przejście
+ * Kompatybilny z Material navigation.instant
  */
 (function() {
   'use strict';
 
-  // Poczekaj na załadowanie DOM
-  document.addEventListener('DOMContentLoaded', function() {
+  let sliderInterval = null;
+
+  function initSlider() {
+    // Wyczyść poprzedni interval (przy ponownej inicjalizacji)
+    if (sliderInterval) {
+      clearInterval(sliderInterval);
+      sliderInterval = null;
+    }
+
     const slides = document.querySelectorAll('.hero-slide');
     const captions = document.querySelectorAll('.hero-caption');
 
@@ -20,31 +27,27 @@
 
     // Funkcja zmiany slajdu
     function nextSlide() {
-      // Usuń aktywną klasę z obecnego slajdu i podpisu
       slides[currentIndex].classList.remove('active');
       if (captions[currentIndex]) {
         captions[currentIndex].classList.remove('active');
       }
 
-      // Przejdź do następnego slajdu
       currentIndex = (currentIndex + 1) % slideCount;
 
-      // Dodaj aktywną klasę do nowego slajdu i podpisu
       slides[currentIndex].classList.add('active');
       if (captions[currentIndex]) {
         captions[currentIndex].classList.add('active');
       }
     }
 
-    // Sprawdź preferencje użytkownika dotyczące animacji
+    // Sprawdź preferencje użytkownika
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Uruchom autoplay tylko jeśli użytkownik nie preferuje ograniczonych animacji
     if (!prefersReducedMotion) {
-      setInterval(nextSlide, displayTime);
+      sliderInterval = setInterval(nextSlide, displayTime);
     }
 
-    // Preload pozostałych obrazów
+    // Preload obrazów
     slides.forEach(function(slide) {
       const bgImage = slide.style.backgroundImage;
       if (bgImage) {
@@ -53,7 +56,18 @@
         img.src = url;
       }
     });
-  });
+  }
+
+  // Inicjalizacja: obsługa navigation.instant
+  if (typeof document$ !== 'undefined') {
+    // Material for MkDocs - subscribe do zmian strony
+    document$.subscribe(function() {
+      initSlider();
+    });
+  } else {
+    // Fallback dla standardowego ładowania
+    document.addEventListener('DOMContentLoaded', initSlider);
+  }
 })();
 
 /**
