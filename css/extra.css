@@ -1300,7 +1300,7 @@ a.kategoria-link.wiedza-back:hover {
 
 .onas-intro {
   max-width: 800px;
-  margin: 0 auto 0.5rem auto;
+  margin: auto auto 0.5rem auto;
   position: relative;
   z-index: 1;
 }
