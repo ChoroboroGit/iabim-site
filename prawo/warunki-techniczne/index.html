@@ -365,7 +365,16 @@ Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
     <h4>Spis treści</h4>
-    <ul id="toc-list"></ul>
+    <ul id="toc-list">
+      <li><a href="#par-238">§ 238</a></li>
+      <li><a href="#par-239">§ 239</a></li>
+      <li><a href="#par-240">§ 240</a></li>
+      <li><a href="#par-241">§ 241</a></li>
+      <li><a href="#par-242">§ 242</a></li>
+      <li><a href="#par-243">§ 243</a></li>
+      <li><a href="#par-244">§ 244</a></li>
+      <li><a href="#par-245">§ 245</a></li>
+    </ul>
   </div>
 
   <article class="prawo-tresc">
@@ -771,24 +780,6 @@ Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
     <p class="prawo-tekst">Przejście instalacji przez zewnętrzną ścianę budynku, znajdujące się poniżej poziomu terenu, zabezpiecza się przed możliwością przenikania gazu do wnętrza budynku.</p>
   </article>
 </div>
-
-<script>
-// Automatyczne generowanie spisu treści
-document.addEventListener('DOMContentLoaded', function() {
-  const tocList = document.getElementById('toc-list');
-  const paragraphs = document.querySelectorAll('.prawo-paragraf');
-
-  paragraphs.forEach(function(par) {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    const parNum = par.getAttribute('data-par');
-    a.href = '#par-' + parNum;
-    a.textContent = '§ ' + parNum;
-    li.appendChild(a);
-    tocList.appendChild(li);
-  });
-});
-</script>
 
 
 
