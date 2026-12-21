@@ -370,23 +370,47 @@ html {
   flex-wrap: wrap;
 }
 
-/* Responsywność hero */
+/* Responsywność hero - mobile bez animacji */
 @media screen and (max-width: 768px) {
   .hero-title {
     white-space: normal;
-    font-size: 9vw;
-    animation: growFromNothing 1.5s ease-out 0.3s both;
+    font-size: 9vw !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
-  @keyframes growFromNothing {
-    from { transform: scale(0); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+  .hero-title .accent {
+    color: #aaa !important;
+    opacity: 0.5 !important;
+    animation: none !important;
   }
+
+  .hero-title .hero-subtitle {
+    display: none !important;
+  }
+
+  .hero-taglines {
+    opacity: 0.6 !important;
+    animation: none !important;
+  }
+
+  .tagline-1, .tagline-2, .tagline-3 {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .hero-fullscreen .hero-buttons {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
   .tagline {
     font-size: 1rem;
   }
+
   .hero-fullscreen {
-    padding: -2.5rem;
+    padding: 1rem;
   }
 }
 
