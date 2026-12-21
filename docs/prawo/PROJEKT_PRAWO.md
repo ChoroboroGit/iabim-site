@@ -65,6 +65,15 @@
 
 ---
 
+## BUGS / Do poprawy
+
+### Spis treści pusty po deploy
+- **Opis:** W `mkdocs serve` spis treści (§238-245) wyświetla się poprawnie, ale po `mkdocs gh-deploy` jest pusty
+- **Prawdopodobna przyczyna:** JavaScript generujący spis treści nie działa po deploy (problem z ładowaniem/timing)
+- **Priorytet:** WYSOKI - naprawić w Etapie 2
+
+---
+
 ## Markery wznowienia pracy
 
 ```
