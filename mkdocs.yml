@@ -23,6 +23,7 @@ theme:
 
 extra_css:
   - css/extra.css
+  - prawo/prawo.css
   - https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css
 
 extra_javascript:
@@ -54,6 +55,7 @@ markdown_extensions:
   - tables
 
 nav:
+  - Prawo: prawo/index.md
   - Centrum wiedzy: wiedza.md
   - Oferta: /#oferta
   - Portfolio: portfolio.md
@@ -70,11 +72,4 @@ extra:
       content: IABIM
     - property: og:locale
       content: pl_PL
-  social:
-    - icon: fontawesome/solid/envelope
-      link: mailto:kontakt@iabim.eu
-      name: E-mail
-    - icon: fontawesome/solid/phone
-      link: tel:+48785195173
-      name: Telefon
   generator: false
