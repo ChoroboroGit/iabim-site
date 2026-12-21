@@ -356,11 +356,11 @@
 
 
 <h1 id="projekt-sekcja-prawo-warunki-techniczne">Projekt: Sekcja PRAWO - Warunki Techniczne</h1>
-<h2 id="status-etap-2-test-80-ok-do-poprawy-spis-tresci">STATUS: ETAP 2 - TEST 80% OK | DO POPRAWY SPIS TREŚCI</h2>
+<h2 id="status-etap-3-zakonczony">STATUS: ETAP 3 ZAKOŃCZONY ✓</h2>
 <p><strong>Data:</strong> 2026-12-21
-<strong>Ostatni etap:</strong> Pełna konwersja § 1-395 (wszystkie 13 działów)</p>
+<strong>Ostatni etap:</strong> Podział na 13 działów + SEO + zwijane menu</p>
 <hr />
-<h2 id="wykonane-prace-etap-1">Wykonane prace (Etap 1)</h2>
+<h2 id="wykonane-prace-etap-1-3">Wykonane prace (Etap 1-3)</h2>
 <h3 id="pliki-utworzone">Pliki utworzone:</h3>
 <table>
 <thead>
@@ -375,8 +375,60 @@
 <td>Strona główna sekcji Prawo</td>
 </tr>
 <tr>
-<td><code>docs/prawo/warunki-techniczne.md</code></td>
-<td>Treść § 238-245 (próbka)</td>
+<td><code>docs/prawo/warunki-techniczne/index.md</code></td>
+<td>Spis treści WT 2026</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-I.md</code></td>
+<td>DZIAŁ I – Przepisy ogólne (§ 1-9)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-II.md</code></td>
+<td>DZIAŁ II – Zabudowa działki (§ 10-38)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-III.md</code></td>
+<td>DZIAŁ III – Budynki i pomieszczenia (§ 39-113)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-IV.md</code></td>
+<td>DZIAŁ IV – Wyposażenie techniczne (§ 114-213)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-V.md</code></td>
+<td>DZIAŁ V – Bezpieczeństwo konstrukcji (§ 214-216)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-VI.md</code></td>
+<td>DZIAŁ VI – Bezpieczeństwo pożarowe (§ 217-319)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-VII.md</code></td>
+<td>DZIAŁ VII – Bezpieczeństwo użytkowania (§ 320-336)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-VIII.md</code></td>
+<td>DZIAŁ VIII – Higiena i zdrowie (§ 337-350)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-IX.md</code></td>
+<td>DZIAŁ IX – Ochrona przed hałasem (§ 351-355)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-X.md</code></td>
+<td>DZIAŁ X – Oszczędność energii (§ 356-357)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-XI.md</code></td>
+<td>DZIAŁ XI – Energia słoneczna (§ 358)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-XII.md</code></td>
+<td>DZIAŁ XII – Użytkowanie budynków (§ 359-392)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/warunki-techniczne/dzial-XIII.md</code></td>
+<td>DZIAŁ XIII – Przepisy końcowe (§ 393-395)</td>
 </tr>
 <tr>
 <td><code>docs/prawo/prawo.css</code></td>
@@ -384,7 +436,7 @@
 </tr>
 <tr>
 <td><code>prawo_input/konwerter_wt.py</code></td>
-<td>Skrypt konwersji DOCX → HTML</td>
+<td>Skrypt konwersji DOCX → HTML (z podziałem na działy)</td>
 </tr>
 <tr>
 <td><code>prawo_input/D20261579.docx</code></td>
@@ -396,29 +448,35 @@
 <ul>
 <li><code>mkdocs.yml</code> - dodano nawigację "Prawo" i CSS</li>
 <li><code>docs/index.md</code> - dodano button "Prawo" w sekcji hero</li>
+<li><code>docs/css/extra.css</code> - wyłączenie animacji hero na mobile</li>
 </ul>
 <h3 id="przyjete-rozwiazania">Przyjęte rozwiązania:</h3>
 <ol>
 <li><strong>Format:</strong> HTML osadzony w Markdown (MkDocs Material)</li>
 <li><strong>Konwersja:</strong> Automatyczny skrypt Python (python-docx)</li>
 <li><strong>Layout:</strong> Spis treści fixed po lewej, treść na pełną szerokość</li>
-<li><strong>Nawigacja:</strong> Przycisk "Powrót" zamiast sidebara MkDocs</li>
+<li><strong>Nawigacja:</strong> Przycisk "Powrót" + nawigacja między działami w TOC</li>
 <li><strong>Czcionki:</strong> Zmniejszone (0.75rem treść, 0.7rem tabele)</li>
+<li><strong>Podział:</strong> 13 osobnych podstron (1 na dział) + strona główna</li>
+<li><strong>SEO:</strong> Unikalne tytuły i opisy dla każdego działu z keywords</li>
+<li><strong>Zwijanie:</strong> <code>&lt;details&gt;/&lt;summary&gt;</code> z własnym CSS (bez ikon MkDocs)</li>
 </ol>
 <hr />
 <h2 id="plan-kolejnych-etapow">Plan kolejnych etapów</h2>
-<h3 id="etap-2-pena-konwersja-dokumentu">Etap 2: Pełna konwersja dokumentu</h3>
+<h3 id="etap-2-pena-konwersja-dokumentu-zakonczony">~~Etap 2: Pełna konwersja dokumentu~~ ✓ ZAKOŃCZONY</h3>
 <ul>
-<li>[ ] Poprawić parser tabel (połączone komórki)</li>
-<li>[ ] Rozpoznawanie hierarchii ustęp/punkt/litera</li>
-<li>[ ] Konwersja całego dokumentu WT 2026</li>
-<li>[ ] Podział na rozdziały/sekcje</li>
+<li>[x] Poprawić parser tabel (połączone komórki)</li>
+<li>[x] Rozpoznawanie hierarchii ustęp/punkt/litera</li>
+<li>[x] Konwersja całego dokumentu WT 2026 (§ 1-395)</li>
+<li>[x] Podział na 13 działów (osobne podstrony)</li>
 </ul>
-<h3 id="etap-3-nawigacja-i-spis-tresci">Etap 3: Nawigacja i spis treści</h3>
+<h3 id="etap-3-nawigacja-i-spis-tresci-zakonczony">~~Etap 3: Nawigacja i spis treści~~ ✓ ZAKOŃCZONY</h3>
 <ul>
-<li>[ ] Dynamiczny spis treści (działy, rozdziały, §)</li>
-<li>[ ] Nawigacja między rozdziałami</li>
-<li>[ ] Scroll spy (podświetlanie aktywnego §)</li>
+<li>[x] Zwijane menu TOC (<code>&lt;details&gt;/&lt;summary&gt;</code>)</li>
+<li>[x] Nawigacja między działami</li>
+<li>[x] Linki do paragrafów w innych działach (par-X-ust-Y-pkt-Z)</li>
+<li>[x] SEO: unikalne tytuły i opisy dla każdego działu</li>
+<li>[ ] Scroll spy (podświetlanie aktywnego §) - opcjonalnie</li>
 </ul>
 <h3 id="etap-4-wyszukiwarka">Etap 4: Wyszukiwarka</h3>
 <ul>
@@ -426,27 +484,29 @@
 <li>[ ] Wyszukiwanie wielu słów (AND)</li>
 <li>[ ] Prezentacja kontekstu znalezionych przepisów</li>
 <li>[ ] Podświetlanie wyników</li>
+<li>[ ] Indeksowanie tytułów Działów i Rozdziałów</li>
 </ul>
 <h3 id="etap-5-zaaczniki-i-rozszerzenia">Etap 5: Załączniki i rozszerzenia</h3>
 <ul>
-<li>[ ] Obsługa załączników (normy, tabele)</li>
+<li>[ ] Obsługa załączników (normy, tabele - obrazy JPG)</li>
 <li>[ ] Linkowanie między dokumentami</li>
 <li>[ ] Kolejne akty prawne (Prawo budowlane, etc.)</li>
+<li>[ ] Schema.org dla aktów prawnych (opcjonalnie)</li>
 </ul>
 <hr />
 <h2 id="kwestie-do-decyzji-nastepna-sesja">Kwestie do decyzji (następna sesja)</h2>
 <ol>
-<li><strong>Podział dokumentu:</strong> Czy cały WT na jednej stronie czy podzielić na rozdziały?</li>
+<li>~~<strong>Podział dokumentu:</strong> Czy cały WT na jednej stronie czy podzielić na rozdziały?~~ → <strong>ZDECYDOWANO: 13 podstron</strong></li>
 <li><strong>Załączniki:</strong> Gdzie umieścić 13 załączników z normami?</li>
-<li><strong>SEO:</strong> Czy dodać schema.org dla aktów prawnych?</li>
+<li>~~<strong>SEO:</strong> Czy dodać schema.org dla aktów prawnych?~~ → <strong>ZROBIONE: tytuły i opisy, schema.org opcjonalnie później</strong></li>
 </ol>
 <hr />
 <h2 id="bugs-do-poprawy">BUGS / Do poprawy</h2>
-<h3 id="spis-tresci-brak-zwijania-do-poprawy">Spis treści - brak zwijania ⚠️ DO POPRAWY</h3>
+<h3 id="spis-tresci-brak-zwijania-naprawione">~~Spis treści - brak zwijania~~ ✓ NAPRAWIONE</h3>
 <ul>
 <li><strong>Problem:</strong> Próby użycia <code>&lt;details&gt;/&lt;summary&gt;</code> powodowały niebieskie ikony MkDocs Material</li>
-<li><strong>Stan:</strong> Obecnie proste listy <code>&lt;ul&gt;/&lt;li&gt;</code> bez zwijania</li>
-<li><strong>TODO:</strong> Zaimplementować zwijanie przez JS bez konfliktów z MkDocs Material</li>
+<li><strong>Rozwiązanie:</strong> Własne style CSS nadpisujące domyślne MkDocs Material</li>
+<li><strong>Data naprawy:</strong> 2026-12-21</li>
 </ul>
 <h3 id="tabele-dokadne-formatowanie-do-sprawdzenia">Tabele - dokładne formatowanie ⚠️ DO SPRAWDZENIA</h3>
 <ul>
@@ -457,6 +517,20 @@
 <ul>
 <li><strong>Problem:</strong> Załączniki 1-13 to obrazy (schematy, normy)</li>
 <li><strong>TODO:</strong> Konwersja załączników do obrazów i osadzenie w dokumencie</li>
+</ul>
+<h3 id="google-search-console-strona-zawiera-przekierowanie-wyjasnione">Google Search Console - "Strona zawiera przekierowanie" ✓ WYJAŚNIONE</h3>
+<ul>
+<li><strong>Problem:</strong> Google zgłasza redirect dla URL bez trailing slash</li>
+<li><strong>Przyczyna:</strong> GitHub Pages automatycznie przekierowuje <code>/prawo</code> → <code>/prawo/</code> (normalne zachowanie)</li>
+<li><strong>Rozwiązanie:</strong> Użyć "Poproś o indeksowanie" dla URL z trailing slash (np. <code>https://iabim.eu/prawo/</code>)</li>
+<li><strong>Data:</strong> 2026-12-21</li>
+</ul>
+<h3 id="google-search-console-sitemap-nie-udao-sie-pobrac-wyjasnione">Google Search Console - Sitemap "Nie udało się pobrać" ✓ WYJAŚNIONE</h3>
+<ul>
+<li><strong>Problem:</strong> Stary wpis sitemap (z marca) pokazuje błąd pobierania</li>
+<li><strong>Weryfikacja:</strong> Sitemap <code>https://iabim.eu/sitemap.xml</code> jest dostępny i prawidłowy (77 URL-i)</li>
+<li><strong>Rozwiązanie:</strong> Usunąć stary wpis i dodać ponownie w Google Search Console</li>
+<li><strong>Data:</strong> 2026-12-21</li>
 </ul>
 <hr />
 <h3 id="spis-tresci-pusty-po-deploy-naprawione">~~Spis treści pusty po deploy~~ ✓ NAPRAWIONE</h3>
@@ -478,26 +552,29 @@
 </ul>
 <hr />
 <h2 id="markery-wznowienia-pracy">Markery wznowienia pracy</h2>
-<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 2 - Pełna konwersja § 1-395
-STATUS: TEST 80% OK
-NASTĘPNY KROK: Poprawić spis treści (zwijanie) + sprawdzić tabele
+<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 3 - Podział na działy + SEO + zwijane menu
+STATUS: ZAKOŃCZONY ✓
+NASTĘPNY KROK: Etap 4 (Wyszukiwarka) lub Etap 5 (Załączniki)
 
 PLIKI DO EDYCJI:
-- prawo_input/konwerter_wt.py (zwijany TOC)
-- docs/prawo/prawo.css (style dla TOC)
-- docs/prawo/warunki-techniczne.md (generowany)
+- prawo_input/konwerter_wt.py (główny konwerter)
+- docs/prawo/prawo.css (style)
+- docs/prawo/warunki-techniczne/*.md (generowane automatycznie)
 
 CO DZIAŁA:
-- Wszystkie 13 działów (I-XIII)
-- Wszystkie 395 paragrafów
-- Hierarchia DZIAŁ → Rozdział → § → ustęp → punkt
-- Linki w spisie treści do działów/rozdziałów
-- Linki wewnętrzne między paragrafami
+- 13 podstron (1 na dział) + strona główna
+- Wszystkie 395 paragrafów z ID (par-X-ust-Y-pkt-Z)
+- Zwijane menu TOC (details/summary)
+- Nawigacja między działami
+- Linki do paragrafów w innych działach
+- SEO: unikalne tytuły i opisy dla każdego działu
+- Mobile: wyłączone animacje hero
 
-DO POPRAWY:
-- Spis treści nie zwija się (problem z MkDocs Material)
-- Sprawdzić formatowanie tabel
-- Załączniki (obrazy JPG) - osobny etap
+DO ZROBIENIA (opcjonalnie):
+- Scroll spy (podświetlanie aktywnego §)
+- Własna wyszukiwarka
+- Załączniki (obrazy JPG)
+- Schema.org
 </code></pre></div>
 <hr />
 <h2 id="notatki-techniczne">Notatki techniczne</h2>
@@ -513,12 +590,25 @@ DO POPRAWY:
 <h3 id="klasy-css">Klasy CSS:</h3>
 <ul>
 <li><code>.prawo-dokument</code> - kontener główny</li>
-<li><code>.prawo-toc</code> - spis treści (fixed left)</li>
-<li><code>.prawo-tresc</code> - treść dokumentu</li>
+<li><code>.prawo-toc</code> - spis treści (fixed left, 410px)</li>
+<li><code>.prawo-tresc</code> - treść dokumentu (margin-left: 420px)</li>
 <li><code>.prawo-paragraf</code> - nagłówek § z id</li>
 <li><code>.prawo-ustep</code>, <code>.prawo-punkt</code>, <code>.prawo-litera</code>, <code>.prawo-tiret</code></li>
 <li><code>.prawo-tabela</code> - tabele prawne</li>
 <li><code>.prawo-powrot</code> - przycisk powrotu</li>
+<li><code>.toc-dzial</code> - element działu w TOC</li>
+<li><code>.toc-current</code> - aktualnie wyświetlany dział (bold)</li>
+<li><code>.toc-simple</code> - dział bez rozwijania</li>
+<li><code>.prawo-index-lista</code> - lista działów na stronie głównej</li>
+</ul>
+<h3 id="funkcje-konwertera-konwerter_wtpy">Funkcje konwertera (konwerter_wt.py):</h3>
+<ul>
+<li><code>get_dzial_keywords()</code> - generuje słowa kluczowe SEO z nazw rozdziałów</li>
+<li><code>get_dzial_par_range()</code> - zwraca zakres paragrafów (§ X-Y)</li>
+<li><code>build_par_to_dzial_map()</code> - mapowanie paragraf → dział dla linków</li>
+<li><code>split_content_by_dzial()</code> - dzieli content na 13 części</li>
+<li><code>generate_toc_html_for_nav()</code> - TOC z nawigacją między działami</li>
+<li><code>content_to_html_dzial()</code> - HTML dla pojedynczego działu</li>
 </ul>
 
 
