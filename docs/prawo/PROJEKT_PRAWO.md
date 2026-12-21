@@ -1,9 +1,9 @@
 # Projekt: Sekcja PRAWO - Warunki Techniczne
 
-## STATUS: ETAP 1 - TEST OK ✓
+## STATUS: ETAP 2 - TEST 80% OK | DO POPRAWY SPIS TREŚCI
 
 **Data:** 2026-12-21
-**Ostatni etap:** Próbka § 238-245 z formatowaniem
+**Ostatni etap:** Pełna konwersja § 1-395 (wszystkie 13 działów)
 
 ---
 
@@ -67,28 +67,60 @@
 
 ## BUGS / Do poprawy
 
-### Spis treści pusty po deploy
-- **Opis:** W `mkdocs serve` spis treści (§238-245) wyświetla się poprawnie, ale po `mkdocs gh-deploy` jest pusty
-- **Prawdopodobna przyczyna:** JavaScript generujący spis treści nie działa po deploy (problem z ładowaniem/timing)
-- **Priorytet:** WYSOKI - naprawić w Etapie 2
+### Spis treści - brak zwijania ⚠️ DO POPRAWY
+- **Problem:** Próby użycia `<details>/<summary>` powodowały niebieskie ikony MkDocs Material
+- **Stan:** Obecnie proste listy `<ul>/<li>` bez zwijania
+- **TODO:** Zaimplementować zwijanie przez JS bez konfliktów z MkDocs Material
+
+### Tabele - dokładne formatowanie ⚠️ DO SPRAWDZENIA
+- **Problem:** Połączone komórki mogą się niepoprawnie renderować
+- **TODO:** Przetestować wszystkie tabele w dokumencie
+
+### Załączniki (JPG) ⚠️ ETAP 5
+- **Problem:** Załączniki 1-13 to obrazy (schematy, normy)
+- **TODO:** Konwersja załączników do obrazów i osadzenie w dokumencie
+
+---
+
+### ~~Spis treści pusty po deploy~~ ✓ NAPRAWIONE
+- **Rozwiązanie:** Zamiana dynamicznego JS na statyczny HTML generowany przez konwerter Python
+- **Data naprawy:** 2026-12-21
+
+### ~~Hierarchia numeracji (ustępy/punkty)~~ ✓ NAPRAWIONE
+- **Problem:** § 243 miał "§ 243. 1." w jednej linii, brak numeracji ust. 2-6
+- **Rozwiązanie:** Podejście kontekstowe - wykrywanie dwukropka
+- **Data naprawy:** 2026-12-21
+
+### ~~DZIAŁ V nie linkował~~ ✓ NAPRAWIONE
+- **Problem:** DZIAŁ V (bez rozdziałów) miał pusty TOC i linkował do § 1
+- **Rozwiązanie:** Obsługa paragrafów bezpośrednio w dziale (bez rozdziału)
+- **Data naprawy:** 2026-12-21
 
 ---
 
 ## Markery wznowienia pracy
 
 ```
-OSTATNI ETAP: Etap 1 - Próbka § 238-245
-STATUS: TEST OK ✓
-NASTĘPNY KROK: Etap 2 - Pełna konwersja dokumentu
+OSTATNI ETAP: Etap 2 - Pełna konwersja § 1-395
+STATUS: TEST 80% OK
+NASTĘPNY KROK: Poprawić spis treści (zwijanie) + sprawdzić tabele
 
 PLIKI DO EDYCJI:
-- prawo_input/konwerter_wt.py (rozbudowa parsera)
-- docs/prawo/warunki-techniczne.md (pełna treść)
+- prawo_input/konwerter_wt.py (zwijany TOC)
+- docs/prawo/prawo.css (style dla TOC)
+- docs/prawo/warunki-techniczne.md (generowany)
 
-KONTEKST:
-- Skrypt konwersji działa dla § 238-245
-- Tabele wymagają poprawy (połączone komórki)
-- Layout i style są zaakceptowane
+CO DZIAŁA:
+- Wszystkie 13 działów (I-XIII)
+- Wszystkie 395 paragrafów
+- Hierarchia DZIAŁ → Rozdział → § → ustęp → punkt
+- Linki w spisie treści do działów/rozdziałów
+- Linki wewnętrzne między paragrafami
+
+DO POPRAWY:
+- Spis treści nie zwija się (problem z MkDocs Material)
+- Sprawdzić formatowanie tabel
+- Załączniki (obrazy JPG) - osobny etap
 ```
 
 ---

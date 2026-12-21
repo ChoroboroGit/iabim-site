@@ -7,8 +7,21 @@ from docx import Document
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
 import re
 from pathlib import Path
+
+
+def get_list_info(paragraph):
+    """Pobiera info o liście numerowanej DOCX: (is_list, indent_level)"""
+    pPr = paragraph._element.find(qn('w:pPr'))
+    if pPr is not None:
+        numPr = pPr.find(qn('w:numPr'))
+        if numPr is not None:
+            ilvl = numPr.find(qn('w:ilvl'))
+            level = int(ilvl.get(qn('w:val'))) if ilvl is not None else 0
+            return (True, level)
+    return (False, -1)
 
 DOCX_PATH = Path(__file__).parent / "D20261579.docx"
 OUTPUT_DIR = Path(__file__).parent.parent / "docs" / "prawo"
@@ -43,8 +56,11 @@ def extract_range(doc, start_par: int, end_par: int):
     """Ekstrahuje zawartość od § start do § end"""
     in_range = False
     content = []
-    start_pattern = f"§ {start_par}"
-    end_pattern = f"§ {end_par}"
+    current_par_num = None
+    ustep_counter = 0
+    punkt_counter = 0
+    expecting_points = False  # Flaga: po dwukropku oczekujemy podpunktów
+    previous_text = ""
 
     for element in doc.element.body:
         if element.tag.endswith('p'):
@@ -61,12 +77,85 @@ def extract_range(doc, start_par: int, end_par: int):
 
             if in_range and text:
                 style = para.style.name if para.style else ""
+
+                # Sprawdź czy to nowy paragraf: § X. 1. Treść...
+                par_match = re.match(r'^§\s*(\d+)\.\s*(\d+)\.\s*(.+)', text)
+                if par_match:
+                    par_num = par_match.group(1)
+                    ust_num = par_match.group(2)
+                    ust_text = par_match.group(3)
+                    current_par_num = par_num
+                    ustep_counter = int(ust_num)
+                    punkt_counter = 0
+                    expecting_points = False
+
+                    # Rozdziel: najpierw sam paragraf, potem ustęp
+                    content.append(('P', style, f'§ {par_num}.'))
+                    content.append(('P', style, f'{ust_num}. {ust_text}'))
+                    previous_text = ust_text
+                    continue
+
+                # Sprawdź czy to paragraf bez ustępu: § X. Treść...
+                par_match = re.match(r'^§\s*(\d+)\.\s*(.+)', text)
+                if par_match and not re.match(r'^\d+\.', par_match.group(2)):
+                    par_num = par_match.group(1)
+                    current_par_num = par_num
+                    ustep_counter = 0
+                    punkt_counter = 0
+                    expecting_points = False
+                    content.append(('P', style, text))
+                    previous_text = text
+                    continue
+
+                # Sprawdź czy ma już numer w tekście
+                has_ustep = re.match(r'^(\d+)\.\s+', text)
+                has_punkt = re.match(r'^(\d+)\)\s+', text)
+                has_litera = re.match(r'^([a-z])\)\s+', text)
+
+                # Ustęp z numerem w tekście - zamyka listę podpunktów
+                if has_ustep:
+                    ustep_counter = int(has_ustep.group(1))
+                    punkt_counter = 0
+                    expecting_points = False
+                    content.append(('P', style, text))
+                    previous_text = text
+                    continue
+
+                # Punkt lub litera już w tekście
+                if has_punkt or has_litera:
+                    content.append(('P', style, text))
+                    previous_text = text
+                    continue
+
+                # Sprawdź czy paragraf jest częścią listy numerowanej (brakujący numer)
+                is_list, level = get_list_info(para)
+
+                if is_list and current_par_num:
+                    # Jeśli poprzedni tekst kończył się dwukropkiem - oczekujemy podpunktów
+                    if previous_text.rstrip().endswith(':'):
+                        expecting_points = True
+                        punkt_counter = 0
+
+                    if expecting_points:
+                        # Po dwukropku - to są podpunkty (1), 2), 3)...)
+                        punkt_counter += 1
+                        text = f'{punkt_counter}) {text}'
+                    else:
+                        # Normalny ustęp
+                        ustep_counter += 1
+                        punkt_counter = 0
+                        text = f'{ustep_counter}. {text}'
+
                 content.append(('P', style, text))
+                previous_text = text
 
         elif element.tag.endswith('tbl') and in_range:
             table = Table(element, doc)
             table_data = get_merged_cell_text(table)
             content.append(('T', table_data))
+            # Tabela zamyka kontekst dwukropka (jest "odpowiedzią" na niego)
+            expecting_points = False
+            previous_text = "[TABELA]"  # Reset - tabela nie kończy się dwukropkiem
 
     return content
 
@@ -74,12 +163,23 @@ def extract_range(doc, start_par: int, end_par: int):
 def classify_paragraph(text: str) -> tuple:
     """Klasyfikuje typ paragrafu i zwraca (typ, numer/None, treść)"""
 
-    # Rozdział
-    if text.startswith('Rozdział'):
-        return ('rozdzial', None, text)
+    # DZIAŁ z numerem rzymskim: DZIAŁ I, DZIAŁ II, etc.
+    match = re.match(r'^DZIAŁ\s+([IVXLCDM]+)\s*$', text)
+    if match:
+        return ('dzial', match.group(1), text)
 
-    # Paragraf: § 238. 1. Treść...
-    match = re.match(r'^§\s*(\d+)\.\s*(.*)', text)
+    # Rozdział z numerem: Rozdział 1, Rozdział 2, etc.
+    match = re.match(r'^Rozdział\s+(\d+)\s*$', text)
+    if match:
+        return ('rozdzial', match.group(1), text)
+
+    # Paragraf sam (bez ustępu): § 238.
+    match = re.match(r'^§\s*(\d+)\.\s*$', text)
+    if match:
+        return ('paragraf', match.group(1), text)
+
+    # Paragraf z treścią (bez numeru ustępu): § 238. Treść...
+    match = re.match(r'^§\s*(\d+)\.\s+(.+)', text)
     if match:
         return ('paragraf', match.group(1), text)
 
@@ -121,22 +221,139 @@ def escape_html(text: str) -> str:
     return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
+def build_toc_hierarchy(content: list) -> list:
+    """Buduje hierarchiczną strukturę spisu treści: działy -> rozdziały -> paragrafy"""
+    hierarchy = []
+    current_dzial = None
+    current_rozdzial = None
+    orphan_paragrafy = []  # Paragrafy przed pierwszym działem
+
+    i = 0
+    while i < len(content):
+        item = content[i]
+        if item[0] != 'P':
+            i += 1
+            continue
+
+        text = item[2]
+        par_type, num, _ = classify_paragraph(text)
+
+        if par_type == 'dzial':
+            # Sprawdź czy następny element to tytuł działu
+            tytul = ""
+            if i + 1 < len(content) and content[i + 1][0] == 'P':
+                next_text = content[i + 1][2]
+                next_type, _, _ = classify_paragraph(next_text)
+                if next_type == 'tekst':
+                    tytul = next_text
+            current_dzial = {'num': num, 'tytul': tytul, 'rozdzialy': []}
+            hierarchy.append(current_dzial)
+            current_rozdzial = None
+
+        elif par_type == 'rozdzial':
+            # Sprawdź czy następny element to tytuł rozdziału
+            tytul = ""
+            if i + 1 < len(content) and content[i + 1][0] == 'P':
+                next_text = content[i + 1][2]
+                next_type, _, _ = classify_paragraph(next_text)
+                if next_type == 'tekst':
+                    tytul = next_text
+            current_rozdzial = {'num': num, 'tytul': tytul, 'paragrafy': []}
+            if current_dzial:
+                current_dzial['rozdzialy'].append(current_rozdzial)
+            else:
+                # Rozdział bez działu - dodaj do hierarchy bezpośrednio
+                hierarchy.append({'num': None, 'tytul': '', 'rozdzialy': [current_rozdzial]})
+
+        elif par_type == 'paragraf':
+            if current_rozdzial:
+                current_rozdzial['paragrafy'].append(num)
+            elif current_dzial:
+                # Paragraf bezpośrednio w dziale (bez rozdziału)
+                if not current_dzial['rozdzialy'] or current_dzial['rozdzialy'][-1]['num'] is not None:
+                    # Dodaj "pusty" rozdział dla paragrafów bezpośrednich
+                    current_dzial['rozdzialy'].append({'num': None, 'tytul': '', 'paragrafy': []})
+                current_dzial['rozdzialy'][-1]['paragrafy'].append(num)
+            elif not current_dzial:
+                # Paragraf przed pierwszym działem - "sierota"
+                orphan_paragrafy.append(num)
+
+        i += 1
+
+    # Dodaj sieroty na początek jako "DZIAŁ I - Przepisy ogólne"
+    if orphan_paragrafy:
+        orphan_dzial = {
+            'num': 'I',
+            'tytul': 'Przepisy ogólne',
+            'rozdzialy': [{'num': None, 'tytul': '', 'paragrafy': orphan_paragrafy}]
+        }
+        hierarchy.insert(0, orphan_dzial)
+
+    return hierarchy
+
+
+def generate_toc_html(hierarchy: list) -> str:
+    """Generuje HTML - proste listy bez zwijania"""
+    toc = []
+    toc.append('    <ul class="toc-lista">')
+
+    for dzial in hierarchy:
+        if dzial['num']:
+            dzial_id = f"dzial-{dzial['num']}"
+            dzial_label = f"DZIAŁ {dzial['num']}"
+            if dzial['tytul']:
+                dzial_label += f" – {dzial['tytul']}"
+
+            toc.append(f'      <li class="toc-dzial"><a href="#{dzial_id}">{dzial_label}</a>')
+            toc.append(f'        <ul>')
+
+            for rozdzial in dzial['rozdzialy']:
+                if rozdzial['num']:
+                    rozdzial_id = f"rozdzial-{dzial['num']}-{rozdzial['num']}"
+                    rozdzial_label = f"Rozdział {rozdzial['num']}"
+                    if rozdzial['tytul']:
+                        rozdzial_label += f" – {rozdzial['tytul']}"
+
+                    toc.append(f'          <li class="toc-rozdzial"><a href="#{rozdzial_id}">{rozdzial_label}</a></li>')
+                else:
+                    for par_num in rozdzial['paragrafy']:
+                        toc.append(f'          <li class="toc-par"><a href="#par-{par_num}">§ {par_num}</a></li>')
+
+            toc.append(f'        </ul>')
+            toc.append(f'      </li>')
+
+    toc.append('    </ul>')
+    return '\n'.join(toc)
+
+
 def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
     """Konwertuje zawartość do HTML zgodnego ze stylem strony"""
+
+    # Buduj hierarchię dla spisu treści
+    hierarchy = build_toc_hierarchy(content)
+    toc_html = generate_toc_html(hierarchy)
 
     html = []
     html.append(f'''<div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
     <h4>Spis treści</h4>
-    <ul id="toc-list"></ul>
+{toc_html}
   </div>
 
   <article class="prawo-tresc">
 ''')
 
     current_par = None
+    current_dzial = None
+    current_rozdzial = None
+    skip_next = False  # Flaga do pomijania tytułów działów/rozdziałów
+    added_dzial_I = False  # Czy dodano syntetyczny DZIAŁ I
 
-    for item in content:
+    for i, item in enumerate(content):
+        if skip_next:
+            skip_next = False
+            continue
+
         if item[0] == 'P':
             style, text = item[1], item[2]
             text_escaped = escape_html(text)
@@ -144,8 +361,41 @@ def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
 
             par_type, num, _ = classify_paragraph(text)
 
-            if par_type == 'rozdzial':
-                html.append(f'    <h2 class="prawo-rozdzial">{text_linked}</h2>')
+            # Dodaj syntetyczny DZIAŁ I przed pierwszym paragrafem jeśli nie było żadnego działu
+            if par_type == 'paragraf' and not current_dzial and not added_dzial_I:
+                html.append(f'    <h1 id="dzial-I" class="prawo-dzial" data-dzial="I">DZIAŁ I</h1>')
+                html.append(f'    <p class="prawo-dzial-tytul">Przepisy ogólne</p>')
+                added_dzial_I = True
+
+            if par_type == 'dzial':
+                current_dzial = num
+                dzial_id = f"dzial-{num}"
+                # Sprawdź czy następny element to tytuł
+                tytul = ""
+                if i + 1 < len(content) and content[i + 1][0] == 'P':
+                    next_text = content[i + 1][2]
+                    next_type, _, _ = classify_paragraph(next_text)
+                    if next_type == 'tekst':
+                        tytul = escape_html(next_text)
+                        skip_next = True
+                html.append(f'    <h1 id="{dzial_id}" class="prawo-dzial" data-dzial="{num}">DZIAŁ {num}</h1>')
+                if tytul:
+                    html.append(f'    <p class="prawo-dzial-tytul">{tytul}</p>')
+
+            elif par_type == 'rozdzial':
+                current_rozdzial = num
+                rozdzial_id = f"rozdzial-{current_dzial}-{num}" if current_dzial else f"rozdzial-{num}"
+                # Sprawdź czy następny element to tytuł
+                tytul = ""
+                if i + 1 < len(content) and content[i + 1][0] == 'P':
+                    next_text = content[i + 1][2]
+                    next_type, _, _ = classify_paragraph(next_text)
+                    if next_type == 'tekst':
+                        tytul = escape_html(next_text)
+                        skip_next = True
+                html.append(f'    <h2 id="{rozdzial_id}" class="prawo-rozdzial" data-rozdzial="{num}">Rozdział {num}</h2>')
+                if tytul:
+                    html.append(f'    <p class="prawo-rozdzial-tytul">{tytul}</p>')
 
             elif par_type == 'paragraf':
                 current_par = num
@@ -202,219 +452,6 @@ def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
     return '\n'.join(html)
 
 
-def generate_css() -> str:
-    """Generuje CSS dla sekcji Prawo"""
-    return '''/* === SEKCJA PRAWO - Warunki Techniczne === */
-
-.prawo-dokument {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  max-width: 100%;
-}
-
-@media screen and (min-width: 1200px) {
-  .prawo-dokument {
-    grid-template-columns: 250px 1fr;
-  }
-}
-
-/* --- Spis treści (boczny) --- */
-.prawo-toc {
-  position: sticky;
-  top: 4rem;
-  max-height: calc(100vh - 5rem);
-  overflow-y: auto;
-  padding: 1rem;
-  background: var(--md-code-bg-color, #f5f5f5);
-  border-radius: 4px;
-  font-size: 0.8rem;
-}
-
-.prawo-toc h4 {
-  margin: 0 0 0.5rem 0;
-  font-size: 0.85rem;
-  color: var(--md-default-fg-color--light);
-}
-
-.prawo-toc ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.prawo-toc li {
-  margin: 0.25rem 0;
-}
-
-.prawo-toc a {
-  color: var(--md-default-fg-color--light);
-  text-decoration: none;
-  display: block;
-  padding: 0.2rem 0;
-}
-
-.prawo-toc a:hover {
-  color: var(--md-accent-fg-color);
-}
-
-@media screen and (max-width: 1199px) {
-  .prawo-toc {
-    position: relative;
-    top: 0;
-    max-height: none;
-    margin-bottom: 1rem;
-  }
-}
-
-/* --- Treść dokumentu --- */
-.prawo-tresc {
-  line-height: 1.6;
-}
-
-/* Rozdział */
-.prawo-rozdzial {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--md-primary-fg-color);
-  margin: 2rem 0 1rem 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--md-primary-fg-color);
-}
-
-/* Paragraf */
-.prawo-paragraf {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--md-default-fg-color);
-  margin: 1.5rem 0 0.75rem 0;
-  padding: 0.5rem;
-  background: var(--md-code-bg-color, #f8f8f8);
-  border-left: 4px solid var(--md-primary-fg-color);
-  border-radius: 0 4px 4px 0;
-}
-
-.prawo-paragraf:target {
-  animation: highlight-pulse 2s ease-out;
-}
-
-@keyframes highlight-pulse {
-  0% { background-color: rgba(255, 235, 59, 0.5); }
-  100% { background-color: var(--md-code-bg-color, #f8f8f8); }
-}
-
-/* Ustęp */
-.prawo-ustep {
-  margin: 0.75rem 0 0.5rem 0;
-  text-align: justify;
-}
-
-/* Punkt */
-.prawo-punkt {
-  margin: 0.4rem 0 0.4rem 1.5rem;
-  text-align: justify;
-}
-
-/* Litera */
-.prawo-litera {
-  margin: 0.3rem 0 0.3rem 3rem;
-  text-align: justify;
-}
-
-/* Tiret */
-.prawo-tiret {
-  margin: 0.2rem 0 0.2rem 4rem;
-  text-align: justify;
-}
-
-/* Tekst ogólny */
-.prawo-tekst {
-  margin: 0.5rem 0;
-  text-align: justify;
-}
-
-/* Linki do paragrafów */
-.ref-paragraf {
-  color: var(--md-accent-fg-color);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.ref-paragraf:hover {
-  text-decoration: underline;
-}
-
-/* --- Tabele prawne --- */
-.prawo-tabela-wrapper {
-  overflow-x: auto;
-  margin: 1rem 0;
-}
-
-.prawo-tabela {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-  background: white;
-}
-
-.prawo-tabela th,
-.prawo-tabela td {
-  border: 1px solid var(--md-default-fg-color--lightest, #ddd);
-  padding: 0.5rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.prawo-tabela th {
-  background: var(--md-primary-fg-color);
-  color: white;
-  font-weight: 600;
-  text-align: center;
-}
-
-.prawo-tabela tr:nth-child(even) {
-  background: var(--md-code-bg-color, #f9f9f9);
-}
-
-.prawo-tabela tr:hover {
-  background: rgba(var(--md-accent-fg-color--transparent), 0.1);
-}
-
-/* Responsywność tabel */
-@media screen and (max-width: 768px) {
-  .prawo-tabela {
-    font-size: 0.75rem;
-  }
-
-  .prawo-tabela th,
-  .prawo-tabela td {
-    padding: 0.3rem;
-  }
-}
-
-/* --- Wyszukiwarka (placeholder na przyszłość) --- */
-.prawo-search {
-  margin-bottom: 1rem;
-  padding: 0.75rem;
-  background: var(--md-code-bg-color);
-  border-radius: 4px;
-}
-
-.prawo-search input {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
-
-.prawo-search input:focus {
-  outline: none;
-  border-color: var(--md-accent-fg-color);
-}
-'''
-
-
 def generate_markdown_wrapper(html_content: str, title: str) -> str:
     """Generuje plik Markdown z osadzonym HTML"""
     return f'''---
@@ -422,38 +459,22 @@ title: "{title}"
 description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (2026)"
 ---
 
+<a href="../" class="prawo-powrot">← Powrót</a>
+
 # Warunki Techniczne 2026
 
 <p class="prawo-meta">
 Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
-<em>Fragment: § 238–245 (Strefy pożarowe i oddzielenia przeciwpożarowe)</em>
+<em>§ 1–245</em>
 </p>
 
 {html_content}
-
-<script>
-// Automatyczne generowanie spisu treści
-document.addEventListener('DOMContentLoaded', function() {{
-  const tocList = document.getElementById('toc-list');
-  const paragraphs = document.querySelectorAll('.prawo-paragraf');
-
-  paragraphs.forEach(function(par) {{
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    const parNum = par.getAttribute('data-par');
-    a.href = '#par-' + parNum;
-    a.textContent = '§ ' + parNum;
-    li.appendChild(a);
-    tocList.appendChild(li);
-  }});
-}});
-</script>
 '''
 
 
 def main():
     print("=" * 60)
-    print("KONWERTER WT 2026 - § 238-245")
+    print("KONWERTER WT 2026 - § 1-245")
     print("=" * 60)
 
     # Utwórz katalog wyjściowy
@@ -464,8 +485,8 @@ def main():
     doc = Document(DOCX_PATH)
 
     # Ekstrahuj zakres
-    print("2. Ekstrakcja § 238-245...")
-    content = extract_range(doc, 238, 246)
+    print("2. Ekstrakcja § 1-245...")
+    content = extract_range(doc, 1, 400)  # Wszystkie paragrafy
     print(f"   Wyekstrahowano {len(content)} elementów")
 
     # Konwertuj do HTML
@@ -480,13 +501,6 @@ def main():
     md_path = OUTPUT_DIR / "warunki-techniczne.md"
     md_path.write_text(md_content, encoding='utf-8')
     print(f"   Zapisano: {md_path}")
-
-    # Generuj i zapisz CSS
-    print("5. Generowanie CSS...")
-    css_content = generate_css()
-    css_path = OUTPUT_DIR / "prawo.css"
-    css_path.write_text(css_content, encoding='utf-8')
-    print(f"   Zapisano: {css_path}")
 
     print("\n" + "=" * 60)
     print("GOTOWE!")
