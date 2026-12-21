@@ -8,8 +8,8 @@ stage: "Koncepcja"
 # RetailPark
 
 <div class="project-hero">
-  <a href="../../img/portfolio/piotrkow/01.jpg" class="glightbox" data-gallery="portfolio-piotrkow">
-    <img src="../../img/portfolio/piotrkow/01.jpg" alt="RetailPark">
+  <a href="../../img/portfolio/piotrkow/01.webp" class="glightbox" data-gallery="portfolio-piotrkow">
+    <img src="../../img/portfolio/piotrkow/01.webp" alt="RetailPark">
   </a>
 </div>
 
@@ -59,26 +59,26 @@ Nowoczesny park handlowy o czytelnej, modułowej strukturze architektonicznej, z
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/piotrkow/01.jpg" class="glightbox" data-gallery="portfolio-piotrkow">
-      <img src="../../img/portfolio/piotrkow/01.jpg" alt="01">
+    <a href="../../img/portfolio/piotrkow/01.webp" class="glightbox" data-gallery="portfolio-piotrkow">
+      <img src="../../img/portfolio/piotrkow/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/piotrkow/02.jpg" class="glightbox" data-gallery="portfolio-piotrkow">
-      <img src="../../img/portfolio/piotrkow/02.jpg" alt="02">
+    <a href="../../img/portfolio/piotrkow/02.webp" class="glightbox" data-gallery="portfolio-piotrkow">
+      <img src="../../img/portfolio/piotrkow/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/piotrkow/03.jpg" class="glightbox" data-gallery="portfolio-piotrkow">
-      <img src="../../img/portfolio/piotrkow/03.jpg" alt="03">
+    <a href="../../img/portfolio/piotrkow/03.webp" class="glightbox" data-gallery="portfolio-piotrkow">
+      <img src="../../img/portfolio/piotrkow/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/piotrkow/04_.jpeg" class="glightbox" data-gallery="portfolio-piotrkow">
-      <img src="../../img/portfolio/piotrkow/04_.jpeg" alt="04 ">
+    <a href="../../img/portfolio/piotrkow/04_.webp" class="glightbox" data-gallery="portfolio-piotrkow">
+      <img src="../../img/portfolio/piotrkow/04_.webp" alt="04 ">
       <figcaption>04 </figcaption>
     </a>
   </figure>

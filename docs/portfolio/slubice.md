@@ -8,8 +8,8 @@ stage: "Koncepcja"
 # RetailPark
 
 <div class="project-hero">
-  <a href="../../img/portfolio/slubice/00.jpg" class="glightbox" data-gallery="portfolio-slubice">
-    <img src="../../img/portfolio/slubice/00.jpg" alt="RetailPark">
+  <a href="../../img/portfolio/slubice/00.webp" class="glightbox" data-gallery="portfolio-slubice">
+    <img src="../../img/portfolio/slubice/00.webp" alt="RetailPark">
   </a>
 </div>
 
@@ -61,50 +61,50 @@ Nowoczesny park handlowy o czytelnej, modułowej strukturze architektonicznej, z
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/00.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/00.jpg" alt="00">
+    <a href="../../img/portfolio/slubice/00.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/01.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/01.jpg" alt="01">
+    <a href="../../img/portfolio/slubice/01.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/02.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/02.jpg" alt="02">
+    <a href="../../img/portfolio/slubice/02.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/03.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/03.jpg" alt="03">
+    <a href="../../img/portfolio/slubice/03.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/04.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/04.jpg" alt="04">
+    <a href="../../img/portfolio/slubice/04.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/04.webp" alt="04">
       <figcaption>04</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/05.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/05.jpg" alt="05">
+    <a href="../../img/portfolio/slubice/05.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/05.webp" alt="05">
       <figcaption>05</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/06.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/06.jpg" alt="06">
+    <a href="../../img/portfolio/slubice/06.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/06.webp" alt="06">
       <figcaption>06</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slubice/07.jpg" class="glightbox" data-gallery="portfolio-slubice">
-      <img src="../../img/portfolio/slubice/07.jpg" alt="07">
+    <a href="../../img/portfolio/slubice/07.webp" class="glightbox" data-gallery="portfolio-slubice">
+      <img src="../../img/portfolio/slubice/07.webp" alt="07">
       <figcaption>07</figcaption>
     </a>
   </figure>

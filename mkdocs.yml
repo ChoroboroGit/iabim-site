@@ -32,7 +32,6 @@ extra_javascript:
   - js/wiedza-filter.js
   - js/slider.js
   - js/prawo-toc.js?v=2
-  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
   - js/mermaid-init.js
 
 plugins:

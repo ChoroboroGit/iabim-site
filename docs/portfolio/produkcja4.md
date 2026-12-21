@@ -8,8 +8,8 @@ stage: "W przygotowaniu do realizacji"
 # Budynek produkcyjny SOPP Packaging
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja4/00_1.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-    <img src="../../img/portfolio/produkcja4/00_1.jpg" alt="Budynek produkcyjny SOPP Packaging">
+  <a href="../../img/portfolio/produkcja4/000.webp" class="glightbox" data-gallery="portfolio-produkcja4">
+    <img src="../../img/portfolio/produkcja4/000.webp" alt="Budynek produkcyjny SOPP Packaging">
   </a>
 </div>
 
@@ -67,21 +67,21 @@ Część biurowo-socjalna stanowi integralny element kompleksu, zapewniając zap
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja4/00_1.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-      <img src="../../img/portfolio/produkcja4/00_1.jpg" alt="00 1">
+    <a href="../../img/portfolio/produkcja4/000.webp" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/000.webp" alt="000">
+      <figcaption>000</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/produkcja4/00_1.webp" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/00_1.webp" alt="00 1">
       <figcaption>00 1</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja4/02_B.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-      <img src="../../img/portfolio/produkcja4/02_B.jpg" alt="02 B">
+    <a href="../../img/portfolio/produkcja4/02_B.webp" class="glightbox" data-gallery="portfolio-produkcja4">
+      <img src="../../img/portfolio/produkcja4/02_B.webp" alt="02 B">
       <figcaption>02 B</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja4/02A.jpg" class="glightbox" data-gallery="portfolio-produkcja4">
-      <img src="../../img/portfolio/produkcja4/02A.jpg" alt="02A">
-      <figcaption>02A</figcaption>
     </a>
   </figure>
 </div>

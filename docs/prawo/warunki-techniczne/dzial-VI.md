@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ VI – Bezpieczeństwo pożarowe"
-description: "Warunki Techniczne 2026 – DZIAŁ VI"
+title: "DZIAŁ VI Warunki Techniczne 2026 – Bezpieczeństwo pożarowe"
+description: "Warunki Techniczne 2026 DZIAŁ VI: Zasady ogólne, Odporność pożarowa budynków, Strefy pożarowe i oddzielenia przeciwpożarowe i inne. Przepisy § 217-319."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

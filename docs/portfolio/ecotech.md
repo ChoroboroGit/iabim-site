@@ -8,8 +8,8 @@ stage: "Koncepcja konkursowa"
 # EcoTech
 
 <div class="project-hero">
-  <a href="../../img/portfolio/ecotech/00.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-    <img src="../../img/portfolio/ecotech/00.jpg" alt="EcoTech">
+  <a href="../../img/portfolio/ecotech/00.webp" class="glightbox" data-gallery="portfolio-ecotech">
+    <img src="../../img/portfolio/ecotech/00.webp" alt="EcoTech">
   </a>
 </div>
 
@@ -59,32 +59,32 @@ Projekt centrum edukacji ekologicznej w Lublinie, łączący funkcje biurowe, la
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/ecotech/00.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-      <img src="../../img/portfolio/ecotech/00.jpg" alt="00">
+    <a href="../../img/portfolio/ecotech/00.webp" class="glightbox" data-gallery="portfolio-ecotech">
+      <img src="../../img/portfolio/ecotech/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/ecotech/01.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-      <img src="../../img/portfolio/ecotech/01.jpg" alt="01">
+    <a href="../../img/portfolio/ecotech/01.webp" class="glightbox" data-gallery="portfolio-ecotech">
+      <img src="../../img/portfolio/ecotech/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/ecotech/01B.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-      <img src="../../img/portfolio/ecotech/01B.jpg" alt="01B">
+    <a href="../../img/portfolio/ecotech/01B.webp" class="glightbox" data-gallery="portfolio-ecotech">
+      <img src="../../img/portfolio/ecotech/01B.webp" alt="01B">
       <figcaption>01B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/ecotech/02.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-      <img src="../../img/portfolio/ecotech/02.jpg" alt="02">
+    <a href="../../img/portfolio/ecotech/02.webp" class="glightbox" data-gallery="portfolio-ecotech">
+      <img src="../../img/portfolio/ecotech/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/ecotech/03.jpg" class="glightbox" data-gallery="portfolio-ecotech">
-      <img src="../../img/portfolio/ecotech/03.jpg" alt="03">
+    <a href="../../img/portfolio/ecotech/03.webp" class="glightbox" data-gallery="portfolio-ecotech">
+      <img src="../../img/portfolio/ecotech/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>

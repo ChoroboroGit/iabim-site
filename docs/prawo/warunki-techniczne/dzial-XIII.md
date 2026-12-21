@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ XIII – Przepisy przejściowe i końcowe"
-description: "Warunki Techniczne 2026 – DZIAŁ XIII"
+title: "DZIAŁ XIII Warunki Techniczne 2026 – Przepisy przejściowe i końcowe"
+description: "Warunki Techniczne 2026 DZIAŁ XIII: Przepisy przejściowe i końcowe. Przepisy § 393-395."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

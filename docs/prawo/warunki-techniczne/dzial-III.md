@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ III – Budynki i pomieszczenia"
-description: "Warunki Techniczne 2026 – DZIAŁ III"
+title: "DZIAŁ III Warunki Techniczne 2026 – Budynki i pomieszczenia"
+description: "Warunki Techniczne 2026 DZIAŁ III: Wymagania ogólne, Oświetlenie i nasłonecznienie, Wejścia do budynków i lokali mieszkalnych i inne. Przepisy § 39-109."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

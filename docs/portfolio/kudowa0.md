@@ -8,8 +8,8 @@ stage: "Koncpecja wielobranżowa"
 # Kudowa-apartamenty
 
 <div class="project-hero">
-  <a href="../../img/portfolio/kudowa0/00.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-    <img src="../../img/portfolio/kudowa0/00.jpg" alt="Kudowa-apartamenty">
+  <a href="../../img/portfolio/kudowa0/00.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+    <img src="../../img/portfolio/kudowa0/00.webp" alt="Kudowa-apartamenty">
   </a>
 </div>
 
@@ -59,32 +59,32 @@ Wielokondygnacyjny budynek wielorodzinny w centrum Kudowy‑Zdrój, składający
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/00.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/00.jpg" alt="00">
+    <a href="../../img/portfolio/kudowa0/00.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/01.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/01.jpg" alt="01">
+    <a href="../../img/portfolio/kudowa0/01.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/02.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/02.jpg" alt="02">
+    <a href="../../img/portfolio/kudowa0/02.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/03.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/03.jpg" alt="03">
+    <a href="../../img/portfolio/kudowa0/03.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/kudowa0/04.jpg" class="glightbox" data-gallery="portfolio-kudowa0">
-      <img src="../../img/portfolio/kudowa0/04.jpg" alt="04">
+    <a href="../../img/portfolio/kudowa0/04.webp" class="glightbox" data-gallery="portfolio-kudowa0">
+      <img src="../../img/portfolio/kudowa0/04.webp" alt="04">
       <figcaption>04</figcaption>
     </a>
   </figure>

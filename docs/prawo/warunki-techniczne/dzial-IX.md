@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ IX – Ochrona przed hałasem i drganiami"
-description: "Warunki Techniczne 2026 – DZIAŁ IX"
+title: "DZIAŁ IX Warunki Techniczne 2026 – Ochrona przed hałasem i drganiami"
+description: "Warunki Techniczne 2026 DZIAŁ IX: Ochrona przed hałasem i drganiami. Przepisy § 351-355."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

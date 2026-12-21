@@ -8,8 +8,8 @@ stage: "Koncepcja wielobranżowa"
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja1/00.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-    <img src="../../img/portfolio/produkcja1/00.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja1/00.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+    <img src="../../img/portfolio/produkcja1/00.webp" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -65,44 +65,44 @@ Obiekt przemysłowy dla branży spożywczej wykonany na zlecenie firmy Metroplan
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/00.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/00.jpg" alt="00">
+    <a href="../../img/portfolio/produkcja1/00.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/00A.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/00A.jpg" alt="00A">
+    <a href="../../img/portfolio/produkcja1/00A.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00A.webp" alt="00A">
       <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/00B.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/00B.jpg" alt="00B">
+    <a href="../../img/portfolio/produkcja1/00B.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00B.webp" alt="00B">
       <figcaption>00B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/00C.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/00C.jpg" alt="00C">
+    <a href="../../img/portfolio/produkcja1/00C.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/00C.webp" alt="00C">
       <figcaption>00C</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/01.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/01.jpg" alt="01">
+    <a href="../../img/portfolio/produkcja1/01.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/01A.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/01A.jpg" alt="01A">
+    <a href="../../img/portfolio/produkcja1/01A.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/01A.webp" alt="01A">
       <figcaption>01A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja1/02.jpg" class="glightbox" data-gallery="portfolio-produkcja1">
-      <img src="../../img/portfolio/produkcja1/02.jpg" alt="02">
+    <a href="../../img/portfolio/produkcja1/02.webp" class="glightbox" data-gallery="portfolio-produkcja1">
+      <img src="../../img/portfolio/produkcja1/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>

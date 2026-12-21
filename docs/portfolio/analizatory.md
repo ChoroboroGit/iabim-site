@@ -8,8 +8,8 @@ stage: "W trakcie realizacji"
 # Analizator metanu PSG
 
 <div class="project-hero">
-  <a href="../../img/portfolio/analizatory/00.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-    <img src="../../img/portfolio/analizatory/00.jpg" alt="Analizator metanu PSG">
+  <a href="../../img/portfolio/analizatory/00.webp" class="glightbox" data-gallery="portfolio-analizatory">
+    <img src="../../img/portfolio/analizatory/00.webp" alt="Analizator metanu PSG">
   </a>
 </div>
 
@@ -88,32 +88,32 @@ Koordynacja wieloelementowego procesu projektowego w skali całej sieci lokaliza
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/analizatory/00.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-      <img src="../../img/portfolio/analizatory/00.jpg" alt="00">
+    <a href="../../img/portfolio/analizatory/00.webp" class="glightbox" data-gallery="portfolio-analizatory">
+      <img src="../../img/portfolio/analizatory/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/analizatory/01.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-      <img src="../../img/portfolio/analizatory/01.jpg" alt="01">
+    <a href="../../img/portfolio/analizatory/01.webp" class="glightbox" data-gallery="portfolio-analizatory">
+      <img src="../../img/portfolio/analizatory/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/analizatory/02.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-      <img src="../../img/portfolio/analizatory/02.jpg" alt="02">
+    <a href="../../img/portfolio/analizatory/02.webp" class="glightbox" data-gallery="portfolio-analizatory">
+      <img src="../../img/portfolio/analizatory/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/analizatory/03.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-      <img src="../../img/portfolio/analizatory/03.jpg" alt="03">
+    <a href="../../img/portfolio/analizatory/03.webp" class="glightbox" data-gallery="portfolio-analizatory">
+      <img src="../../img/portfolio/analizatory/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/analizatory/04.jpg" class="glightbox" data-gallery="portfolio-analizatory">
-      <img src="../../img/portfolio/analizatory/04.jpg" alt="04">
+    <a href="../../img/portfolio/analizatory/04.webp" class="glightbox" data-gallery="portfolio-analizatory">
+      <img src="../../img/portfolio/analizatory/04.webp" alt="04">
       <figcaption>04</figcaption>
     </a>
   </figure>

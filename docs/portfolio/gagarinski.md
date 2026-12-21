@@ -8,8 +8,8 @@ stage: "Zrealizowany"
 # Gagarinski center
 
 <div class="project-hero">
-  <a href="../../img/portfolio/gagarinski/Ashan_0024.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-    <img src="../../img/portfolio/gagarinski/Ashan_0024.jpg" alt="Gagarinski center">
+  <a href="../../img/portfolio/gagarinski/Ashan_0024.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+    <img src="../../img/portfolio/gagarinski/Ashan_0024.webp" alt="Gagarinski center">
   </a>
 </div>
 
@@ -64,50 +64,50 @@ Wielokondygnacyjne centrum handlowe zlokalizowane w centrum Moskwy, łączące f
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0024.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0024.jpg" alt="Ashan 0024">
+    <a href="../../img/portfolio/gagarinski/Ashan_0024.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0024.webp" alt="Ashan 0024">
       <figcaption>Ashan 0024</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0055.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0055.jpg" alt="Ashan 0055">
+    <a href="../../img/portfolio/gagarinski/Ashan_0055.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0055.webp" alt="Ashan 0055">
       <figcaption>Ashan 0055</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0063.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0063.jpg" alt="Ashan 0063">
+    <a href="../../img/portfolio/gagarinski/Ashan_0063.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0063.webp" alt="Ashan 0063">
       <figcaption>Ashan 0063</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0090.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0090.jpg" alt="Ashan 0090">
+    <a href="../../img/portfolio/gagarinski/Ashan_0090.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0090.webp" alt="Ashan 0090">
       <figcaption>Ashan 0090</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0128.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0128.jpg" alt="Ashan 0128">
+    <a href="../../img/portfolio/gagarinski/Ashan_0128.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0128.webp" alt="Ashan 0128">
       <figcaption>Ashan 0128</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0165.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0165.jpg" alt="Ashan 0165">
+    <a href="../../img/portfolio/gagarinski/Ashan_0165.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0165.webp" alt="Ashan 0165">
       <figcaption>Ashan 0165</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0170.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0170.jpg" alt="Ashan 0170">
+    <a href="../../img/portfolio/gagarinski/Ashan_0170.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0170.webp" alt="Ashan 0170">
       <figcaption>Ashan 0170</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/gagarinski/Ashan_0171.jpg" class="glightbox" data-gallery="portfolio-gagarinski">
-      <img src="../../img/portfolio/gagarinski/Ashan_0171.jpg" alt="Ashan 0171">
+    <a href="../../img/portfolio/gagarinski/Ashan_0171.webp" class="glightbox" data-gallery="portfolio-gagarinski">
+      <img src="../../img/portfolio/gagarinski/Ashan_0171.webp" alt="Ashan 0171">
       <figcaption>Ashan 0171</figcaption>
     </a>
   </figure>

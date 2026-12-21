@@ -8,8 +8,8 @@ stage: "Uzyskano prawomocną decycję pozwolenie na budowę. Realizacja wstrzyma
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/koluszki/00A.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-    <img src="../../img/portfolio/koluszki/00A.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/koluszki/00A.webp" class="glightbox" data-gallery="portfolio-koluszki">
+    <img src="../../img/portfolio/koluszki/00A.webp" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -55,39 +55,39 @@ Budowa nowego zakładu przetwórstwa i konfekcjonowania w branży spożywaczej w
 
 ## Zakres IABIM
 
-- Koncpecja wielobranżowa, projekt budowlany, projekt przetargowy projekt wykonawczy
+- Koncepcja wielobranżowa, projekt budowlany, projekt przetargowy projekt wykonawczy
 
 
 ## Galeria
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/koluszki/00A.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-      <img src="../../img/portfolio/koluszki/00A.jpg" alt="00A">
+    <a href="../../img/portfolio/koluszki/00A.webp" class="glightbox" data-gallery="portfolio-koluszki">
+      <img src="../../img/portfolio/koluszki/00A.webp" alt="00A">
       <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/koluszki/00B.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-      <img src="../../img/portfolio/koluszki/00B.jpg" alt="00B">
-      <figcaption>00B</figcaption>
+    <a href="../../img/portfolio/koluszki/00C.webp" class="glightbox" data-gallery="portfolio-koluszki">
+      <img src="../../img/portfolio/koluszki/00C.webp" alt="00C">
+      <figcaption>00C</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/koluszki/01.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-      <img src="../../img/portfolio/koluszki/01.jpg" alt="01">
+    <a href="../../img/portfolio/koluszki/01.webp" class="glightbox" data-gallery="portfolio-koluszki">
+      <img src="../../img/portfolio/koluszki/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/koluszki/01A.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-      <img src="../../img/portfolio/koluszki/01A.jpg" alt="01A">
+    <a href="../../img/portfolio/koluszki/01A.webp" class="glightbox" data-gallery="portfolio-koluszki">
+      <img src="../../img/portfolio/koluszki/01A.webp" alt="01A">
       <figcaption>01A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/koluszki/02.jpg" class="glightbox" data-gallery="portfolio-koluszki">
-      <img src="../../img/portfolio/koluszki/02.jpg" alt="02">
+    <a href="../../img/portfolio/koluszki/02.webp" class="glightbox" data-gallery="portfolio-koluszki">
+      <img src="../../img/portfolio/koluszki/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>

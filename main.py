@@ -16,83 +16,53 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True
 # Ustawienia kompresji
 MAX_WIDTH = 1920       # maksymalna szerokość w px
 MAX_HEIGHT = 1080      # maksymalna wysokość w px
-JPEG_QUALITY = 80      # jakość JPEG (1-100)
-MAX_FILE_SIZE_KB = 550 # maksymalny rozmiar pliku w KB
+WEBP_QUALITY = 80      # jakość WebP (1-100)
+MAX_FILE_SIZE_KB = 300 # maksymalny rozmiar pliku w KB
 
 def _kompresuj_obrazek(img_path):
-    """Kompresuj obrazek jeśli jest za duży. Duże PNG i BMP konwertuje do JPEG."""
+    """Kompresuj obrazek i konwertuj do WebP. Zachowuje PNG z przezroczystością."""
     try:
         file_size_kb = os.path.getsize(img_path) / 1024
+        is_webp = str(img_path).lower().endswith('.webp')
+
+        # WebP - nie przetwarzaj ponownie (już skompresowany)
+        if is_webp:
+            return False
 
         with Image.open(img_path) as img:
             width, height = img.size
             needs_resize = width > MAX_WIDTH or height > MAX_HEIGHT
-            needs_compress = file_size_kb > MAX_FILE_SIZE_KB
             is_png = str(img_path).lower().endswith('.png')
-            is_bmp = str(img_path).lower().endswith('.bmp')
             has_transparency = img.mode == 'RGBA' and img.getchannel('A').getextrema()[0] < 255
 
-            # BMP zawsze konwertuj do JPEG
-            if is_bmp:
-                if img.mode != 'RGB':
-                    img = img.convert('RGB')
-                if needs_resize:
-                    img.thumbnail((MAX_WIDTH, MAX_HEIGHT), Image.Resampling.LANCZOS)
-                new_path = img_path.with_suffix('.jpg')
-                img.save(new_path, 'JPEG', quality=JPEG_QUALITY, optimize=True)
-                os.remove(img_path)
-                new_size_kb = os.path.getsize(new_path) / 1024
-                print(f"[macros] Skompresowano: {img_path.name} -> {new_path.name} ({file_size_kb:.0f}KB -> {new_size_kb:.0f}KB)")
-                return True
-
-            # Nie kompresuj jeśli nie trzeba lub to już JPEG pod limitem
-            is_jpeg = str(img_path).lower().endswith(('.jpg', '.jpeg'))
-            if not needs_resize:
-                if not needs_compress:
-                    return False
-                # JPEG już skompresowany - nie da się bardziej
-                if is_jpeg and file_size_kb < 600:
-                    return False
-
-            # Zmień rozmiar zachowując proporcje
+            # Zmień rozmiar jeśli za duży
             if needs_resize:
                 img.thumbnail((MAX_WIDTH, MAX_HEIGHT), Image.Resampling.LANCZOS)
 
-            # Dla dużych PNG bez przezroczystości - konwertuj do JPEG
-            if is_png and file_size_kb > MAX_FILE_SIZE_KB and not has_transparency:
-                # Konwertuj do RGB
-                if img.mode != 'RGB':
-                    img = img.convert('RGB')
+            # PNG z przezroczystością - zachowaj jako PNG (WebP też wspiera, ale dla pewności)
+            if is_png and has_transparency:
+                img.save(img_path, 'PNG', optimize=True)
+                new_size_kb = os.path.getsize(img_path) / 1024
+                if needs_resize:
+                    print(f"[macros] Zmniejszono PNG: {img_path.name} ({file_size_kb:.0f}KB -> {new_size_kb:.0f}KB)")
+                return needs_resize
 
-                # Zmień rozszerzenie na .jpg
-                new_path = img_path.with_suffix('.jpg')
-                img.save(new_path, 'JPEG', quality=JPEG_QUALITY, optimize=True)
+            # Konwertuj do RGB (WebP bez przezroczystości)
+            if img.mode in ('RGBA', 'P'):
+                img = img.convert('RGB')
+            elif img.mode != 'RGB':
+                img = img.convert('RGB')
 
-                # Usuń stary PNG
+            # Zapisz jako WebP
+            new_path = img_path.with_suffix('.webp')
+            img.save(new_path, 'WEBP', quality=WEBP_QUALITY, optimize=True)
+
+            # Usuń stary plik (jeśli to nie był już WebP)
+            if not is_webp and img_path.exists():
                 os.remove(img_path)
 
-                new_size_kb = os.path.getsize(new_path) / 1024
-                print(f"[macros] Skompresowano: {img_path.name} -> {new_path.name} ({file_size_kb:.0f}KB -> {new_size_kb:.0f}KB)")
-                return True
-
-            # Standardowa kompresja
-            if img.mode == 'P':
-                img = img.convert('RGBA' if 'transparency' in img.info else 'RGB')
-
-            save_kwargs = {}
-            if str(img_path).lower().endswith(('.jpg', '.jpeg')):
-                if img.mode == 'RGBA':
-                    img = img.convert('RGB')
-                save_kwargs = {'quality': JPEG_QUALITY, 'optimize': True}
-            elif str(img_path).lower().endswith('.png'):
-                save_kwargs = {'optimize': True}
-            elif str(img_path).lower().endswith('.webp'):
-                save_kwargs = {'quality': JPEG_QUALITY, 'optimize': True}
-
-            img.save(img_path, **save_kwargs)
-
-            new_size_kb = os.path.getsize(img_path) / 1024
-            print(f"[macros] Skompresowano: {img_path.name} ({file_size_kb:.0f}KB -> {new_size_kb:.0f}KB)")
+            new_size_kb = os.path.getsize(new_path) / 1024
+            print(f"[macros] Konwersja WebP: {img_path.name} -> {new_path.name} ({file_size_kb:.0f}KB -> {new_size_kb:.0f}KB)")
             return True
 
     except Exception as e:
@@ -517,7 +487,7 @@ def define_env(env):
             slug = a['slug']
             has_hero_img = has_hero(slug)
 
-            # Różne ścieżki dla głównej vs /wiedza/
+            # Ścieżki względne
             if from_index:
                 link = f"wiedza/{slug}/"
                 img_src = f"img/wiedza/{slug}/hero.jpg"
@@ -525,8 +495,9 @@ def define_env(env):
                 link = f"{slug}/"
                 img_src = f"../img/wiedza/{slug}/hero.jpg"
 
-            hero_img = f'<img src="{img_src}" alt="{a["title"]}" class="wiedza-hero">' if has_hero_img else ''
-            hero_class = ' has-hero' if has_hero_img else ''
+            # Zawsze dodaj obrazek jeśli istnieje plik
+            hero_img = f'<img src="{img_src}" alt="{a["title"]}" onerror="this.style.display=\'none\'">'
+            hero_class = ' has-hero'
 
             html += f'''
   <a class="wiedza-card{hero_class}" href="{link}" data-problem="{problem}">

@@ -1,6 +1,6 @@
 ---
-title: "Warunki Techniczne 2026"
-description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (2026)"
+title: "Warunki Techniczne 2026 – Rozporządzenie w sprawie warunków technicznych budynków"
+description: "Warunki Techniczne 2026 – pełny tekst rozporządzenia § 1-395. Przepisy ogólne, zabudowa działki, budynki, instalacje, bezpieczeństwo pożarowe, higiena, oszczędność energii."
 ---
 
 <a href="../" class="prawo-powrot">← Powrót</a>
@@ -9,7 +9,8 @@ description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny od
 
 <p class="prawo-meta">
 Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
-<em>§ 1–395</em>
+w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie<br>
+<em>§ 1–395 (13 Działów)</em>
 </p>
 
 <div class="prawo-index">

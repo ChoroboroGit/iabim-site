@@ -23,8 +23,10 @@ hide:
 
 {{ wiedza_karty() }}
 
-<p style="text-align: center; margin-top: 2rem;">
+<div class="page-nav">
   <a href="/" class="kategoria-link wiedza-back">Powrót</a>
-</p>
+  <a href="/portfolio/" class="kategoria-link">Portfolio</a>
+  <a href="/#oferta" class="kategoria-link">Oferta</a>
+</div>
 
 </div>

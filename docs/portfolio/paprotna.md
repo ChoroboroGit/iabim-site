@@ -8,8 +8,8 @@ stage: "Koncepcja"
 # PaprotnaPark
 
 <div class="project-hero">
-  <a href="../../img/portfolio/paprotna/00.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-    <img src="../../img/portfolio/paprotna/00.jpg" alt="PaprotnaPark">
+  <a href="../../img/portfolio/paprotna/00.webp" class="glightbox" data-gallery="portfolio-paprotna">
+    <img src="../../img/portfolio/paprotna/00.webp" alt="PaprotnaPark">
   </a>
 </div>
 
@@ -59,32 +59,32 @@ Budynek biurowy o współczesnej, wyrazistej bryle, kształtowanej przez dynamic
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/00.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/00.jpg" alt="00">
+    <a href="../../img/portfolio/paprotna/00.webp" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/01.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/01.jpg" alt="01">
+    <a href="../../img/portfolio/paprotna/01.webp" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/02.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/02.jpg" alt="02">
+    <a href="../../img/portfolio/paprotna/02.webp" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/03.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/03.jpg" alt="03">
+    <a href="../../img/portfolio/paprotna/03.webp" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/paprotna/05.jpg" class="glightbox" data-gallery="portfolio-paprotna">
-      <img src="../../img/portfolio/paprotna/05.jpg" alt="05">
+    <a href="../../img/portfolio/paprotna/05.webp" class="glightbox" data-gallery="portfolio-paprotna">
+      <img src="../../img/portfolio/paprotna/05.webp" alt="05">
       <figcaption>05</figcaption>
     </a>
   </figure>

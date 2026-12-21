@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ II – Zabudowa i zagospodarowanie działki budowlanej"
-description: "Warunki Techniczne 2026 – DZIAŁ II"
+title: "DZIAŁ II Warunki Techniczne 2026 – Zabudowa i zagospodarowanie działki budowlanej"
+description: "Warunki Techniczne 2026 DZIAŁ II: Usytuowanie budynku, Dojścia i dojazdy, Stanowiska postojowe i garaże dla samochodów i inne. Przepisy § 10-38."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

@@ -8,8 +8,8 @@ stage: "Zrealizowany"
 # Budynek produkcyjny
 
 <div class="project-hero">
-  <a href="../../img/portfolio/produkcja2/00.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-    <img src="../../img/portfolio/produkcja2/00.jpg" alt="Budynek produkcyjny">
+  <a href="../../img/portfolio/produkcja2/00.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+    <img src="../../img/portfolio/produkcja2/00.webp" alt="Budynek produkcyjny">
   </a>
 </div>
 
@@ -66,74 +66,74 @@ Obiekt przemysłowy dla branży spożywczej, zaprojektowany zgodnie z wymaganiam
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/00.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/00.jpg" alt="00">
+    <a href="../../img/portfolio/produkcja2/00.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/00.webp" alt="00">
       <figcaption>00</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/01.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/01.jpg" alt="01">
+    <a href="../../img/portfolio/produkcja2/01.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/02.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/02.jpg" alt="02">
+    <a href="../../img/portfolio/produkcja2/02.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/02A.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/02A.jpg" alt="02A">
+    <a href="../../img/portfolio/produkcja2/02A.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02A.webp" alt="02A">
       <figcaption>02A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/02B.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/02B.jpg" alt="02B">
+    <a href="../../img/portfolio/produkcja2/02B.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/02B.webp" alt="02B">
       <figcaption>02B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/03.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/03.jpg" alt="03">
+    <a href="../../img/portfolio/produkcja2/03.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/04.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/04.jpg" alt="04">
+    <a href="../../img/portfolio/produkcja2/04.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/04.webp" alt="04">
       <figcaption>04</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/05.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/05.jpg" alt="05">
+    <a href="../../img/portfolio/produkcja2/05.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/05.webp" alt="05">
       <figcaption>05</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/06A.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/06A.jpg" alt="06A">
+    <a href="../../img/portfolio/produkcja2/06A.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06A.webp" alt="06A">
       <figcaption>06A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/06B.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/06B.jpg" alt="06B">
+    <a href="../../img/portfolio/produkcja2/06B.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06B.webp" alt="06B">
       <figcaption>06B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/06C.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/06C.jpg" alt="06C">
+    <a href="../../img/portfolio/produkcja2/06C.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06C.webp" alt="06C">
       <figcaption>06C</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/produkcja2/06D.jpg" class="glightbox" data-gallery="portfolio-produkcja2">
-      <img src="../../img/portfolio/produkcja2/06D.jpg" alt="06D">
+    <a href="../../img/portfolio/produkcja2/06D.webp" class="glightbox" data-gallery="portfolio-produkcja2">
+      <img src="../../img/portfolio/produkcja2/06D.webp" alt="06D">
       <figcaption>06D</figcaption>
     </a>
   </figure>

@@ -8,8 +8,8 @@ stage: "Zrealizowany"
 # Budynek produkcyjny JOSERA PETFOOD
 
 <div class="project-hero">
-  <a href="../../img/portfolio/josera/00A.jpg" class="glightbox" data-gallery="portfolio-josera">
-    <img src="../../img/portfolio/josera/00A.jpg" alt="Budynek produkcyjny JOSERA PETFOOD">
+  <a href="../../img/portfolio/josera/00A.webp" class="glightbox" data-gallery="portfolio-josera">
+    <img src="../../img/portfolio/josera/00A.webp" alt="Budynek produkcyjny JOSERA PETFOOD">
   </a>
 </div>
 
@@ -62,26 +62,26 @@ Nowoczesny zakład produkcji suchej karmy dla zwierząt, obejmujący zautomatyzo
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/josera/00A.jpg" class="glightbox" data-gallery="portfolio-josera">
-      <img src="../../img/portfolio/josera/00A.jpg" alt="00A">
+    <a href="../../img/portfolio/josera/00A.webp" class="glightbox" data-gallery="portfolio-josera">
+      <img src="../../img/portfolio/josera/00A.webp" alt="00A">
       <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/josera/00B.jpg" class="glightbox" data-gallery="portfolio-josera">
-      <img src="../../img/portfolio/josera/00B.jpg" alt="00B">
+    <a href="../../img/portfolio/josera/00B.webp" class="glightbox" data-gallery="portfolio-josera">
+      <img src="../../img/portfolio/josera/00B.webp" alt="00B">
       <figcaption>00B</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/josera/01.jpg" class="glightbox" data-gallery="portfolio-josera">
-      <img src="../../img/portfolio/josera/01.jpg" alt="01">
+    <a href="../../img/portfolio/josera/01.webp" class="glightbox" data-gallery="portfolio-josera">
+      <img src="../../img/portfolio/josera/01.webp" alt="01">
       <figcaption>01</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/josera/02.jpg" class="glightbox" data-gallery="portfolio-josera">
-      <img src="../../img/portfolio/josera/02.jpg" alt="02">
+    <a href="../../img/portfolio/josera/02.webp" class="glightbox" data-gallery="portfolio-josera">
+      <img src="../../img/portfolio/josera/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>

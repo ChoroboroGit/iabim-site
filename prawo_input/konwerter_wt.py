@@ -588,15 +588,48 @@ Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
 '''
 
 
+def get_dzial_keywords(dzial_num: str, dzial_tytul: str, hierarchy: list) -> str:
+    """Generuje słowa kluczowe dla działu na podstawie rozdziałów"""
+    for dzial in hierarchy:
+        if dzial['num'] == dzial_num:
+            rozdzialy = [r['tytul'] for r in dzial['rozdzialy'] if r['num'] and r['tytul']]
+            if rozdzialy:
+                # Skróć do max 3 rozdziałów
+                keywords = ', '.join(rozdzialy[:3])
+                if len(rozdzialy) > 3:
+                    keywords += ' i inne'
+                return keywords
+    return dzial_tytul
+
+
+def get_dzial_par_range(dzial_num: str, hierarchy: list) -> str:
+    """Zwraca zakres paragrafów dla działu"""
+    for dzial in hierarchy:
+        if dzial['num'] == dzial_num:
+            all_pars = []
+            for r in dzial['rozdzialy']:
+                all_pars.extend(r['paragrafy'])
+            if all_pars:
+                return f"§ {min(map(int, all_pars))}-{max(map(int, all_pars))}"
+    return ""
+
+
 def generate_dzial_wrapper(html_content: str, dzial_num: str, dzial_tytul: str, hierarchy: list) -> str:
     """Generuje plik Markdown dla pojedynczego działu z bocznym TOC"""
 
     # Generuj TOC dla nawigacji między działami
     toc_html = generate_toc_html_for_nav(hierarchy, dzial_num)
 
+    # SEO: lepszy tytuł i opis
+    keywords = get_dzial_keywords(dzial_num, dzial_tytul, hierarchy)
+    par_range = get_dzial_par_range(dzial_num, hierarchy)
+
+    seo_title = f"DZIAŁ {dzial_num} Warunki Techniczne 2026 – {dzial_tytul}"
+    seo_desc = f"Warunki Techniczne 2026 DZIAŁ {dzial_num}: {keywords}. Przepisy {par_range}."
+
     return f'''---
-title: "DZIAŁ {dzial_num} – {dzial_tytul}"
-description: "Warunki Techniczne 2026 – DZIAŁ {dzial_num}"
+title: "{seo_title}"
+description: "{seo_desc}"
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>
@@ -681,8 +714,8 @@ def generate_index_page(hierarchy: list) -> str:
     toc.append('</div>')
 
     return f'''---
-title: "Warunki Techniczne 2026"
-description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (2026)"
+title: "Warunki Techniczne 2026 – Rozporządzenie w sprawie warunków technicznych budynków"
+description: "Warunki Techniczne 2026 – pełny tekst rozporządzenia § 1-395. Przepisy ogólne, zabudowa działki, budynki, instalacje, bezpieczeństwo pożarowe, higiena, oszczędność energii."
 ---
 
 <a href="../" class="prawo-powrot">← Powrót</a>
@@ -691,7 +724,8 @@ description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny od
 
 <p class="prawo-meta">
 Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
-<em>§ 1–395</em>
+w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie<br>
+<em>§ 1–395 (13 Działów)</em>
 </p>
 
 {chr(10).join(toc)}

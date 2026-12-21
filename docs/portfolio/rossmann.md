@@ -8,8 +8,8 @@ stage: "W trakcie realizacji"
 # Centrum Dystrybucyjne Rossmann
 
 <div class="project-hero">
-  <a href="../../img/portfolio/rossmann/000.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-    <img src="../../img/portfolio/rossmann/000.jpg" alt="Centrum Dystrybucyjne Rossmann">
+  <a href="../../img/portfolio/rossmann/000A.webp" class="glightbox" data-gallery="portfolio-rossmann">
+    <img src="../../img/portfolio/rossmann/000A.webp" alt="Centrum Dystrybucyjne Rossmann">
   </a>
 </div>
 
@@ -70,33 +70,33 @@ Docelowym efektem inwestycji będzie nowoczesny, zintegrowany i zautomatyzowany 
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/rossmann/000.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-      <img src="../../img/portfolio/rossmann/000.jpg" alt="000">
-      <figcaption>000</figcaption>
+    <a href="../../img/portfolio/rossmann/000A.webp" class="glightbox" data-gallery="portfolio-rossmann">
+      <img src="../../img/portfolio/rossmann/000A.webp" alt="000A">
+      <figcaption>000A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/rossmann/00A.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-      <img src="../../img/portfolio/rossmann/00A.jpg" alt="00A">
+    <a href="../../img/portfolio/rossmann/000B.webp" class="glightbox" data-gallery="portfolio-rossmann">
+      <img src="../../img/portfolio/rossmann/000B.webp" alt="000B">
+      <figcaption>000B</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/rossmann/000C.webp" class="glightbox" data-gallery="portfolio-rossmann">
+      <img src="../../img/portfolio/rossmann/000C.webp" alt="000C">
+      <figcaption>000C</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/rossmann/00A.webp" class="glightbox" data-gallery="portfolio-rossmann">
+      <img src="../../img/portfolio/rossmann/00A.webp" alt="00A">
       <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/rossmann/00B.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-      <img src="../../img/portfolio/rossmann/00B.jpg" alt="00B">
+    <a href="../../img/portfolio/rossmann/00B.webp" class="glightbox" data-gallery="portfolio-rossmann">
+      <img src="../../img/portfolio/rossmann/00B.webp" alt="00B">
       <figcaption>00B</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/rossmann/01.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-      <img src="../../img/portfolio/rossmann/01.jpg" alt="01">
-      <figcaption>01</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/rossmann/02.jpg" class="glightbox" data-gallery="portfolio-rossmann">
-      <img src="../../img/portfolio/rossmann/02.jpg" alt="02">
-      <figcaption>02</figcaption>
     </a>
   </figure>
 </div>

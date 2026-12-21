@@ -8,8 +8,8 @@ stage: "Zrealizowany"
 # Slavita Park
 
 <div class="project-hero">
-  <a href="../../img/portfolio/slavitapark1/00.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-    <img src="../../img/portfolio/slavitapark1/00.jpg" alt="Slavita Park">
+  <a href="../../img/portfolio/slavitapark1/00A.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+    <img src="../../img/portfolio/slavitapark1/00A.webp" alt="Slavita Park">
   </a>
 </div>
 
@@ -66,39 +66,63 @@ Wielokondygnacyjny budynek mieszkalny zlokalizowany w ścisłym centrum Kudowy-Z
 
 <div class="gallery">
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/00.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/00.jpg" alt="00">
-      <figcaption>00</figcaption>
+    <a href="../../img/portfolio/slavitapark1/00A.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/00A.webp" alt="00A">
+      <figcaption>00A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/01A.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/01A.jpg" alt="01A">
+    <a href="../../img/portfolio/slavitapark1/00B.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/00B.webp" alt="00B">
+      <figcaption>00B</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/01A.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/01A.webp" alt="01A">
       <figcaption>01A</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/01B.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/01B.jpg" alt="01B">
-      <figcaption>01B</figcaption>
-    </a>
-  </figure>
-  <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/02.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/02.jpg" alt="02">
+    <a href="../../img/portfolio/slavitapark1/02.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/02.webp" alt="02">
       <figcaption>02</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/03.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/03.jpg" alt="03">
+    <a href="../../img/portfolio/slavitapark1/03.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/03.webp" alt="03">
       <figcaption>03</figcaption>
     </a>
   </figure>
   <figure class="gallery-item">
-    <a href="../../img/portfolio/slavitapark1/04.jpg" class="glightbox" data-gallery="portfolio-slavitapark1">
-      <img src="../../img/portfolio/slavitapark1/04.jpg" alt="04">
+    <a href="../../img/portfolio/slavitapark1/04.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/04.webp" alt="04">
       <figcaption>04</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/05A.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/05A.webp" alt="05A">
+      <figcaption>05A</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/05B.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/05B.webp" alt="05B">
+      <figcaption>05B</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/06A.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/06A.webp" alt="06A">
+      <figcaption>06A</figcaption>
+    </a>
+  </figure>
+  <figure class="gallery-item">
+    <a href="../../img/portfolio/slavitapark1/06B.webp" class="glightbox" data-gallery="portfolio-slavitapark1">
+      <img src="../../img/portfolio/slavitapark1/06B.webp" alt="06B">
+      <figcaption>06B</figcaption>
     </a>
   </figure>
 </div>

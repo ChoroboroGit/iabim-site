@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ XI – Wykorzystanie energii promieniowania słonecznego"
-description: "Warunki Techniczne 2026 – DZIAŁ XI"
+title: "DZIAŁ XI Warunki Techniczne 2026 – Wykorzystanie energii promieniowania słonecznego"
+description: "Warunki Techniczne 2026 DZIAŁ XI: Wykorzystanie energii promieniowania słonecznego. Przepisy § 358-358."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ VII – Bezpieczeństwo użytkowania"
-description: "Warunki Techniczne 2026 – DZIAŁ VII"
+title: "DZIAŁ VII Warunki Techniczne 2026 – Bezpieczeństwo użytkowania"
+description: "Warunki Techniczne 2026 DZIAŁ VII: Bezpieczeństwo użytkowania. Przepisy § 320-336."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>

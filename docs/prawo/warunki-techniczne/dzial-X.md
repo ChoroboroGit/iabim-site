@@ -1,6 +1,6 @@
 ---
-title: "DZIAŁ X – Oszczędność energii i izolacyjność cieplna"
-description: "Warunki Techniczne 2026 – DZIAŁ X"
+title: "DZIAŁ X Warunki Techniczne 2026 – Oszczędność energii i izolacyjność cieplna"
+description: "Warunki Techniczne 2026 DZIAŁ X: Oszczędność energii i izolacyjność cieplna. Przepisy § 356-357."
 ---
 
 <a href="./" class="prawo-powrot">← Spis treści</a>
