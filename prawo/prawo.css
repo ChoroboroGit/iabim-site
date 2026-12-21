@@ -357,6 +357,62 @@ body:has(.prawo-dokument) .prawo-meta {
   text-decoration: none;
 }
 
+.prawo-toc .toc-dzial.toc-current > summary > a,
+.prawo-toc .toc-dzial.toc-current > a {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.prawo-toc .toc-dzial.toc-current .toc-rozdzial a {
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Strona index - lista działów */
+.prawo-index {
+  margin: 1rem 0;
+}
+
+.prawo-index-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.prawo-index-lista li {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--md-code-bg-color);
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.prawo-index-lista li a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.prawo-index-lista li:hover {
+  background: var(--md-primary-fg-color--light);
+}
+
+.prawo-index-lista li:hover a {
+  color: white;
+}
+
+/* Dział bez bocznego TOC */
+.prawo-dokument.prawo-no-toc .prawo-tresc {
+  margin-left: 0;
+}
+
+/* Nagłówek działu na stronie */
+.prawo-dzial-header {
+  font-size: 1.1rem;
+  color: var(--md-primary-fg-color);
+  margin: 0 0 0.3rem 0;
+}
+
 .prawo-toc details.toc-dzial summary a {
   color: var(--md-primary-fg-color) !important;
   text-decoration: none;
