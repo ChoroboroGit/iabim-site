@@ -1,6 +1,8 @@
 /* Hierarchiczny spis treści - toggle rozwijanie/zwijanie */
 /* Delegacja zdarzeń - działa zawsze */
 
+console.log('prawo-toc.js załadowany');
+
 document.addEventListener('click', function(e) {
   // Sprawdź czy kliknięto w toggle
   if (!e.target.classList.contains('toc-toggle')) {
