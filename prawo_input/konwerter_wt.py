@@ -205,15 +205,104 @@ def classify_paragraph(text: str) -> tuple:
     return ('tekst', None, text)
 
 
-def add_paragraph_links(text: str) -> str:
-    """Zamienia odwołania do paragrafów na linki"""
-    # § 243 ust. 3 → link
+def add_paragraph_links(text: str, par_to_dzial: dict = None, current_dzial: str = None) -> str:
+    """Zamienia odwołania do paragrafów na linki z dokładnym wskazaniem ustępu/punktu"""
+
+    def build_link(m):
+        par_num = m.group(1)
+        ust_match = m.group(2)  # " ust. X" lub None
+        pkt_match = m.group(3)  # " pkt X" lub None
+
+        # Buduj href z dokładnym ID
+        anchor = f"par-{par_num}"
+        if ust_match:
+            ust_num = re.search(r'\d+', ust_match).group()
+            anchor += f"-ust-{ust_num}"
+        if pkt_match:
+            pkt_num = re.search(r'\d+', pkt_match).group()
+            anchor += f"-pkt-{pkt_num}"
+
+        # Sprawdź czy link międzyplikowy
+        if par_to_dzial and current_dzial:
+            target_dzial = par_to_dzial.get(par_num)
+            if target_dzial and target_dzial != current_dzial:
+                # Link do innego działu (względny z ../)
+                href = f"../dzial-{target_dzial}/#{anchor}"
+            else:
+                href = f"#{anchor}"
+        else:
+            href = f"#{anchor}"
+
+        # Buduj tekst wyświetlany
+        display = f"§&nbsp;{par_num}"
+        if ust_match:
+            display += ust_match
+        if pkt_match:
+            display += pkt_match
+
+        return f'<a href="{href}" class="ref-paragraf">{display}</a>'
+
     text = re.sub(
         r'§\s*(\d+)(\s+ust\.\s*\d+)?(\s+pkt\s*\d+)?',
-        lambda m: f'<a href="#par-{m.group(1)}" class="ref-paragraf">§&nbsp;{m.group(1)}{m.group(2) or ""}{m.group(3) or ""}</a>',
+        build_link,
         text
     )
     return text
+
+
+# Mapowanie numeru rzymskiego na arabski
+ROMAN_TO_ARAB = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6,
+                 'VII': 7, 'VIII': 8, 'IX': 9, 'X': 10, 'XI': 11, 'XII': 12, 'XIII': 13}
+
+
+def build_par_to_dzial_map(content: list) -> dict:
+    """Buduje mapowanie paragraf -> numer działu (rzymski)"""
+    par_map = {}
+    current_dzial = None
+
+    for item in content:
+        if item[0] != 'P':
+            continue
+        text = item[2]
+        par_type, num, _ = classify_paragraph(text)
+
+        if par_type == 'dzial':
+            current_dzial = num
+        elif par_type == 'paragraf' and current_dzial:
+            par_map[num] = current_dzial
+        elif par_type == 'paragraf' and not current_dzial:
+            par_map[num] = 'I'  # Paragrafy przed pierwszym działem -> DZIAŁ I
+
+    return par_map
+
+
+def split_content_by_dzial(content: list) -> dict:
+    """Dzieli content na słownik {numer_dzialu: [content]}"""
+    dzialy = {}
+    current_dzial = None
+    current_content = []
+
+    for item in content:
+        if item[0] == 'P':
+            par_type, num, _ = classify_paragraph(item[2])
+            if par_type == 'dzial':
+                # Zapisz poprzedni dział
+                if current_dzial:
+                    dzialy[current_dzial] = current_content
+                elif current_content:
+                    # Paragrafy przed pierwszym działem -> DZIAŁ I
+                    dzialy['I'] = current_content
+                current_dzial = num
+                current_content = [item]
+                continue
+
+        current_content.append(item)
+
+    # Zapisz ostatni dział
+    if current_dzial:
+        dzialy[current_dzial] = current_content
+
+    return dzialy
 
 
 def escape_html(text: str) -> str:
@@ -293,9 +382,9 @@ def build_toc_hierarchy(content: list) -> list:
 
 
 def generate_toc_html(hierarchy: list) -> str:
-    """Generuje HTML - proste listy bez zwijania"""
+    """Generuje HTML - zwijane menu z details/summary"""
     toc = []
-    toc.append('    <ul class="toc-lista">')
+    toc.append('    <div class="toc-lista">')
 
     for dzial in hierarchy:
         if dzial['num']:
@@ -304,37 +393,51 @@ def generate_toc_html(hierarchy: list) -> str:
             if dzial['tytul']:
                 dzial_label += f" – {dzial['tytul']}"
 
-            toc.append(f'      <li class="toc-dzial"><a href="#{dzial_id}">{dzial_label}</a>')
-            toc.append(f'        <ul>')
+            # Sprawdź czy dział ma rozdziały
+            has_rozdzialy = any(r['num'] for r in dzial['rozdzialy'])
 
-            for rozdzial in dzial['rozdzialy']:
-                if rozdzial['num']:
-                    rozdzial_id = f"rozdzial-{dzial['num']}-{rozdzial['num']}"
-                    rozdzial_label = f"Rozdział {rozdzial['num']}"
-                    if rozdzial['tytul']:
-                        rozdzial_label += f" – {rozdzial['tytul']}"
+            # Jeśli brak rozdziałów - prosty link bez rozwijania
+            if not has_rozdzialy:
+                toc.append(f'      <div class="toc-dzial toc-simple">')
+                toc.append(f'        <a href="#{dzial_id}">{dzial_label}</a>')
+                toc.append(f'      </div>')
+            else:
+                toc.append(f'      <details class="toc-dzial">')
+                toc.append(f'        <summary><a href="#{dzial_id}">{dzial_label}</a></summary>')
+                toc.append(f'        <ul>')
 
-                    toc.append(f'          <li class="toc-rozdzial"><a href="#{rozdzial_id}">{rozdzial_label}</a></li>')
-                else:
-                    for par_num in rozdzial['paragrafy']:
-                        toc.append(f'          <li class="toc-par"><a href="#par-{par_num}">§ {par_num}</a></li>')
+                for rozdzial in dzial['rozdzialy']:
+                    if rozdzial['num']:
+                        rozdzial_id = f"rozdzial-{dzial['num']}-{rozdzial['num']}"
+                        rozdzial_label = f"Rozdział {rozdzial['num']}"
+                        if rozdzial['tytul']:
+                            rozdzial_label += f" – {rozdzial['tytul']}"
 
-            toc.append(f'        </ul>')
-            toc.append(f'      </li>')
+                        toc.append(f'          <li class="toc-rozdzial"><a href="#{rozdzial_id}">{rozdzial_label}</a></li>')
+                    else:
+                        for par_num in rozdzial['paragrafy']:
+                            toc.append(f'          <li class="toc-par"><a href="#par-{par_num}">§ {par_num}</a></li>')
 
-    toc.append('    </ul>')
+                toc.append(f'        </ul>')
+                toc.append(f'      </details>')
+
+    toc.append('    </div>')
     return '\n'.join(toc)
 
 
-def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
+def content_to_html(content: list, title: str = "Warunki Techniczne",
+                    par_to_dzial: dict = None, current_dzial_num: str = None,
+                    include_toc: bool = True) -> str:
     """Konwertuje zawartość do HTML zgodnego ze stylem strony"""
 
-    # Buduj hierarchię dla spisu treści
-    hierarchy = build_toc_hierarchy(content)
-    toc_html = generate_toc_html(hierarchy)
-
     html = []
-    html.append(f'''<div class="prawo-dokument">
+
+    if include_toc:
+        # Buduj hierarchię dla spisu treści
+        hierarchy = build_toc_hierarchy(content)
+        toc_html = generate_toc_html(hierarchy)
+
+        html.append(f'''<div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
     <h4>Spis treści</h4>
 {toc_html}
@@ -342,9 +445,12 @@ def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
 
   <article class="prawo-tresc">
 ''')
+    else:
+        html.append('<div class="prawo-dokument prawo-no-toc">')
+        html.append('  <article class="prawo-tresc">')
 
     current_par = None
-    current_dzial = None
+    current_dzial = current_dzial_num
     current_rozdzial = None
     skip_next = False  # Flaga do pomijania tytułów działów/rozdziałów
     added_dzial_I = False  # Czy dodano syntetyczny DZIAŁ I
@@ -357,7 +463,7 @@ def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
         if item[0] == 'P':
             style, text = item[1], item[2]
             text_escaped = escape_html(text)
-            text_linked = add_paragraph_links(text_escaped)
+            text_linked = add_paragraph_links(text_escaped, par_to_dzial, current_dzial)
 
             par_type, num, _ = classify_paragraph(text)
 
@@ -399,16 +505,26 @@ def content_to_html(content: list, title: str = "Warunki Techniczne") -> str:
 
             elif par_type == 'paragraf':
                 current_par = num
-                html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}">{text_linked}</h3>')
+                # Usuń kropkę po numerze paragrafu i zbuduj link
+                par_match = re.match(r'^§\s*(\d+)\.\s*(.*)$', text)
+                if par_match:
+                    par_content = par_match.group(2)
+                    par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial) if par_content else ""
+                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                else:
+                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}">{text_linked}</h3>')
 
             elif par_type == 'ustep':
-                html.append(f'    <p class="prawo-ustep" data-ust="{num}">{text_linked}</p>')
+                ust_id = f'par-{current_par}-ust-{num}' if current_par else f'ust-{num}'
+                html.append(f'    <p class="prawo-ustep" id="{ust_id}" data-ust="{num}">{text_linked}</p>')
 
             elif par_type == 'punkt':
-                html.append(f'    <p class="prawo-punkt" data-pkt="{num}">{text_linked}</p>')
+                pkt_id = f'par-{current_par}-pkt-{num}' if current_par else f'pkt-{num}'
+                html.append(f'    <p class="prawo-punkt" id="{pkt_id}" data-pkt="{num}">{text_linked}</p>')
 
             elif par_type == 'litera':
-                html.append(f'    <p class="prawo-litera" data-lit="{num}">{text_linked}</p>')
+                lit_id = f'par-{current_par}-lit-{num}' if current_par else f'lit-{num}'
+                html.append(f'    <p class="prawo-litera" id="{lit_id}" data-lit="{num}">{text_linked}</p>')
 
             elif par_type == 'tiret':
                 html.append(f'    <p class="prawo-tiret">{text_linked}</p>')
@@ -472,46 +588,272 @@ Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
 '''
 
 
+def generate_dzial_wrapper(html_content: str, dzial_num: str, dzial_tytul: str, hierarchy: list) -> str:
+    """Generuje plik Markdown dla pojedynczego działu z bocznym TOC"""
+
+    # Generuj TOC dla nawigacji między działami
+    toc_html = generate_toc_html_for_nav(hierarchy, dzial_num)
+
+    return f'''---
+title: "DZIAŁ {dzial_num} – {dzial_tytul}"
+description: "Warunki Techniczne 2026 – DZIAŁ {dzial_num}"
+---
+
+<a href="./" class="prawo-powrot">← Spis treści</a>
+
+<div class="prawo-dokument">
+  <div class="prawo-toc" id="prawo-toc">
+    <h4>Spis treści</h4>
+{toc_html}
+  </div>
+
+  <article class="prawo-tresc">
+    <h1 class="prawo-dzial-header">DZIAŁ {dzial_num}</h1>
+    <p class="prawo-dzial-tytul">{dzial_tytul}</p>
+
+{html_content}
+  </article>
+</div>
+'''
+
+
+def generate_toc_html_for_nav(hierarchy: list, current_dzial: str) -> str:
+    """Generuje TOC nawigacyjny dla strony działu - z rozdziałami dla aktualnego działu"""
+    toc = []
+    toc.append('    <div class="toc-lista">')
+
+    for dzial in hierarchy:
+        if dzial['num']:
+            dzial_label = f"DZIAŁ {dzial['num']}"
+            if dzial['tytul']:
+                dzial_label += f" – {dzial['tytul']}"
+
+            is_current = dzial['num'] == current_dzial
+            has_rozdzialy = any(r['num'] for r in dzial['rozdzialy'])
+
+            if is_current and has_rozdzialy:
+                # Aktualny dział z rozdziałami - rozwijane details
+                toc.append(f'      <details class="toc-dzial toc-current" open>')
+                toc.append(f'        <summary><a href="#">{dzial_label}</a></summary>')
+                toc.append(f'        <ul>')
+
+                for rozdzial in dzial['rozdzialy']:
+                    if rozdzial['num']:
+                        rozdzial_id = f"rozdzial-{dzial['num']}-{rozdzial['num']}"
+                        rozdzial_label = f"Rozdział {rozdzial['num']}"
+                        if rozdzial['tytul']:
+                            rozdzial_label += f" – {rozdzial['tytul']}"
+                        toc.append(f'          <li class="toc-rozdzial"><a href="#{rozdzial_id}">{rozdzial_label}</a></li>')
+
+                toc.append(f'        </ul>')
+                toc.append(f'      </details>')
+            elif is_current:
+                # Aktualny dział bez rozdziałów
+                toc.append(f'      <div class="toc-dzial toc-simple toc-current">')
+                toc.append(f'        <a href="#">{dzial_label}</a>')
+                toc.append(f'      </div>')
+            else:
+                # Inny dział - link względny z ../
+                toc.append(f'      <div class="toc-dzial toc-simple">')
+                toc.append(f'        <a href="../dzial-{dzial["num"]}/">{dzial_label}</a>')
+                toc.append(f'      </div>')
+
+    toc.append('    </div>')
+    return '\n'.join(toc)
+
+
+def generate_index_page(hierarchy: list) -> str:
+    """Generuje stronę główną WT z TOC linkującym do działów"""
+    toc = []
+    toc.append('<div class="prawo-index">')
+    toc.append('<ul class="prawo-index-lista">')
+
+    for dzial in hierarchy:
+        if dzial['num']:
+            dzial_label = f"DZIAŁ {dzial['num']}"
+            if dzial['tytul']:
+                dzial_label += f" – {dzial['tytul']}"
+
+            href = f"dzial-{dzial['num']}/"
+            toc.append(f'  <li><a href="{href}">{dzial_label}</a></li>')
+
+    toc.append('</ul>')
+    toc.append('</div>')
+
+    return f'''---
+title: "Warunki Techniczne 2026"
+description: "Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (2026)"
+---
+
+<a href="../" class="prawo-powrot">← Powrót</a>
+
+# Warunki Techniczne 2026
+
+<p class="prawo-meta">
+Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
+<em>§ 1–395</em>
+</p>
+
+{chr(10).join(toc)}
+'''
+
+
+def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str) -> str:
+    """Konwertuje zawartość działu do HTML (bez wrapper i TOC)"""
+    html = []
+
+    current_par = None
+    skip_next = False
+
+    for i, item in enumerate(content):
+        if skip_next:
+            skip_next = False
+            continue
+
+        if item[0] == 'P':
+            style, text = item[1], item[2]
+            text_escaped = escape_html(text)
+            text_linked = add_paragraph_links(text_escaped, par_to_dzial, current_dzial)
+
+            par_type, num, _ = classify_paragraph(text)
+
+            # Pomijamy nagłówek działu - jest w wrapperze
+            if par_type == 'dzial':
+                # Sprawdź czy następny element to tytuł - też pomiń
+                if i + 1 < len(content) and content[i + 1][0] == 'P':
+                    next_text = content[i + 1][2]
+                    next_type, _, _ = classify_paragraph(next_text)
+                    if next_type == 'tekst':
+                        skip_next = True
+                continue
+
+            if par_type == 'rozdzial':
+                rozdzial_id = f"rozdzial-{current_dzial}-{num}"
+                tytul = ""
+                if i + 1 < len(content) and content[i + 1][0] == 'P':
+                    next_text = content[i + 1][2]
+                    next_type, _, _ = classify_paragraph(next_text)
+                    if next_type == 'tekst':
+                        tytul = escape_html(next_text)
+                        skip_next = True
+                html.append(f'    <h2 id="{rozdzial_id}" class="prawo-rozdzial" data-rozdzial="{num}">Rozdział {num}</h2>')
+                if tytul:
+                    html.append(f'    <p class="prawo-rozdzial-tytul">{tytul}</p>')
+
+            elif par_type == 'paragraf':
+                current_par = num
+                par_match = re.match(r'^§\s*(\d+)\.\s*(.*)$', text)
+                if par_match:
+                    par_content = par_match.group(2)
+                    par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial) if par_content else ""
+                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                else:
+                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}">{text_linked}</h3>')
+
+            elif par_type == 'ustep':
+                ust_id = f'par-{current_par}-ust-{num}' if current_par else f'ust-{num}'
+                html.append(f'    <p class="prawo-ustep" id="{ust_id}" data-ust="{num}">{text_linked}</p>')
+
+            elif par_type == 'punkt':
+                pkt_id = f'par-{current_par}-pkt-{num}' if current_par else f'pkt-{num}'
+                html.append(f'    <p class="prawo-punkt" id="{pkt_id}" data-pkt="{num}">{text_linked}</p>')
+
+            elif par_type == 'litera':
+                lit_id = f'par-{current_par}-lit-{num}' if current_par else f'lit-{num}'
+                html.append(f'    <p class="prawo-litera" id="{lit_id}" data-lit="{num}">{text_linked}</p>')
+
+            elif par_type == 'tiret':
+                html.append(f'    <p class="prawo-tiret">{text_linked}</p>')
+
+            elif par_type != 'tekst' or not skip_next:
+                html.append(f'    <p class="prawo-tekst">{text_linked}</p>')
+
+        elif item[0] == 'T':
+            table_data = item[1]
+            if not table_data:
+                continue
+
+            html.append('    <div class="prawo-tabela-wrapper">')
+            html.append('      <table class="prawo-tabela">')
+            html.append('        <thead>')
+            html.append('          <tr>')
+            for cell in table_data[0]:
+                cell_escaped = escape_html(cell).replace('\n', '<br>')
+                html.append(f'            <th>{cell_escaped}</th>')
+            html.append('          </tr>')
+            html.append('        </thead>')
+            html.append('        <tbody>')
+            for row in table_data[1:]:
+                html.append('          <tr>')
+                for cell in row:
+                    cell_escaped = escape_html(cell).replace('\n', '<br>')
+                    html.append(f'            <td>{cell_escaped}</td>')
+                html.append('          </tr>')
+            html.append('        </tbody>')
+            html.append('      </table>')
+            html.append('    </div>')
+
+    return '\n'.join(html)
+
+
 def main():
     print("=" * 60)
-    print("KONWERTER WT 2026 - § 1-245")
+    print("KONWERTER WT 2026 - PODZIAŁ NA DZIAŁY")
     print("=" * 60)
 
     # Utwórz katalog wyjściowy
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    wt_dir = OUTPUT_DIR / "warunki-techniczne"
+    wt_dir.mkdir(parents=True, exist_ok=True)
 
     # Wczytaj dokument
     print(f"\n1. Wczytywanie: {DOCX_PATH}")
     doc = Document(DOCX_PATH)
 
     # Ekstrahuj zakres
-    print("2. Ekstrakcja § 1-245...")
-    content = extract_range(doc, 1, 400)  # Wszystkie paragrafy
+    print("2. Ekstrakcja § 1-395...")
+    content = extract_range(doc, 1, 400)
     print(f"   Wyekstrahowano {len(content)} elementów")
 
-    # Konwertuj do HTML
-    print("3. Konwersja do HTML...")
-    html_content = content_to_html(content)
+    # Buduj hierarchię i mapowanie
+    print("3. Budowanie struktury...")
+    hierarchy = build_toc_hierarchy(content)
+    par_to_dzial = build_par_to_dzial_map(content)
+    dzialy = split_content_by_dzial(content)
 
-    # Generuj Markdown wrapper
-    print("4. Generowanie strony Markdown...")
-    md_content = generate_markdown_wrapper(html_content, "Warunki Techniczne 2026")
+    print(f"   Znaleziono {len(dzialy)} działów")
+    print(f"   Mapowanie: {len(par_to_dzial)} paragrafów")
 
-    # Zapisz plik MD
-    md_path = OUTPUT_DIR / "warunki-techniczne.md"
-    md_path.write_text(md_content, encoding='utf-8')
-    print(f"   Zapisano: {md_path}")
+    # Generuj stronę główną
+    print("4. Generowanie strony głównej...")
+    index_content = generate_index_page(hierarchy)
+    index_path = wt_dir / "index.md"
+    index_path.write_text(index_content, encoding='utf-8')
+    print(f"   Zapisano: {index_path}")
+
+    # Generuj strony działów
+    print("5. Generowanie stron działów...")
+    for dzial_num, dzial_content in dzialy.items():
+        # Znajdź tytuł działu
+        dzial_tytul = ""
+        for d in hierarchy:
+            if d['num'] == dzial_num:
+                dzial_tytul = d['tytul']
+                break
+
+        # Generuj HTML
+        html_content = content_to_html_dzial(dzial_content, par_to_dzial, dzial_num)
+        md_content = generate_dzial_wrapper(html_content, dzial_num, dzial_tytul, hierarchy)
+
+        # Zapisz
+        md_path = wt_dir / f"dzial-{dzial_num}.md"
+        md_path.write_text(md_content, encoding='utf-8')
+        print(f"   Zapisano: dzial-{dzial_num}.md")
 
     print("\n" + "=" * 60)
     print("GOTOWE!")
     print("=" * 60)
-    print(f"\nPliki wygenerowane w: {OUTPUT_DIR}")
-    print("\nNastępne kroki:")
-    print("1. Dodaj do mkdocs.yml:")
-    print("   nav:")
-    print("     - Prawo: prawo/warunki-techniczne.md")
-    print("2. Dodaj do extra_css:")
-    print("   - prawo/prawo.css")
+    print(f"\nPliki wygenerowane w: {wt_dir}")
+    print(f"Utworzono {len(dzialy) + 1} plików (index + {len(dzialy)} działów)")
 
 
 if __name__ == "__main__":

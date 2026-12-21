@@ -14,7 +14,7 @@ Zbiór aktualnych przepisów technicznych i prawnych dla branży budowlanej.
 <div class="prawo-dokument-card">
 <h3><a href="warunki-techniczne/">Warunki Techniczne 2026</a></h3>
 <p class="prawo-opis">Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r. w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie.</p>
-<p class="prawo-status">Fragment: § 238–245 (Strefy pożarowe)</p>
+<p class="prawo-status">Pełna treść: § 1–395 (13 Działów)</p>
 </div>
 
 <!-- Miejsce na kolejne dokumenty -->
