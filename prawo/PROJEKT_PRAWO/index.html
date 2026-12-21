@@ -356,9 +356,9 @@
 
 
 <h1 id="projekt-sekcja-prawo-warunki-techniczne">Projekt: Sekcja PRAWO - Warunki Techniczne</h1>
-<h2 id="status-etap-1-test-ok">STATUS: ETAP 1 - TEST OK ✓</h2>
+<h2 id="status-etap-2-test-80-ok-do-poprawy-spis-tresci">STATUS: ETAP 2 - TEST 80% OK | DO POPRAWY SPIS TREŚCI</h2>
 <p><strong>Data:</strong> 2026-12-21
-<strong>Ostatni etap:</strong> Próbka § 238-245 z formatowaniem</p>
+<strong>Ostatni etap:</strong> Pełna konwersja § 1-395 (wszystkie 13 działów)</p>
 <hr />
 <h2 id="wykonane-prace-etap-1">Wykonane prace (Etap 1)</h2>
 <h3 id="pliki-utworzone">Pliki utworzone:</h3>
@@ -442,28 +442,62 @@
 </ol>
 <hr />
 <h2 id="bugs-do-poprawy">BUGS / Do poprawy</h2>
+<h3 id="spis-tresci-brak-zwijania-do-poprawy">Spis treści - brak zwijania ⚠️ DO POPRAWY</h3>
+<ul>
+<li><strong>Problem:</strong> Próby użycia <code>&lt;details&gt;/&lt;summary&gt;</code> powodowały niebieskie ikony MkDocs Material</li>
+<li><strong>Stan:</strong> Obecnie proste listy <code>&lt;ul&gt;/&lt;li&gt;</code> bez zwijania</li>
+<li><strong>TODO:</strong> Zaimplementować zwijanie przez JS bez konfliktów z MkDocs Material</li>
+</ul>
+<h3 id="tabele-dokadne-formatowanie-do-sprawdzenia">Tabele - dokładne formatowanie ⚠️ DO SPRAWDZENIA</h3>
+<ul>
+<li><strong>Problem:</strong> Połączone komórki mogą się niepoprawnie renderować</li>
+<li><strong>TODO:</strong> Przetestować wszystkie tabele w dokumencie</li>
+</ul>
+<h3 id="zaaczniki-jpg-etap-5">Załączniki (JPG) ⚠️ ETAP 5</h3>
+<ul>
+<li><strong>Problem:</strong> Załączniki 1-13 to obrazy (schematy, normy)</li>
+<li><strong>TODO:</strong> Konwersja załączników do obrazów i osadzenie w dokumencie</li>
+</ul>
+<hr />
 <h3 id="spis-tresci-pusty-po-deploy-naprawione">~~Spis treści pusty po deploy~~ ✓ NAPRAWIONE</h3>
 <ul>
 <li><strong>Rozwiązanie:</strong> Zamiana dynamicznego JS na statyczny HTML generowany przez konwerter Python</li>
 <li><strong>Data naprawy:</strong> 2026-12-21</li>
-<li><strong>Zmiany:</strong></li>
-<li><code>warunki-techniczne.md</code> - usunięto inline <code>&lt;script&gt;</code>, dodano statyczny spis treści</li>
-<li><code>konwerter_wt.py</code> - dodano automatyczne generowanie spisu treści w <code>content_to_html()</code></li>
+</ul>
+<h3 id="hierarchia-numeracji-ustepypunkty-naprawione">~~Hierarchia numeracji (ustępy/punkty)~~ ✓ NAPRAWIONE</h3>
+<ul>
+<li><strong>Problem:</strong> § 243 miał "§ 243. 1." w jednej linii, brak numeracji ust. 2-6</li>
+<li><strong>Rozwiązanie:</strong> Podejście kontekstowe - wykrywanie dwukropka</li>
+<li><strong>Data naprawy:</strong> 2026-12-21</li>
+</ul>
+<h3 id="dzia-v-nie-linkowa-naprawione">~~DZIAŁ V nie linkował~~ ✓ NAPRAWIONE</h3>
+<ul>
+<li><strong>Problem:</strong> DZIAŁ V (bez rozdziałów) miał pusty TOC i linkował do § 1</li>
+<li><strong>Rozwiązanie:</strong> Obsługa paragrafów bezpośrednio w dziale (bez rozdziału)</li>
+<li><strong>Data naprawy:</strong> 2026-12-21</li>
 </ul>
 <hr />
 <h2 id="markery-wznowienia-pracy">Markery wznowienia pracy</h2>
-<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 1 - Próbka § 238-245
-STATUS: TEST OK ✓
-NASTĘPNY KROK: Etap 2 - Pełna konwersja dokumentu
+<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 2 - Pełna konwersja § 1-395
+STATUS: TEST 80% OK
+NASTĘPNY KROK: Poprawić spis treści (zwijanie) + sprawdzić tabele
 
 PLIKI DO EDYCJI:
-- prawo_input/konwerter_wt.py (rozbudowa parsera)
-- docs/prawo/warunki-techniczne.md (pełna treść)
+- prawo_input/konwerter_wt.py (zwijany TOC)
+- docs/prawo/prawo.css (style dla TOC)
+- docs/prawo/warunki-techniczne.md (generowany)
 
-KONTEKST:
-- Skrypt konwersji działa dla § 238-245
-- Tabele wymagają poprawy (połączone komórki)
-- Layout i style są zaakceptowane
+CO DZIAŁA:
+- Wszystkie 13 działów (I-XIII)
+- Wszystkie 395 paragrafów
+- Hierarchia DZIAŁ → Rozdział → § → ustęp → punkt
+- Linki w spisie treści do działów/rozdziałów
+- Linki wewnętrzne między paragrafami
+
+DO POPRAWY:
+- Spis treści nie zwija się (problem z MkDocs Material)
+- Sprawdzić formatowanie tabel
+- Załączniki (obrazy JPG) - osobny etap
 </code></pre></div>
 <hr />
 <h2 id="notatki-techniczne">Notatki techniczne</h2>
@@ -553,6 +587,8 @@ KONTEKST:
         <script src="../../js/wiedza-filter.js"></script>
       
         <script src="../../js/slider.js"></script>
+      
+        <script src="../../js/prawo-toc.js?v=2"></script>
       
         <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
       
