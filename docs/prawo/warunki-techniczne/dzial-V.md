@@ -3,7 +3,7 @@ title: "DZIAŁ V Warunki Techniczne 2026 – Bezpieczeństwo konstrukcji"
 description: "Warunki Techniczne 2026 DZIAŁ V: Bezpieczeństwo konstrukcji. Przepisy § 214-216."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

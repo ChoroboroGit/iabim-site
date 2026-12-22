@@ -3,7 +3,7 @@ title: "DZIAŁ XIII Warunki Techniczne 2026 – Przepisy przejściowe i końcowe
 description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANYCH W ROZPORZĄDZENIU, SPOSÓB WYZNACZANIA POZIOMU PRZYLEGAJĄCEGO TERENU, SPOSÓB WYZNACZANIA ODLEGŁOŚCI ŚCIANY BUDYNKU i inne. Przepisy § 393-395."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -1788,8 +1788,19 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-tekst">DO KONDYGNACJI</p>
     <p class="prawo-tekst">Poziom przylegającego terenu do kondygnacji, o którym mowa w <a href="../dzial-I/#par-8-ust-2" class="ref-paragraf">§&nbsp;8 ust. 2</a> rozporządzenia, oblicza się odpowiednio do przedstawionych poniżej przypadków:</p>
     <p class="prawo-punkt" id="par-395-pkt-1" data-pkt="1">1) przy układzie kondygnacji bez uskoku z jednym poziomem posadzki i wysokością w świetle kondygnacji, jak na rysunku 1:</p>
-    <p class="prawo-tekst">Aksonometria:</p>
-    <p class="prawo-tekst">Widok:</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <p class="prawo-tekst">Aksonometria:</p>
+          <img src="../img/other-02.webp" alt="Aksonometria" loading="lazy">
+          <p class="prawo-tekst">Widok:</p>
+          <img src="../img/other-03.webp" alt="Widok" loading="lazy">
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-01.webp" alt="Rys" loading="lazy">
+        </div>
+      </div>
+    </div>
     <p class="prawo-tekst">Rys. 1. Układ kondygnacji z jednym charakterystycznym poziomem posadzki.</p>
     <p class="prawo-tekst">Wartość Ppt określa się według wzoru:</p>
     <p class="prawo-tekst">Ppt = ∑ni=1OAi  [m]</p>
@@ -1798,8 +1809,19 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-tekst">(części, do której przylega teren) [m2], n – oznacza liczbę części ścian stanowiących przegrody zewnętrzne kondygnacji budynku, które znajdują się poniżej projektowanego poziomu terenu,</p>
     <p class="prawo-tekst">O – oznacza długość ścian stanowiących przegrody zewnętrzne kondygnacji budynku mierzona po zewnętrznym ich obrysie [m],</p>
     <p class="prawo-punkt" id="par-395-pkt-2" data-pkt="2">2) przy układzie kondygnacji z uskokiem kondygnacji oraz poziomami posadzki i wysokościami w świetle kondygnacji, jak na rysunku 2:</p>
-    <p class="prawo-tekst">Aksonometria:</p>
-    <p class="prawo-tekst">Widok:</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <p class="prawo-tekst">Aksonometria:</p>
+          <img src="../img/other-04.webp" alt="Aksonometria" loading="lazy">
+          <p class="prawo-tekst">Widok:</p>
+          <img src="../img/other-05.webp" alt="Widok" loading="lazy">
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-02.webp" alt="Rys" loading="lazy">
+        </div>
+      </div>
+    </div>
     <p class="prawo-tekst">Rys. 2. Układ kondygnacji z przesunięciem pionowym.</p>
     <p class="prawo-tekst">Wartość Ppt określa się odrębnie dla części budynku z charakterystycznym poziomem posadzki P1 i P2 według wzoru:</p>
     <p class="prawo-tekst">∑ni=1 AP1, i	∑n</p>
@@ -1811,67 +1833,208 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-tekst">OP2, i – oznacza długość ścian stanowiących przegrody zewnętrzne części kondygnacji budynku z poziomem posadzki P2 mierzona po zewnętrznym ich obrysie [m],</p>
     <p class="prawo-tekst">n – oznacza liczbę części ścian stanowiących przegrody zewnętrzne na danej części kondygnacji budynku, które znajdują się poniżej projektowanego poziomu terenu.</p>
     <p class="prawo-punkt" id="par-395-pkt-3" data-pkt="3">3) przy układzie kondygnacji z uskokiem kondygnacji oraz poziomami posadzki i wysokościami w świetle kondygnacji, jak na rysunku 3 – ze wskazaną częścią kondygnacji, której nie uwzględnia się w obliczeniach:</p>
-    <p class="prawo-tekst">Aksonometria:</p>
-    <p class="prawo-tekst">Widok:</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <p class="prawo-tekst">Aksonometria:</p>
+          <img src="../img/other-06.webp" alt="Aksonometria" loading="lazy">
+          <p class="prawo-tekst">Widok:</p>
+          <img src="../img/other-07.webp" alt="Widok" loading="lazy">
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-03.webp" alt="Rys" loading="lazy">
+        </div>
+      </div>
+    </div>
     <p class="prawo-tekst">Rys. 3. Układ kondygnacji z przesunięciem pionowym i poziomym.</p>
     <p class="prawo-tekst">Wartość Ppt określa się zgodnie z pkt 2.</p>
     <h2 id="zalacznik-3" class="prawo-zalacznik" data-zalacznik="3">Załącznik nr 3</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA ODLEGŁOŚCI ŚCIANY BUDYNKU</p>
     <p class="prawo-tekst">ORAZ INNYCH ELEMENTÓW OD GRANICY DZIAŁKI BUDOWLANEJ</p>
-    <p class="prawo-tekst">Rys. 1. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego do granicy działki budowlanej, na której jest sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 2. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego do granicy działki budowlanej, na której jest sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 3. <a href="../dzial-II/#par-11-ust-2-pkt-1" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 1</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku zwróconej w stronę granicy działki budowlanej, na której budynek jest sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 4. <a href="../dzial-II/#par-11-ust-2-pkt-1" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 1</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku zwróconej w stronę granicy działki budowlanej, na której budynek jest sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 5. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 6. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 7. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 8. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 9. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 10. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 11. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 12. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 13. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 14. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku, do granicy działki budowlanej, na której jest on sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 15. <a href="../dzial-II/#par-11-ust-2-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 2</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna lub elementu doświetlającego umieszczonego w dachu budynku do granicy działki budowlanej, na której jest on sytuowany.</p>
-    <p class="prawo-tekst">Rys. 16. <a href="../dzial-II/#par-11-ust-2-pkt-3" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 3</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość balkonu w budynku do granicy działki budowlanej, na której jest on sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 17. <a href="../dzial-II/#par-11-ust-2-pkt-4" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 4</a> rozporządzenia</p>
-    <p class="prawo-tekst">Minimalna odległość okapu lub gzymsu, a także do balkonu, daszku, galerii, tarasu, schodów zewnętrznych, rampy lub pochylni (z wyjątkiem pochylni przeznaczonej dla osób niepełnosprawnych oraz rampy znajdującej się całkowicie poniżej poziomu otaczającego terenu) do granicy działki budowlanej, na której jest on sytuowany – odległość od balkonu nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
-    <p class="prawo-tekst">Rys. 18. <a href="../dzial-II/#par-11-ust-3-pkt-3" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 3</a> lit. b rozporządzenia</p>
-    <p class="prawo-tekst">Przykład nadbudowy budynku, usytuowanego w odległości mniejszej niż 3 m od granicy działki budowlanej, w zabudowie jednorodzinnej i zagrodowej – do granicy działki budowlanej, na której jest on nadbudowywany.</p>
-    <p class="prawo-tekst">Rys. 19. <a href="../dzial-II/#par-11-ust-3-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 2</a> rozporządzenia</p>
-    <p class="prawo-tekst">Przykład usytuowania budynku bezpośrednio przy granicy działki budowlanej, który będzie przylegał całą długością swojej ściany do ściany budynku istniejącego na sąsiedniej działce.</p>
-    <p class="prawo-tekst">Rys. 20. <a href="../dzial-II/#par-11-ust-3-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 2</a> rozporządzenia</p>
-    <p class="prawo-tekst">Przykład usytuowania budynku bezpośrednio przy granicy działki budowlanej, który będzie przylegał całą długością swojej ściany do ściany budynku istniejącego na sąsiedniej działce.</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-01-2.webp" alt="rys-01-2.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 1. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego do granicy działki budowlanej, na której jest sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-02-2.webp" alt="rys-02-2.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 2. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego do granicy działki budowlanej, na której jest sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-03-2.webp" alt="rys-03-2.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 3. <a href="../dzial-II/#par-11-ust-2-pkt-1" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 1</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku zwróconej w stronę granicy działki budowlanej, na której budynek jest sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-04.webp" alt="rys-04.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 4. <a href="../dzial-II/#par-11-ust-2-pkt-1" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 1</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku zwróconej w stronę granicy działki budowlanej, na której budynek jest sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-05.webp" alt="rys-05.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 5. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-06.webp" alt="rys-06.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 6. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-07.webp" alt="rys-07.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 7. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-08.webp" alt="rys-08.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 8. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Usytuowanie budynku na działce budowlanej, przedstawiające minimalne odległości od granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-09.webp" alt="rys-09.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 9. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-10.webp" alt="rys-10.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 10. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-11.webp" alt="rys-11.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 11. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-12.webp" alt="rys-12.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 12. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-13.webp" alt="rys-13.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 13. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku do granicy działki budowlanej, na której jest on sytuowany – nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-14.webp" alt="rys-14.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 14. <a href="../dzial-II/#par-11-ust-1" class="ref-paragraf">§&nbsp;11 ust. 1</a> i ust. 2 pkt 1 rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość ściany budynku bez okna, drzwi lub elementu doświetlającego oraz zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie budynku, do granicy działki budowlanej, na której jest on sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-15.webp" alt="rys-15.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 15. <a href="../dzial-II/#par-11-ust-2-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 2</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość zewnętrznej krawędzi okna lub elementu doświetlającego umieszczonego w dachu budynku do granicy działki budowlanej, na której jest on sytuowany.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-16.webp" alt="rys-16.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 16. <a href="../dzial-II/#par-11-ust-2-pkt-3" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 3</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość balkonu w budynku do granicy działki budowlanej, na której jest on sytuowany – dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-17.webp" alt="rys-17.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 17. <a href="../dzial-II/#par-11-ust-2-pkt-4" class="ref-paragraf">§&nbsp;11 ust. 2 pkt 4</a> rozporządzenia</p>
+          <p class="prawo-tekst">Minimalna odległość okapu lub gzymsu, a także do balkonu, daszku, galerii, tarasu, schodów zewnętrznych, rampy lub pochylni (z wyjątkiem pochylni przeznaczonej dla osób niepełnosprawnych oraz rampy znajdującej się całkowicie poniżej poziomu otaczającego terenu) do granicy działki budowlanej, na której jest on sytuowany – odległość od balkonu nie dotyczy budynku mieszkalnego wielorodzinnego o wysokości ponad czterech kondygnacji nadziemnych.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-18.webp" alt="rys-18.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 18. <a href="../dzial-II/#par-11-ust-3-pkt-3" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 3</a> lit. b rozporządzenia</p>
+          <p class="prawo-tekst">Przykład nadbudowy budynku, usytuowanego w odległości mniejszej niż 3 m od granicy działki budowlanej, w zabudowie jednorodzinnej i zagrodowej – do granicy działki budowlanej, na której jest on nadbudowywany.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-19.webp" alt="rys-19.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 19. <a href="../dzial-II/#par-11-ust-3-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 2</a> rozporządzenia</p>
+          <p class="prawo-tekst">Przykład usytuowania budynku bezpośrednio przy granicy działki budowlanej, który będzie przylegał całą długością swojej ściany do ściany budynku istniejącego na sąsiedniej działce.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-20.webp" alt="rys-20.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 20. <a href="../dzial-II/#par-11-ust-3-pkt-2" class="ref-paragraf">§&nbsp;11 ust. 3 pkt 2</a> rozporządzenia</p>
+          <p class="prawo-tekst">Przykład usytuowania budynku bezpośrednio przy granicy działki budowlanej, który będzie przylegał całą długością swojej ściany do ściany budynku istniejącego na sąsiedniej działce.</p>
+        </div>
+      </div>
+    </div>
     <h2 id="zalacznik-4" class="prawo-zalacznik" data-zalacznik="4">Załącznik nr 4</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA USYTUOWANIA STANOWISKA POSTOJOWEGO</p>
     <p class="prawo-tekst">I ZGRUPOWANIA STANOWISK POSTOJOWYCH</p>
-    <p class="prawo-tekst">Rys. 1. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od placu zabaw dla dzieci, okna lub elementu doświetlającego pomieszczenia przeznaczonego na stały pobyt ludzi  – <a href="../dzial-II/#par-16-ust-1-pkt-1" class="ref-paragraf">§&nbsp;16 ust. 1 pkt 1</a> i ust. 3 rozporządzenia.</p>
-    <p class="prawo-tekst">Rys. 2. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od granicy działki budowlanej – <a href="../dzial-II/#par-16-ust-2-pkt-1" class="ref-paragraf">§&nbsp;16 ust. 2 pkt 1</a> i ust. 3 rozporządzenia.</p>
-    <p class="prawo-tekst">Rys. 3. Minimalna dległość pomiędzy poszczególnymi stanowiskami postojowymi tworzącymi zgrupowania w obrębie działki budowlanej – <a href="../dzial-II/#par-16-ust-3" class="ref-paragraf">§&nbsp;16 ust. 3</a> rozporządzenia.</p>
-    <p class="prawo-tekst">Rys. 4. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od okna lub elementu doświetlającego pomieszczenia przeznaczonego na stały pobyt ludzi w budynku mieszkalnym jednorodzinnym w przypadku jednego albo dwóch stanowisk postojowych dla samochodów osobowych przypadających na jeden lokal mieszkalny w tym budynku – <a href="../dzial-II/#par-16-ust-6" class="ref-paragraf">§&nbsp;16 ust. 6</a> rozporządzenia.</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-01-3.webp" alt="rys-01-3.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 1. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od placu zabaw dla dzieci, okna lub elementu doświetlającego pomieszczenia przeznaczonego na stały pobyt ludzi  – <a href="../dzial-II/#par-16-ust-1-pkt-1" class="ref-paragraf">§&nbsp;16 ust. 1 pkt 1</a> i ust. 3 rozporządzenia.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-02-3.webp" alt="rys-02-3.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 2. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od granicy działki budowlanej – <a href="../dzial-II/#par-16-ust-2-pkt-1" class="ref-paragraf">§&nbsp;16 ust. 2 pkt 1</a> i ust. 3 rozporządzenia.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-03-3.webp" alt="rys-03-3.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 3. Minimalna dległość pomiędzy poszczególnymi stanowiskami postojowymi tworzącymi zgrupowania w obrębie działki budowlanej – <a href="../dzial-II/#par-16-ust-3" class="ref-paragraf">§&nbsp;16 ust. 3</a> rozporządzenia.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-04-2.webp" alt="rys-04-2.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. 4. Minimalna odległość stanowiska postojowego i zgrupowania stanowisk postojowych od okna lub elementu doświetlającego pomieszczenia przeznaczonego na stały pobyt ludzi w budynku mieszkalnym jednorodzinnym w przypadku jednego albo dwóch stanowisk postojowych dla samochodów osobowych przypadających na jeden lokal mieszkalny w tym budynku – <a href="../dzial-II/#par-16-ust-6" class="ref-paragraf">§&nbsp;16 ust. 6</a> rozporządzenia.</p>
+        </div>
+      </div>
+    </div>
     <h2 id="zalacznik-5" class="prawo-zalacznik" data-zalacznik="5">Załącznik nr 5</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA USYTUOWANIA MIEJSCA</p>
     <p class="prawo-tekst">DO CZASOWEGO GROMADZENIA ODPADÓW STAŁYCH</p>
-    <p class="prawo-tekst">Rys. Minimalna odległość miejsca do gromadzenia odpadów stałych od okna lub drzwi pomieszczenia przeznaczonego na pobyt ludzi, granicy działki budowlanej, placu zabaw dla dzieci – <a href="../dzial-II/#par-20-ust-1" class="ref-paragraf">§&nbsp;20 ust. 1</a> rozporządzenia.</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/other-08.webp" alt="other-08.webp" loading="lazy" style="margin-left:0;margin-right:auto;">
+          <p class="prawo-tekst">Rys. Minimalna odległość miejsca do gromadzenia odpadów stałych od okna lub drzwi pomieszczenia przeznaczonego na pobyt ludzi, granicy działki budowlanej, placu zabaw dla dzieci – <a href="../dzial-II/#par-20-ust-1" class="ref-paragraf">§&nbsp;20 ust. 1</a> rozporządzenia.</p>
+        </div>
+      </div>
+    </div>
     <h2 id="zalacznik-6" class="prawo-zalacznik" data-zalacznik="6">Załącznik nr 6</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA USYTUOWANIA STUDNI DOSTARCZAJĄCEJ WODĘ PRZEZNACZONĄ</p>
     <p class="prawo-tekst">DO SPOŻYCIA PRZEZ LUDZI</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/other-09.webp" alt="other-09.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. Minimalna odległość ujęcia wód podziemnych w postaci studni dostarczającej wodę przeznaczoną do spożycia przez ludzi do granicy działki budowlanej, na której jest sytuowana, osi rowu przydrożnego, budynku inwentarskiego i związanego z nim zbiornika na nawozy naturalne płynne, a także zbiornika na nieczystości ciekłe lub kompost lub podobnego, szczelnego urządzenia, przewodu rozsączającego kanalizacji indywidualnej, jeżeli odprowadzane są do niej ścieki oczyszczone biologicznie w stopniu określonym w przepisach dotyczących ochrony wód, miejsca przechowywania nawozów naturalnych lub kiszonek, nieutwardzonego wybiegu dla zwierząt gospodarskich i hodowlanych – <a href="../dzial-II/#par-25-ust-1" class="ref-paragraf">§&nbsp;25 ust. 1</a> rozporządzenia.</p>
     <h2 id="zalacznik-7" class="prawo-zalacznik" data-zalacznik="7">Załącznik nr 7</h2>
     <p class="prawo-zalacznik-tytul">WYMAGANIA IZOLACYJNOŚCI CIEPLNEJ ORAZ INNE WYMAGANIA  ZWIĄZANE Z OSZCZĘDNOŚCIĄ ENERGII</p>
@@ -2285,8 +2448,7 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-punkt" id="par-395-pkt-6" data-pkt="6">6) W budynku mieszkalnym, budynku zamieszkania zbiorowego, budynku użyteczności publicznej i budynku produkcyjnym przegrody zewnętrzne nieprzezroczyste, złącza między przegrodami i częściami przegród, w tym połączenie stropodachów lub dachów ze ścianami zewnętrznymi, przejścia elementów instalacji takie jak kanały instalacji wentylacyjnej i spalinowej przez przegrody zewnętrzne zapewniają osiągnięcie ich całkowitej szczelności na przenikanie powietrza.</p>
     <p class="prawo-punkt" id="par-395-pkt-7" data-pkt="7">7) W budynkach niskich (N), średniowysokich (SW) i wysokich (W) dla okien i drzwi balkonowych współczynnik infiltracji powietrza powinien wynosić niewięcej niż 0,3 m3/mhdaPa2/3 a przepuszczalność powietrza przy ciśnieniu równym 100 Pa wynosi niewięcej niż 2,25 m3/(m · h) w odniesieniu do długości linii stykowej lub 9 m3/(m2 · h) w odniesieniu do pola powierzchni, co odpowiada klasie 3 Polskiej Normy dotyczącej przepuszczalności powietrza okien i drzwi. Dla okien i drzwi balkonowych w budynkach wysokościowych (WW) przepuszczalność powietrza przy ciśnieniu równym 100 Pa wynosi niewięcej niż 0,75 m3/(m · h) w odniesieniu do długości linii stykowej lub 3 m3/(m2 · h) w odniesieniu do pola powierzchni, co odpowiada klasie 4 Polskiej Normy dotyczącej klasyfikacji przepuszczalności powietrza okien i drzwi.  Dla połączenia okien i drzwi balkonowych z ościeżami współczynnik infiltracji powietrza nie powinien być większy od 0,1 m3/mhdaPa2/3.</p>
     <p class="prawo-tekst">Współczynnik infiltracji powietrza, jako wartość średnia liczona wg wzoru:</p>
-    <p class="prawo-tekst">𝑄𝑄0</p>
-    <p class="prawo-tekst">𝑎𝑎</p>
+    <p class="prawo-wzor">$$aa=\frac{QQ_{0}}{L \cdot (\Delta p)^{2/3}}$$</p>
     <p class="prawo-tekst">gdzie:</p>
     <p class="prawo-tekst">𝑎𝑎 – oznacza strumień objętości powietrza, jaki przeniknie w ciągu 1h przez 1mb szczeliny stykowej między skrzydłem (skrzydłami) a ościeżnicą oraz między skrzydłami w oknach wieloskrzydłowych, w warunkach normalnych, przy różnicy ciśnień Δp=1daPa, m3/(hm(daPa)2/3,</p>
     <p class="prawo-tekst">𝑄𝑄0 – oznacza strumień objętości powietrza, określony według Polskiej Normy dotyczącej badań przepuszczalności powietrza okien i drzwi, dla każdego poziomu różnicy ciśnień: Δp: 50, 100,150, 200, 250, 300, 450 i 600 Pa,</p>
@@ -2780,16 +2942,31 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-tekst">ZE ŚCIANĄ ZEWNĘTRZNĄ W MIEJSCU USKOKU LUB ZAŁAMANIA ŚCIANY ZEWNĘTRZNEJ</p>
     <p class="prawo-tekst">Szerokość pionowego pasa (S) przy uskoku lub załamaniu ściany zewnętrznej w miejscu połączenia ze ścianą oddzielenia przeciwpożarowego wyznacza się odpowiednio do przedstawionych poniżej przypadków:</p>
     <p class="prawo-punkt" id="par-395-pkt-1" data-pkt="1">1) 	przy wysunięciu (w) ściany oddzielenia przeciwpożarowego, jak na rysunku 1:</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-01-4.webp" alt="rys-01-4.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 1</p>
     <p class="prawo-tekst">S określa warunek:</p>
     <p class="prawo-tekst">𝒂𝒂 + 𝒃𝒃 + 𝒘𝒘 = 𝑺𝑺 ≥ 𝟐𝟐,𝟎𝟎 𝒎𝒎</p>
     <p class="prawo-punkt" id="par-395-pkt-2" data-pkt="2">2) przy wysunięciu (w) ściany oddzielenia przeciwpożarowego i załamaniu ściany zewnętrznej z pustką powietrzną (p) spełniającą warunek p + a ≥ 2 m, jak na rysunku 2:</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-02-4.webp" alt="rys-02-4.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 2</p>
     <p class="prawo-tekst">S określa warunek:</p>
     <p class="prawo-tekst">𝒂𝒂 + 𝒃𝒃 + 𝒘𝒘 = 𝑺𝑺 ≥ 𝟐𝟐,𝟎𝟎 𝒎𝒎</p>
     <p class="prawo-punkt" id="par-395-pkt-3" data-pkt="3">3) przy wysunięciu (w1) lub (w2) ściany oddzielenia przeciwpożarowego, jak na rysunkach 3–5:</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-03-4.webp" alt="rys-03-4.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 3</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-04-3.webp" alt="rys-04-3.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 4</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-05-2.webp" alt="rys-05-2.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 5</p>
     <p class="prawo-tekst">S określają warunki:</p>
     <p class="prawo-punkt" id="par-395-pkt-1" data-pkt="1">1) gdy wysunięcie w1 ≤ w2 i w1 &lt; 0,3 m i w2 &lt; 0,6 m:</p>
@@ -2799,20 +2976,52 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
     <p class="prawo-punkt" id="par-395-pkt-3" data-pkt="3">3) gdy wysunięcie w1 &lt; 0,5 m i w2 &gt; 0,6 m oraz gęstość obciążenia ogniowego przekracza 2000 MJ/m2:</p>
     <p class="prawo-tekst">𝒂𝒂+𝒃𝒃+𝒘𝒘𝟏𝟏+ 𝒘𝒘𝟐𝟐=𝑺𝑺 ≥𝟐𝟐,𝟎𝟎 𝒎𝒎</p>
     <p class="prawo-punkt" id="par-395-pkt-4" data-pkt="4">4) 	przy załamaniu ściany zewnętrznej pod kątem α ≥ 120°, jak na rysunkach 6 i 7:</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-06-2.webp" alt="rys-06-2.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 6</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/rys-07-2.webp" alt="rys-07-2.webp" loading="lazy">
+    </figure>
     <p class="prawo-tekst">Rys. 7</p>
     <p class="prawo-tekst">S określa warunek:</p>
     <p class="prawo-tekst">𝒂𝒂 + 𝒃𝒃 = 𝑺𝑺 ≥ 𝟐𝟐,𝟎𝟎 𝒎𝒎</p>
     <p class="prawo-tekst">Legenda do oznaczeń graficznych:</p>
+    <figure class="prawo-rysunek">
+      <img src="../img/other-10.webp" alt="other-10.webp" loading="lazy">
+    </figure>
     <h2 id="zalacznik-12" class="prawo-zalacznik" data-zalacznik="12">Załącznik nr 12</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA PUNKTU OCZEKIWANIA NA EWAKUACJĘ</p>
     <p class="prawo-tekst">NA KLATCE SCHODOWEJ</p>
-    <p class="prawo-tekst">Rys. 1. Sposób wyznaczania punktu oczekiwania na ewakuację na klatce schodowej (przykład 1).</p>
-    <p class="prawo-tekst">Rys. 2. Sposób wyznaczania punktu oczekiwania na ewakuację na klatce schodowej (przykład 2).</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-01-5.webp" alt="rys-01-5.webp" loading="lazy">
+          <p class="prawo-tekst">Rys. 1. Sposób wyznaczania punktu oczekiwania na ewakuację na klatce schodowej (przykład 1).</p>
+          <img src="../img/rys-02-5.webp" alt="rys-02-5.webp" loading="lazy">
+          <p class="prawo-tekst">Rys. 2. Sposób wyznaczania punktu oczekiwania na ewakuację na klatce schodowej (przykład 2).</p>
+        </div>
+        <div class="prawo-2col-right prawo-2col-legenda">
+          <img src="../img/rys-01-6.webp" alt="Legenda" loading="lazy">
+        </div>
+      </div>
+    </div>
     <h2 id="zalacznik-13" class="prawo-zalacznik" data-zalacznik="13">Załącznik nr 13</h2>
     <p class="prawo-zalacznik-tytul">SPOSÓB WYZNACZANIA PASÓW TERENU WOKÓŁ ŚCIANY ZEWNĘTRZNEJ BUDYNKU ORAZ SYTUOWANIA W NICH ŚCIAN ZEWNĘTRZNYCH INNEGO BUDYNKU</p>
-    <p class="prawo-tekst">Rys. 1. Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku oraz sytuowanie w nim ścian zewnętrznych innego budynku – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a> rozporządzenia.</p>
-    <p class="prawo-tekst">Rys. 2 Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku oraz sytuowanie w nim ścian zewnętrznych innego budynku – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a> i 12 rozporządzenia.</p>
-    <p class="prawo-tekst">Rys. 3. Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku przy zastosowaniu ściany oddzielenia przeciwpożarowego oraz dla ściany pod kątem – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a>–13 rozporządzenia.</p>
+    <div class="prawo-2col">
+      <div class="prawo-2col-row">
+        <div class="prawo-2col-left">
+          <img src="../img/rys-01-7.webp" alt="rys-01-7.webp" loading="lazy">
+          <p class="prawo-tekst">Rys. 1. Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku oraz sytuowanie w nim ścian zewnętrznych innego budynku – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a> rozporządzenia.</p>
+          <img src="../img/rys-02-6.webp" alt="rys-02-6.webp" loading="lazy">
+          <p class="prawo-tekst">Rys. 2 Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku oraz sytuowanie w nim ścian zewnętrznych innego budynku – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a> i 12 rozporządzenia.</p>
+        </div>
+        <div class="prawo-2col-right">
+          <img src="../img/rys-03-5.webp" alt="rys-03-5.webp" loading="lazy">
+          <p class="prawo-tekst">Rys. 3. Wyznaczanie pasa terenu wokół ściany zewnętrznej budynku przy zastosowaniu ściany oddzielenia przeciwpożarowego oraz dla ściany pod kątem – <a href="../dzial-VI/#par-283-ust-11" class="ref-paragraf">§&nbsp;283 ust. 11</a>–13 rozporządzenia.</p>
+          <img src="../img/other-11.webp" alt="Legenda" loading="lazy" class="prawo-legenda-img">
+        </div>
+      </div>
+    </div>
   </article>
 </div>

@@ -3,7 +3,7 @@ title: "DZIAŁ II Warunki Techniczne 2026 – Zabudowa i zagospodarowanie dział
 description: "Warunki Techniczne 2026 DZIAŁ II: Usytuowanie budynku, Dojścia i dojazdy, Stanowiska postojowe i garaże dla samochodów i inne. Przepisy § 10-38."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

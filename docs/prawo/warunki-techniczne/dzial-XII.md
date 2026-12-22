@@ -3,7 +3,7 @@ title: "DZIAŁ XII Warunki Techniczne 2026 – Użytkowanie budynków mieszkalny
 description: "Warunki Techniczne 2026 DZIAŁ XII: Przepisy ogólne, Ogólne warunki użytkowania budynku mieszkalnego i lokalu mieszkalnego, Ogólne warunki użytkowania instalacji i urządzeń w budynku mieszkalnym i lokalu mieszkalnym i inne. Przepisy § 359-392."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

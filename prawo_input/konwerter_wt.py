@@ -9,7 +9,9 @@ from docx.text.paragraph import Paragraph
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 import re
+import os
 from pathlib import Path
+from PIL import Image
 
 
 def get_list_info(paragraph):
@@ -23,8 +25,248 @@ def get_list_info(paragraph):
             return (True, level)
     return (False, -1)
 
+
+def omml_to_latex(element):
+    """Konwertuje OMML (Office Math) do LaTeX."""
+    ns = {'m': 'http://schemas.openxmlformats.org/officeDocument/2006/math'}
+
+    def parse_element(el):
+        tag = el.tag.split('}')[-1] if '}' in el.tag else el.tag
+
+        # Tekst matematyczny
+        if tag == 't':
+            return el.text or ''
+
+        # Ułamek: m:f zawiera m:num (licznik) i m:den (mianownik)
+        if tag == 'f':
+            num = el.find('m:num', ns)
+            den = el.find('m:den', ns)
+            num_tex = parse_children(num) if num is not None else ''
+            den_tex = parse_children(den) if den is not None else ''
+            return f'\\frac{{{num_tex}}}{{{den_tex}}}'
+
+        # Indeks górny: m:sSup
+        if tag == 'sSup':
+            base = el.find('m:e', ns)
+            sup = el.find('m:sup', ns)
+            base_tex = parse_children(base) if base is not None else ''
+            sup_tex = parse_children(sup) if sup is not None else ''
+            return f'{base_tex}^{{{sup_tex}}}'
+
+        # Indeks dolny: m:sSub
+        if tag == 'sSub':
+            base = el.find('m:e', ns)
+            sub = el.find('m:sub', ns)
+            base_tex = parse_children(base) if base is not None else ''
+            sub_tex = parse_children(sub) if sub is not None else ''
+            return f'{base_tex}_{{{sub_tex}}}'
+
+        # Delimiter (nawias) - dodaj nawiasy
+        if tag == 'd':
+            inner = parse_children(el)
+            return f'({inner})'
+
+        # Nawias/ramka - ignoruj, weź zawartość
+        if tag in ('borderBox', 'oMath', 'oMathPara', 'e', 'num', 'den', 'sup', 'sub'):
+            return parse_children(el)
+
+        # Domyślnie - parsuj dzieci
+        return parse_children(el)
+
+    def parse_children(el):
+        result = []
+        for child in el:
+            result.append(parse_element(child))
+        return ''.join(result)
+
+    latex = parse_element(element)
+    # Zamień znaki specjalne
+    latex = latex.replace('⋅', ' \\cdot ')
+    latex = latex.replace('Δ', '\\Delta ')
+    return latex
+
 DOCX_PATH = Path(__file__).parent / "D20261579.docx"
 OUTPUT_DIR = Path(__file__).parent.parent / "docs" / "prawo"
+IMG_DIR = OUTPUT_DIR / "warunki-techniczne" / "img"
+
+# Rozmiary obrazów per załącznik/grupa
+IMG_SIZES = {
+    'zal2_aks_wid': 505,  # Załącznik 2: Aksonometria, Widok
+    'zal2_rys': 756,       # Załącznik 2: Rys 1,2,3
+    'zal456': 545,         # Załączniki 4,5,6
+    'zal11': 550,          # Załącznik 11: Rys 1,2 (500 + 10%)
+    'legenda': 828,        # Załączniki 11, 12, 13: Legenda (900 - 8%)
+    'default': 500        # Załącznik 3 i pozostałe
+}
+
+# Mapowanie nazw plików na grupy rozmiarów
+IMG_SIZE_GROUPS = {
+    'other-02': 'zal2_aks_wid', 'other-03': 'zal2_aks_wid',
+    'other-04': 'zal2_aks_wid', 'other-05': 'zal2_aks_wid',
+    'other-06': 'zal2_aks_wid', 'other-07': 'zal2_aks_wid',
+    'rys-01': 'zal2_rys', 'rys-02': 'zal2_rys', 'rys-03': 'zal2_rys',
+    'rys-01-3': 'zal456', 'rys-02-3': 'zal456', 'rys-03-3': 'zal456',
+    'rys-04-2': 'zal456', 'other-08': 'zal456', 'other-09': 'zal456',
+    'rys-01-5': 'zal11', 'rys-02-5': 'zal11',  # Załącznik 11: Rys 1,2
+    'rys-01-6': 'legenda',  # Załącznik 12: Legenda
+    'other-11': 'legenda',  # Załącznik 11: Legenda
+    'other-12': 'legenda',  # Załącznik 13: Legenda
+}
+
+# Obrazy bez autocrop (wzory matematyczne, schematy)
+IMG_NO_AUTOCROP = ['other-10']  # Załącznik 7: wzór a=...
+
+# Justowanie obrazów w układzie 2-kolumnowym per załącznik
+# Wartości: 'left', 'center', 'right'
+IMG_ALIGN = {
+    '2': 'center',   # Załącznik 2: Aksonometria/Widok - środek
+    '3': 'left',     # Załącznik 3: lewa
+    '4': 'left',     # Załącznik 4: lewa
+    '5': 'left',     # Załącznik 5: lewa
+    '6': 'left',     # Załącznik 6: lewa
+    '11': 'left',    # Załącznik 11: lewa (jak 3,4,5)
+    '12': 'left',    # Załącznik 12: lewa (jak 3,4,5,11)
+    'default': 'left'
+}
+
+
+def autocrop_whitespace(img, margin=8, threshold=250):
+    """Przycina białe marginesy z obrazu, zachowując margines."""
+    if img.mode != 'RGB':
+        img = img.convert('RGB')
+    pixels = img.load()
+    width, height = img.size
+    left, top, right, bottom = width, height, 0, 0
+    for y in range(height):
+        for x in range(width):
+            r, g, b = pixels[x, y]
+            if r < threshold or g < threshold or b < threshold:
+                left = min(left, x)
+                top = min(top, y)
+                right = max(right, x)
+                bottom = max(bottom, y)
+    left = max(0, left - margin)
+    top = max(0, top - margin)
+    right = min(width, right + margin)
+    bottom = min(height, bottom + margin)
+    if right > left and bottom > top:
+        return img.crop((left, top, right, bottom))
+    return img
+
+
+def extract_and_convert_images(doc, img_dir):
+    """
+    Ekstrahuje obrazy z DOCX, konwertuje do WebP i zwraca mapowanie embed_id -> filename.
+    """
+    img_dir = Path(img_dir)
+    img_dir.mkdir(parents=True, exist_ok=True)
+
+    # Mapuj embed_id na dane obrazu
+    embed_to_image = {}
+    for rel_id, rel in doc.part.rels.items():
+        if 'image' in rel.reltype:
+            embed_to_image[rel_id] = rel.target_part
+
+    # Zbierz elementy z kontekstem dla nazewnictwa
+    elements = []
+    for element in doc.element.body:
+        if element.tag.endswith('p'):
+            drawings = element.findall('.//' + qn('w:drawing'))
+            blips = element.findall('.//' + qn('a:blip'))
+            texts = element.findall('.//' + qn('w:t'))
+            text = ''.join(t.text or '' for t in texts).strip()
+
+            embed_ids = []
+            for blip in blips:
+                embed = blip.get(qn('r:embed'))
+                if embed:
+                    embed_ids.append(embed)
+
+            elements.append({
+                'text': text,
+                'has_img': len(drawings) > 0,
+                'embed_ids': embed_ids
+            })
+
+    # Ekstrahuj obrazy z sensownym nazewnictwem
+    embed_to_filename = {}
+    used_names = set()
+    img_counter = 0
+
+    for i, el in enumerate(elements):
+        if el['has_img'] and el['embed_ids']:
+            prev_text = elements[i-1]['text'] if i > 0 else ''
+
+            # Znajdz Rys. w nastepnych elementach
+            rys_num = None
+            for j in range(1, 5):
+                if i+j < len(elements):
+                    next_text = elements[i+j]['text']
+                    match = re.match(r'Rys\.\s*(\d+)', next_text)
+                    if match:
+                        rys_num = match.group(1).zfill(2)
+                        break
+
+            # Okresl nazwe
+            if 'Aksonometria' in prev_text and rys_num:
+                name_base = f'rys-{rys_num}-aksonometria'
+            elif 'Widok' in prev_text and rys_num:
+                name_base = f'rys-{rys_num}-widok'
+            elif rys_num:
+                name_base = f'rys-{rys_num}'
+            else:
+                img_counter += 1
+                name_base = f'other-{str(img_counter).zfill(2)}'
+
+            # Unikaj duplikatow
+            final_name = name_base
+            counter = 1
+            while final_name in used_names:
+                counter += 1
+                final_name = f'{name_base}-{counter}'
+            used_names.add(final_name)
+
+            # Zapisz i konwertuj obraz
+            for embed_id in el['embed_ids']:
+                if embed_id in embed_to_image:
+                    img_part = embed_to_image[embed_id]
+                    webp_filename = f'{final_name}.webp'
+                    webp_path = img_dir / webp_filename
+
+                    # Konwertuj do WebP z crop i resize
+                    try:
+                        from io import BytesIO
+                        img = Image.open(BytesIO(img_part.blob))
+                        # Konwertuj z białym tłem (dla przezroczystych wzorów)
+                        if img.mode == 'RGBA':
+                            bg = Image.new('RGB', img.size, (255, 255, 255))
+                            bg.paste(img, mask=img.split()[3])
+                            img = bg
+                        elif img.mode == 'P':
+                            img = img.convert('RGBA')
+                            bg = Image.new('RGB', img.size, (255, 255, 255))
+                            bg.paste(img, mask=img.split()[3])
+                            img = bg
+                        elif img.mode != 'RGB':
+                            img = img.convert('RGB')
+
+                        # Crop białych marginesów (pomiń wzory matematyczne)
+                        if final_name not in IMG_NO_AUTOCROP:
+                            img = autocrop_whitespace(img)
+
+                        # Resize do docelowej szerokości
+                        group = IMG_SIZE_GROUPS.get(final_name, 'default')
+                        target_w = IMG_SIZES.get(group, IMG_SIZES['default'])
+                        w, h = img.size
+                        new_h = int(h * target_w / w)
+                        img = img.resize((target_w, new_h), Image.LANCZOS)
+
+                        img.save(webp_path, 'WEBP', quality=85, method=6)
+                        embed_to_filename[embed_id] = webp_filename
+                    except Exception as e:
+                        print(f"    Błąd konwersji obrazu: {e}")
+
+    return embed_to_filename
 
 
 def get_table_with_spans(table):
@@ -147,7 +389,7 @@ def get_merged_cell_text(table):
     return simple_rows
 
 
-def extract_range(doc, start_par: int, end_par: int):
+def extract_range(doc, start_par: int, end_par: int, embed_to_filename=None):
     """Ekstrahuje zawartość od § start do § end"""
     in_range = False
     content = []
@@ -156,11 +398,29 @@ def extract_range(doc, start_par: int, end_par: int):
     punkt_counter = 0
     expecting_points = False  # Flaga: po dwukropku oczekujemy podpunktów
     previous_text = ""
+    embed_to_filename = embed_to_filename or {}
 
     for element in doc.element.body:
         if element.tag.endswith('p'):
             para = Paragraph(element, doc)
             text = para.text.strip()
+
+            # Sprawdź czy paragraf zawiera obraz
+            if in_range:
+                blips = element.findall('.//' + qn('a:blip'))
+                for blip in blips:
+                    embed_id = blip.get(qn('r:embed'))
+                    if embed_id and embed_id in embed_to_filename:
+                        content.append(('IMG', embed_to_filename[embed_id]))
+
+                # Sprawdź czy paragraf zawiera równanie OMML
+                omath = element.find('.//{http://schemas.openxmlformats.org/officeDocument/2006/math}oMathPara')
+                if omath is None:
+                    omath = element.find('.//{http://schemas.openxmlformats.org/officeDocument/2006/math}oMath')
+                if omath is not None:
+                    latex = omml_to_latex(omath)
+                    if latex.strip():
+                        content.append(('MATH', latex))
 
             # Szukaj początku zakresu
             if not in_range and (text.startswith(f"§ {start_par}.") or text.startswith(f"§ {start_par} ")):
@@ -653,6 +913,16 @@ def content_to_html(content: list, title: str = "Warunki Techniczne",
             else:
                 html.append(f'    <p class="prawo-tekst">{text_linked}</p>')
 
+        elif item[0] == 'IMG':
+            img_filename = item[1]
+            html.append(f'    <figure class="prawo-rysunek">')
+            html.append(f'      <img src="../img/{img_filename}" alt="{img_filename}" loading="lazy">')
+            html.append(f'    </figure>')
+
+        elif item[0] == 'MATH':
+            latex = item[1]
+            html.append(f'    <p class="prawo-wzor">$${latex}$$</p>')
+
         elif item[0] == 'T':
             table_data = item[1]
             if not table_data:
@@ -773,7 +1043,7 @@ title: "{seo_title}"
 description: "{seo_desc}"
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -886,9 +1156,13 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
     html = []
 
     current_par = None
+    current_zalacznik = None
     skip_next = False
+    skip_indices = set()  # Indeksy do pominięcia (przetworzone w układzie 2-kolumnowym)
 
     for i, item in enumerate(content):
+        if i in skip_indices:
+            continue
         if skip_next:
             skip_next = False
             continue
@@ -960,6 +1234,7 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
                 html.append(f'    <p class="prawo-tiret">{text_linked}</p>')
 
             elif par_type == 'zalacznik':
+                current_zalacznik = num
                 zal_id = f'zalacznik-{num}'
                 html.append(f'    <h2 id="{zal_id}" class="prawo-zalacznik" data-zalacznik="{num}">Załącznik nr {num}</h2>')
                 # Sprawdź czy następny element to tytuł załącznika
@@ -972,7 +1247,241 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
                         skip_next = True
 
             elif par_type != 'tekst' or not skip_next:
+                # Specjalna obsługa dla Załącznika 2 - układ 2-kolumnowy
+                if current_zalacznik in ['2', '12'] and text.strip() == 'Aksonometria:':
+                    # Szukaj sekwencji: Aksonometria -> IMG -> Widok -> IMG -> IMG(rys)
+                    if i + 5 < len(content):
+                        # Sprawdź czy mamy pełną sekwencję
+                        has_sequence = (
+                            content[i + 1][0] == 'IMG' and
+                            content[i + 2][0] == 'P' and 'Widok' in content[i + 2][2] and
+                            content[i + 3][0] == 'IMG' and
+                            content[i + 4][0] == 'IMG'
+                        )
+                        if has_sequence:
+                            img1 = content[i + 1][1]  # Aksonometria
+                            img2 = content[i + 3][1]  # Widok
+                            img3 = content[i + 4][1]  # Rys
+                            html.append('    <div class="prawo-2col">')
+                            html.append('      <div class="prawo-2col-row">')
+                            html.append('        <div class="prawo-2col-left">')
+                            html.append(f'          <p class="prawo-tekst">Aksonometria:</p>')
+                            html.append(f'          <img src="../img/{img1}" alt="Aksonometria" loading="lazy">')
+                            html.append(f'          <p class="prawo-tekst">Widok:</p>')
+                            html.append(f'          <img src="../img/{img2}" alt="Widok" loading="lazy">')
+                            html.append('        </div>')
+                            html.append('        <div class="prawo-2col-right">')
+                            html.append(f'          <img src="../img/{img3}" alt="Rys" loading="lazy">')
+                            html.append('        </div>')
+                            html.append('      </div>')
+                            html.append('    </div>')
+                            # Pomiń przetworzone elementy
+                            skip_indices.update([i + 1, i + 2, i + 3, i + 4])
+                            continue
                 html.append(f'    <p class="prawo-tekst">{text_linked}</p>')
+
+        elif item[0] == 'IMG':
+            if i in skip_indices:
+                continue
+            img_filename = item[1]
+
+            # Układ 2-kolumnowy dla Załączników 3, 4, 5 - parowanie obrazków
+            # Specjalna obsługa załącznika 12: Rys.1 + Rys.2 (lewa) + Legenda (prawa, większa)
+            if current_zalacznik == '12':
+                # Szukaj sekwencji: IMG1 -> Rys.1 -> IMG2 -> Rys.2 -> IMG3 (Legenda)
+                if i + 4 < len(content):
+                    img1 = img_filename
+                    next_items = []
+                    for j in range(1, 6):
+                        if i + j < len(content):
+                            next_items.append(content[i + j])
+
+                    # Sprawdź wzorzec: P(Rys.1) -> IMG -> P(Rys.2) -> IMG(Legenda)
+                    if (len(next_items) >= 4 and
+                        next_items[0][0] == 'P' and next_items[0][2].startswith('Rys.') and
+                        next_items[1][0] == 'IMG' and
+                        next_items[2][0] == 'P' and next_items[2][2].startswith('Rys.') and
+                        next_items[3][0] == 'IMG'):
+
+                        rys1_caption = next_items[0][2]
+                        img2 = next_items[1][1]
+                        rys2_caption = next_items[2][2]
+                        img_legenda = next_items[3][1]
+
+                        html.append('    <div class="prawo-2col">')
+                        html.append('      <div class="prawo-2col-row">')
+                        # Lewa kolumna: Rys.1 + Rys.2 pod sobą
+                        html.append('        <div class="prawo-2col-left">')
+                        html.append(f'          <img src="../img/{img1}" alt="{img1}" loading="lazy">')
+                        rys1_escaped = escape_html(rys1_caption)
+                        rys1_linked = add_paragraph_links(rys1_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys1_linked}</p>')
+                        html.append(f'          <img src="../img/{img2}" alt="{img2}" loading="lazy">')
+                        rys2_escaped = escape_html(rys2_caption)
+                        rys2_linked = add_paragraph_links(rys2_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys2_linked}</p>')
+                        html.append('        </div>')
+                        # Prawa kolumna: Legenda (obraz większy)
+                        html.append('        <div class="prawo-2col-right prawo-2col-legenda">')
+                        html.append(f'          <img src="../img/{img_legenda}" alt="Legenda" loading="lazy">')
+                        html.append('        </div>')
+                        html.append('      </div>')
+                        html.append('    </div>')
+                        skip_indices.update([i + 1, i + 2, i + 3, i + 4])
+                        continue
+
+            # Specjalna obsługa załącznika 13: Rys.1+Rys.2 (lewa) + Rys.3+Legenda (prawa)
+            if current_zalacznik == '13':
+                # Szukaj sekwencji: IMG1 -> Rys.1 -> IMG2 -> Rys.2 -> IMG3 -> Rys.3 -> IMG4(Legenda)
+                if i + 6 < len(content):
+                    img1 = img_filename
+                    next_items = []
+                    for j in range(1, 8):
+                        if i + j < len(content):
+                            next_items.append(content[i + j])
+
+                    # Sprawdź wzorzec
+                    if (len(next_items) >= 6 and
+                        next_items[0][0] == 'P' and next_items[0][2].startswith('Rys.') and
+                        next_items[1][0] == 'IMG' and
+                        next_items[2][0] == 'P' and next_items[2][2].startswith('Rys.') and
+                        next_items[3][0] == 'IMG' and
+                        next_items[4][0] == 'P' and next_items[4][2].startswith('Rys.') and
+                        next_items[5][0] == 'IMG'):
+
+                        rys1_caption = next_items[0][2]
+                        img2 = next_items[1][1]
+                        rys2_caption = next_items[2][2]
+                        img3 = next_items[3][1]
+                        rys3_caption = next_items[4][2]
+                        img_legenda = next_items[5][1]
+
+                        html.append('    <div class="prawo-2col">')
+                        html.append('      <div class="prawo-2col-row">')
+                        # Lewa kolumna: Rys.1 + Rys.2 pod sobą
+                        html.append('        <div class="prawo-2col-left">')
+                        html.append(f'          <img src="../img/{img1}" alt="{img1}" loading="lazy">')
+                        rys1_escaped = escape_html(rys1_caption)
+                        rys1_linked = add_paragraph_links(rys1_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys1_linked}</p>')
+                        html.append(f'          <img src="../img/{img2}" alt="{img2}" loading="lazy">')
+                        rys2_escaped = escape_html(rys2_caption)
+                        rys2_linked = add_paragraph_links(rys2_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys2_linked}</p>')
+                        html.append('        </div>')
+                        # Prawa kolumna: Rys.3 + Legenda (większa)
+                        html.append('        <div class="prawo-2col-right">')
+                        html.append(f'          <img src="../img/{img3}" alt="{img3}" loading="lazy">')
+                        rys3_escaped = escape_html(rys3_caption)
+                        rys3_linked = add_paragraph_links(rys3_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys3_linked}</p>')
+                        html.append(f'          <img src="../img/{img_legenda}" alt="Legenda" loading="lazy" class="prawo-legenda-img">')
+                        html.append('        </div>')
+                        html.append('      </div>')
+                        html.append('    </div>')
+                        skip_indices.update([i + 1, i + 2, i + 3, i + 4, i + 5, i + 6])
+                        continue
+
+            if current_zalacznik in ['3', '4', '5']:
+                # Zbierz dane dla pierwszego obrazka (IMG -> Rys. -> opis)
+                img1 = img_filename
+                rys1_caption = None
+                rys1_desc = None
+                next_skip = []
+
+                # Sprawdź następne elementy dla pierwszego obrazka
+                offset = 1
+                if i + offset < len(content) and content[i + offset][0] == 'P':
+                    next_text = content[i + offset][2]
+                    if next_text.startswith('Rys.'):
+                        rys1_caption = next_text
+                        next_skip.append(i + offset)
+                        offset += 1
+                        # Sprawdź opis
+                        if i + offset < len(content) and content[i + offset][0] == 'P':
+                            desc_text = content[i + offset][2]
+                            if not desc_text.startswith('Rys.') and not desc_text.startswith('Załącznik'):
+                                par_type, _, _ = classify_paragraph(desc_text)
+                                if par_type == 'tekst':
+                                    rys1_desc = desc_text
+                                    next_skip.append(i + offset)
+                                    offset += 1
+
+                # Sprawdź czy jest drugi obrazek do sparowania
+                img2 = None
+                rys2_caption = None
+                rys2_desc = None
+
+                if i + offset < len(content) and content[i + offset][0] == 'IMG':
+                    img2 = content[i + offset][1]
+                    next_skip.append(i + offset)
+                    offset += 1
+                    # Sprawdź Rys. dla drugiego obrazka
+                    if i + offset < len(content) and content[i + offset][0] == 'P':
+                        next_text = content[i + offset][2]
+                        if next_text.startswith('Rys.'):
+                            rys2_caption = next_text
+                            next_skip.append(i + offset)
+                            offset += 1
+                            # Sprawdź opis
+                            if i + offset < len(content) and content[i + offset][0] == 'P':
+                                desc_text = content[i + offset][2]
+                                if not desc_text.startswith('Rys.') and not desc_text.startswith('Załącznik'):
+                                    par_type, _, _ = classify_paragraph(desc_text)
+                                    if par_type == 'tekst':
+                                        rys2_desc = desc_text
+                                        next_skip.append(i + offset)
+
+                if rys1_caption:
+                    # Pobierz justowanie dla tego załącznika
+                    align = IMG_ALIGN.get(current_zalacznik, IMG_ALIGN['default'])
+                    if align == 'left':
+                        img_style = 'margin-left:0;margin-right:auto;'
+                    elif align == 'right':
+                        img_style = 'margin-left:auto;margin-right:0;'
+                    else:
+                        img_style = 'margin-left:auto;margin-right:auto;'
+
+                    html.append('    <div class="prawo-2col">')
+                    html.append('      <div class="prawo-2col-row">')
+                    # Lewa kolumna: obrazek + opis pod spodem
+                    html.append('        <div class="prawo-2col-left">')
+                    html.append(f'          <img src="../img/{img1}" alt="{img1}" loading="lazy" style="{img_style}">')
+                    # Caption i opis razem - bez bold
+                    rys1_escaped = escape_html(rys1_caption)
+                    rys1_linked = add_paragraph_links(rys1_escaped, par_to_dzial, current_dzial)
+                    html.append(f'          <p class="prawo-tekst">{rys1_linked}</p>')
+                    # Dodaj opis z osobnego akapitu jeśli jest
+                    if rys1_desc:
+                        rys1_desc_escaped = escape_html(rys1_desc)
+                        rys1_desc_linked = add_paragraph_links(rys1_desc_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys1_desc_linked}</p>')
+                    html.append('        </div>')
+                    # Prawa kolumna: obrazek + opis pod spodem (jeśli jest para)
+                    if img2 and rys2_caption:
+                        html.append('        <div class="prawo-2col-right">')
+                        html.append(f'          <img src="../img/{img2}" alt="{img2}" loading="lazy" style="{img_style}">')
+                        rys2_escaped = escape_html(rys2_caption)
+                        rys2_linked = add_paragraph_links(rys2_escaped, par_to_dzial, current_dzial)
+                        html.append(f'          <p class="prawo-tekst">{rys2_linked}</p>')
+                        if rys2_desc:
+                            rys2_desc_escaped = escape_html(rys2_desc)
+                            rys2_desc_linked = add_paragraph_links(rys2_desc_escaped, par_to_dzial, current_dzial)
+                            html.append(f'          <p class="prawo-tekst">{rys2_desc_linked}</p>')
+                        html.append('        </div>')
+                    html.append('      </div>')
+                    html.append('    </div>')
+                    skip_indices.update(next_skip)
+                    continue
+
+            # Domyślny rendering obrazu
+            html.append(f'    <figure class="prawo-rysunek">')
+            html.append(f'      <img src="../img/{img_filename}" alt="{img_filename}" loading="lazy">')
+            html.append(f'    </figure>')
+
+        elif item[0] == 'MATH':
+            latex = item[1]
+            html.append(f'    <p class="prawo-wzor">$${latex}$$</p>')
 
         elif item[0] == 'T':
             table_data = item[1]
@@ -1035,13 +1544,18 @@ def main():
     print(f"\n1. Wczytywanie: {DOCX_PATH}")
     doc = Document(DOCX_PATH)
 
+    # Ekstrahuj i konwertuj obrazy
+    print("2. Ekstrakcja obrazów...")
+    embed_to_filename = extract_and_convert_images(doc, IMG_DIR)
+    print(f"   Wyekstrahowano {len(embed_to_filename)} obrazów do WebP")
+
     # Ekstrahuj zakres
-    print("2. Ekstrakcja § 1-395...")
-    content = extract_range(doc, 1, 400)
+    print("3. Ekstrakcja § 1-395...")
+    content = extract_range(doc, 1, 400, embed_to_filename)
     print(f"   Wyekstrahowano {len(content)} elementów")
 
     # Buduj hierarchię i mapowanie
-    print("3. Budowanie struktury...")
+    print("4. Budowanie struktury...")
     hierarchy = build_toc_hierarchy(content)
     par_to_dzial = build_par_to_dzial_map(content)
     dzialy = split_content_by_dzial(content)
@@ -1050,14 +1564,14 @@ def main():
     print(f"   Mapowanie: {len(par_to_dzial)} paragrafów")
 
     # Generuj stronę główną
-    print("4. Generowanie strony głównej...")
+    print("5. Generowanie strony głównej...")
     index_content = generate_index_page(hierarchy)
     index_path = wt_dir / "index.md"
     index_path.write_text(index_content, encoding='utf-8')
     print(f"   Zapisano: {index_path}")
 
     # Generuj strony działów
-    print("5. Generowanie stron działów...")
+    print("6. Generowanie stron działów...")
     for dzial_num, dzial_content in dzialy.items():
         # Znajdź tytuł działu
         dzial_tytul = ""

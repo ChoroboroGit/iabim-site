@@ -326,13 +326,34 @@ body:has(.prawo-dokument) .prawo-meta {
   font-weight: 500;
   font-size: 0.62rem;
   margin: 0.1rem 0;
-  padding-left: 0.3rem;
-  border-left: 2px solid var(--md-accent-fg-color);
 }
 
 .toc-zalacznik > a {
-  color: var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
   text-decoration: none;
+}
+
+/* Rysunki/obrazy */
+.prawo-rysunek {
+  margin: 1rem 0 !important;
+  text-align: left !important;
+  display: block !important;
+}
+
+.prawo-rysunek img {
+  max-width: 756px !important;
+  height: auto !important;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+  display: block !important;
+  margin: 0 !important;
+}
+
+.prawo-rysunek figcaption {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.5rem;
+  font-style: italic;
 }
 
 .toc-par {
@@ -500,4 +521,87 @@ body:has(.prawo-dokument) .prawo-meta {
   font-style: italic;
   margin: 0 0 0.5rem 0;
   color: var(--md-default-fg-color--light);
+}
+
+/* Układ 2-kolumnowy dla Załącznika 2 */
+.prawo-2col {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.prawo-2col-row {
+  display: table-row;
+}
+
+.prawo-2col-left,
+.prawo-2col-right {
+  display: table-cell;
+  vertical-align: top;
+  padding: 0.5rem;
+}
+
+.prawo-2col-left {
+  width: 45%;
+}
+
+.prawo-2col-right {
+  width: 55%;
+}
+
+.prawo-2col-left img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.5rem auto;
+}
+
+.prawo-2col-right img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.5rem 0;
+}
+
+.prawo-2col-label {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 0.3rem;
+}
+
+.prawo-2col .prawo-tekst {
+  font-weight: 400;
+}
+
+.prawo-2col .prawo-tekst .ref-paragraf {
+  font-weight: 700;
+}
+
+/* Załączniki 12, 13: Legenda */
+.prawo-2col-legenda img,
+.prawo-legenda-img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 960px) {
+  .prawo-2col,
+  .prawo-2col-row,
+  .prawo-2col-left,
+  .prawo-2col-right {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* Wzory matematyczne (MathJax) */
+.prawo-wzor {
+  font-size: 1.2em;
+  text-align: center;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: var(--md-code-bg-color, #f8f8f8);
+  border-radius: 4px;
 }

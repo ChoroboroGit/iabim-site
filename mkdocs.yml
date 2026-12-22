@@ -33,6 +33,7 @@ extra_javascript:
   - js/slider.js
   - js/prawo-toc.js?v=2
   - js/mermaid-init.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 plugins:
   - search

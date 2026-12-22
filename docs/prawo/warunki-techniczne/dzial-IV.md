@@ -3,7 +3,7 @@ title: "DZIAŁ IV Warunki Techniczne 2026 – Wyposażenie techniczne budynków"
 description: "Warunki Techniczne 2026 DZIAŁ IV: Instalacje wodociągowe zimnej i ciepłej wody użytkowej, Kanalizacja ściekowa i deszczowa, Wewnętrzne urządzenia do usuwania odpadów stałych i inne. Przepisy § 110-213."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

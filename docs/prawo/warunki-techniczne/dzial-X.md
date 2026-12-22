@@ -3,7 +3,7 @@ title: "DZIAŁ X Warunki Techniczne 2026 – Oszczędność energii i izolacyjno
 description: "Warunki Techniczne 2026 DZIAŁ X: Oszczędność energii i izolacyjność cieplna. Przepisy § 356-357."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

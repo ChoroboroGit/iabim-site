@@ -3,7 +3,7 @@ title: "DZIAŁ VIII Warunki Techniczne 2026 – Higiena i zdrowie"
 description: "Warunki Techniczne 2026 DZIAŁ VIII: Warunki ogólne, Ochrona czystości powietrza, Ochrona przed promieniowaniem jonizującym i polami elektromagnetycznymi i inne. Przepisy § 337-350."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">

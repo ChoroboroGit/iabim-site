@@ -3,7 +3,7 @@ title: "DZIAŁ I Warunki Techniczne 2026 – Przepisy ogólne"
 description: "Warunki Techniczne 2026 DZIAŁ I: Przepisy ogólne. Przepisy § 1-9."
 ---
 
-<a href="./" class="prawo-powrot">← Spis treści</a>
+<a href="../../" class="prawo-powrot">← Powrót</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
