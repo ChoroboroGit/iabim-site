@@ -140,6 +140,38 @@ body:has(.prawo-dokument) .md-main__inner {
   animation: highlight-pulse 2s ease-out;
 }
 
+/* Treść paragrafu bez punktacji (§ 393 itp.) */
+.prawo-paragraf-tresc {
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+}
+
+/* Załącznik - nagłówek */
+.prawo-zalacznik {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+  margin: 2rem 0 0.5rem 0;
+  padding: 0.5rem 0.6rem;
+  background: var(--md-code-bg-color, #f8f8f8);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 0 3px 3px 0;
+  text-align: left;
+}
+
+.prawo-zalacznik:target {
+  animation: highlight-pulse 2s ease-out;
+}
+
+/* Tytuł załącznika */
+.prawo-zalacznik-tytul {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  text-align: left;
+  color: var(--md-default-fg-color);
+}
+
 @keyframes highlight-pulse {
   0% { background-color: rgba(255, 235, 59, 0.5); }
   100% { background-color: var(--md-code-bg-color, #f8f8f8); }
@@ -287,6 +319,19 @@ body:has(.prawo-dokument) .prawo-meta {
 
 .toc-rozdzial > a {
   color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.toc-zalacznik {
+  font-weight: 500;
+  font-size: 0.62rem;
+  margin: 0.1rem 0;
+  padding-left: 0.3rem;
+  border-left: 2px solid var(--md-accent-fg-color);
+}
+
+.toc-zalacznik > a {
+  color: var(--md-accent-fg-color);
   text-decoration: none;
 }
 

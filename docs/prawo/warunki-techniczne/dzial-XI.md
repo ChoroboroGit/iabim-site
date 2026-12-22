@@ -55,7 +55,7 @@ description: "Warunki Techniczne 2026 DZIAŁ XI: Wykorzystanie energii promienio
     <h1 class="prawo-dzial-header">DZIAŁ XI</h1>
     <p class="prawo-dzial-tytul">Wykorzystanie energii promieniowania słonecznego</p>
 
-    <h3 id="par-358" class="prawo-paragraf" data-par="358"><a href="#par-358" class="ref-paragraf">§&nbsp;358</a> </h3>
+    <h3 id="par-358" class="prawo-paragraf" data-par="358"><a href="#par-358" class="ref-paragraf">§&nbsp;358</a></h3>
     <p class="prawo-ustep" id="par-358-ust-1" data-ust="1">1. Budynek i urządzenia z nim związane projektuje się i wykonuje w taki sposób, aby zapewnić optymalne wykorzystanie odnawialnych źródeł energii, w szczególności energii promieniowania słonecznego.</p>
     <p class="prawo-ustep" id="par-358-ust-2" data-ust="2">2. Budynek inny niż mieszkalny, o powierzchni użytkowej powyżej 250 m2, wyposaża się w urządzenia lub instalacje wykorzystujące energię promieniowania słonecznego do wytworzenia energii elektrycznej lub ciepła.</p>
     <p class="prawo-ustep" id="par-358-ust-3" data-ust="3">3. Budynek mieszkalny oraz zadaszone stanowisko postojowe dla samochodów przylegające do budynku wyposaża się w urządzenia lub instalacje wykorzystujące energię promieniowania słonecznego do wytworzenia energii elektrycznej lub ciepła.</p>

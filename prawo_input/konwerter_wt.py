@@ -27,29 +27,124 @@ DOCX_PATH = Path(__file__).parent / "D20261579.docx"
 OUTPUT_DIR = Path(__file__).parent.parent / "docs" / "prawo"
 
 
-def get_merged_cell_text(table):
-    """Pobiera tekst z tabeli z obsługą połączonych komórek"""
+def get_table_with_spans(table):
+    """
+    Pobiera dane z tabeli DOCX z obsługą scalonych komórek (colspan/rowspan).
+    Zwraca listę wierszy, gdzie każda komórka to dict: {text, colspan, rowspan, skip}
+    """
     rows_data = []
+    # Mapa do śledzenia vMerge: {col_idx: remaining_rows}
+    vmerge_map = {}
 
     for row_idx, row in enumerate(table.rows):
         row_data = []
-        for cell_idx, cell in enumerate(row.cells):
-            # Sprawdź czy to nie jest komórka już przetworzona (część merge)
-            cell_text = cell.text.strip()
+        col_idx = 0
+        processed_tcs = set()  # Śledzenie już przetworzonych komórek XML
 
-            # Unikaj duplikatów z połączonych komórek
-            if row_data and row_data[-1] == cell_text:
+        for cell in row.cells:
+            tc = cell._tc
+            # Pomiń duplikaty (python-docx zwraca tę samą komórkę wielokrotnie dla colspan)
+            if id(tc) in processed_tcs:
                 continue
+            processed_tcs.add(id(tc))
 
-            row_data.append(cell_text)
+            # Pomiń kolumny zajęte przez vMerge z poprzednich wierszy
+            while col_idx in vmerge_map and vmerge_map[col_idx] > 0:
+                row_data.append({'text': '', 'colspan': 1, 'rowspan': 1, 'skip': True})
+                vmerge_map[col_idx] -= 1
+                if vmerge_map[col_idx] == 0:
+                    del vmerge_map[col_idx]
+                col_idx += 1
 
-        # Pomiń zduplikowane wiersze (nagłówki wielowierszowe)
-        if rows_data and row_data == rows_data[-1]:
-            continue
+            cell_text = cell.text.strip()
+            # Jeśli tekst to tylko cyfry (Lp.) - usuń wszystkie whitespace
+            cell_text_no_ws = ''.join(cell_text.split())
+            if cell_text_no_ws.isdigit():
+                cell_text = cell_text_no_ws
+            tcPr = tc.find(qn('w:tcPr'))
+
+            # Sprawdź gridSpan (colspan)
+            colspan = 1
+            if tcPr is not None:
+                gridSpan = tcPr.find(qn('w:gridSpan'))
+                if gridSpan is not None:
+                    colspan = int(gridSpan.get(qn('w:val'), 1))
+
+            # Sprawdź vMerge (rowspan)
+            rowspan = 1
+            is_vmerge_continue = False
+            if tcPr is not None:
+                vMerge = tcPr.find(qn('w:vMerge'))
+                if vMerge is not None:
+                    val = vMerge.get(qn('w:val'), '')
+                    if val == 'restart':
+                        # Początek scalenia - policz ile wierszy
+                        rowspan = 1
+                        for future_row_idx in range(row_idx + 1, len(table.rows)):
+                            future_cell = None
+                            future_col = 0
+                            for fc in table.rows[future_row_idx].cells:
+                                if future_col == col_idx:
+                                    future_cell = fc
+                                    break
+                                fc_tc = fc._tc
+                                fc_tcPr = fc_tc.find(qn('w:tcPr'))
+                                fc_gridSpan = 1
+                                if fc_tcPr is not None:
+                                    gs = fc_tcPr.find(qn('w:gridSpan'))
+                                    if gs is not None:
+                                        fc_gridSpan = int(gs.get(qn('w:val'), 1))
+                                future_col += fc_gridSpan
+
+                            if future_cell is None:
+                                break
+                            fc_tc = future_cell._tc
+                            fc_tcPr = fc_tc.find(qn('w:tcPr'))
+                            if fc_tcPr is not None:
+                                fc_vMerge = fc_tcPr.find(qn('w:vMerge'))
+                                if fc_vMerge is not None and fc_vMerge.get(qn('w:val'), '') != 'restart':
+                                    rowspan += 1
+                                else:
+                                    break
+                            else:
+                                break
+                        # Zapisz do mapy vmerge
+                        if rowspan > 1:
+                            vmerge_map[col_idx] = rowspan - 1
+                    else:
+                        # Kontynuacja scalenia - pomiń tę komórkę
+                        is_vmerge_continue = True
+
+            if is_vmerge_continue:
+                row_data.append({'text': '', 'colspan': colspan, 'rowspan': 1, 'skip': True})
+            else:
+                row_data.append({'text': cell_text, 'colspan': colspan, 'rowspan': rowspan, 'skip': False})
+
+            col_idx += colspan
+
+        # Uzupełnij pozostałe vmerge na końcu wiersza
+        while col_idx in vmerge_map and vmerge_map[col_idx] > 0:
+            row_data.append({'text': '', 'colspan': 1, 'rowspan': 1, 'skip': True})
+            vmerge_map[col_idx] -= 1
+            if vmerge_map[col_idx] == 0:
+                del vmerge_map[col_idx]
+            col_idx += 1
 
         rows_data.append(row_data)
 
     return rows_data
+
+
+def get_merged_cell_text(table):
+    """Stara funkcja - zachowana dla kompatybilności, używa nowej implementacji"""
+    table_data = get_table_with_spans(table)
+    # Konwertuj na prosty format (lista list tekstów) - bez colspan/rowspan
+    simple_rows = []
+    for row in table_data:
+        simple_row = [cell['text'] for cell in row if not cell['skip']]
+        if simple_row:
+            simple_rows.append(simple_row)
+    return simple_rows
 
 
 def extract_range(doc, start_par: int, end_par: int):
@@ -151,7 +246,7 @@ def extract_range(doc, start_par: int, end_par: int):
 
         elif element.tag.endswith('tbl') and in_range:
             table = Table(element, doc)
-            table_data = get_merged_cell_text(table)
+            table_data = get_table_with_spans(table)
             content.append(('T', table_data))
             # Tabela zamyka kontekst dwukropka (jest "odpowiedzią" na niego)
             expecting_points = False
@@ -201,6 +296,11 @@ def classify_paragraph(text: str) -> tuple:
     # Tiret: – Treść...
     if text.startswith('–') or text.startswith('-'):
         return ('tiret', None, text)
+
+    # Załącznik nr X
+    match = re.match(r'^Załącznik\s+nr\s+(\d+)\s*$', text)
+    if match:
+        return ('zalacznik', match.group(1), text)
 
     return ('tekst', None, text)
 
@@ -353,6 +453,18 @@ def build_toc_hierarchy(content: list) -> list:
             else:
                 # Rozdział bez działu - dodaj do hierarchy bezpośrednio
                 hierarchy.append({'num': None, 'tytul': '', 'rozdzialy': [current_rozdzial]})
+
+        elif par_type == 'zalacznik':
+            # Załącznik - traktuj jak rozdział
+            tytul = ""
+            if i + 1 < len(content) and content[i + 1][0] == 'P':
+                next_text = content[i + 1][2]
+                next_type, _, _ = classify_paragraph(next_text)
+                if next_type == 'tekst':
+                    tytul = next_text
+            current_rozdzial = {'num': f'zal-{num}', 'tytul': tytul, 'paragrafy': [], 'is_zalacznik': True, 'zal_num': num}
+            if current_dzial:
+                current_dzial['rozdzialy'].append(current_rozdzial)
 
         elif par_type == 'paragraf':
             if current_rozdzial:
@@ -509,8 +621,17 @@ def content_to_html(content: list, title: str = "Warunki Techniczne",
                 par_match = re.match(r'^§\s*(\d+)\.\s*(.*)$', text)
                 if par_match:
                     par_content = par_match.group(2)
-                    par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial) if par_content else ""
-                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                    # Sprawdź czy treść zaczyna się od numeru ustępu
+                    if par_content and not re.match(r'^\d+\.\s+', par_content):
+                        # Paragraf bez punktacji - numer w osobnej linii
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a></h3>')
+                        par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial)
+                        html.append(f'    <p class="prawo-paragraf-tresc">{par_content_linked}</p>')
+                    elif par_content:
+                        par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial)
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                    else:
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a></h3>')
                 else:
                     html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}">{text_linked}</h3>')
 
@@ -544,8 +665,18 @@ def content_to_html(content: list, title: str = "Warunki Techniczne",
             html.append('        <thead>')
             html.append('          <tr>')
             for cell in table_data[0]:
-                cell_escaped = escape_html(cell).replace('\n', '<br>')
-                html.append(f'            <th>{cell_escaped}</th>')
+                if cell.get('skip', False):
+                    continue
+                cell_text = cell.get('text', '') if isinstance(cell, dict) else cell
+                cell_escaped = escape_html(cell_text).replace('\n', ' ')
+                colspan = cell.get('colspan', 1) if isinstance(cell, dict) else 1
+                rowspan = cell.get('rowspan', 1) if isinstance(cell, dict) else 1
+                attrs = ''
+                if colspan > 1:
+                    attrs += f' colspan="{colspan}"'
+                if rowspan > 1:
+                    attrs += f' rowspan="{rowspan}"'
+                html.append(f'            <th{attrs}>{cell_escaped}</th>')
             html.append('          </tr>')
             html.append('        </thead>')
 
@@ -554,8 +685,18 @@ def content_to_html(content: list, title: str = "Warunki Techniczne",
             for row in table_data[1:]:
                 html.append('          <tr>')
                 for cell in row:
-                    cell_escaped = escape_html(cell).replace('\n', '<br>')
-                    html.append(f'            <td>{cell_escaped}</td>')
+                    if cell.get('skip', False):
+                        continue
+                    cell_text = cell.get('text', '') if isinstance(cell, dict) else cell
+                    cell_escaped = escape_html(cell_text).replace('\n', ' ')
+                    colspan = cell.get('colspan', 1) if isinstance(cell, dict) else 1
+                    rowspan = cell.get('rowspan', 1) if isinstance(cell, dict) else 1
+                    attrs = ''
+                    if colspan > 1:
+                        attrs += f' colspan="{colspan}"'
+                    if rowspan > 1:
+                        attrs += f' rowspan="{rowspan}"'
+                    html.append(f'            <td{attrs}>{cell_escaped}</td>')
                 html.append('          </tr>')
             html.append('        </tbody>')
 
@@ -662,7 +803,7 @@ def generate_toc_html_for_nav(hierarchy: list, current_dzial: str) -> str:
                 dzial_label += f" – {dzial['tytul']}"
 
             is_current = dzial['num'] == current_dzial
-            has_rozdzialy = any(r['num'] for r in dzial['rozdzialy'])
+            has_rozdzialy = any(r['num'] or r.get('is_zalacznik') for r in dzial['rozdzialy'])
 
             if is_current and has_rozdzialy:
                 # Aktualny dział z rozdziałami - rozwijane details
@@ -671,7 +812,15 @@ def generate_toc_html_for_nav(hierarchy: list, current_dzial: str) -> str:
                 toc.append(f'        <ul>')
 
                 for rozdzial in dzial['rozdzialy']:
-                    if rozdzial['num']:
+                    if rozdzial.get('is_zalacznik'):
+                        # Załącznik
+                        zal_num = rozdzial['zal_num']
+                        zal_id = f"zalacznik-{zal_num}"
+                        zal_label = f"Załącznik nr {zal_num}"
+                        if rozdzial['tytul']:
+                            zal_label += f" – {rozdzial['tytul']}"
+                        toc.append(f'          <li class="toc-zalacznik"><a href="#{zal_id}">{zal_label}</a></li>')
+                    elif rozdzial['num']:
                         rozdzial_id = f"rozdzial-{dzial['num']}-{rozdzial['num']}"
                         rozdzial_label = f"Rozdział {rozdzial['num']}"
                         if rozdzial['tytul']:
@@ -779,8 +928,19 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
                 par_match = re.match(r'^§\s*(\d+)\.\s*(.*)$', text)
                 if par_match:
                     par_content = par_match.group(2)
-                    par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial) if par_content else ""
-                    html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                    # Sprawdź czy treść zaczyna się od numeru ustępu (np. "1. Treść...")
+                    if par_content and not re.match(r'^\d+\.\s+', par_content):
+                        # Paragraf bez punktacji - numer w osobnej linii, treść poniżej
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a></h3>')
+                        par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial)
+                        html.append(f'    <p class="prawo-paragraf-tresc">{par_content_linked}</p>')
+                    elif par_content:
+                        # Paragraf z ustępem w tej samej linii - zachowaj obecne zachowanie
+                        par_content_linked = add_paragraph_links(escape_html(par_content), par_to_dzial, current_dzial)
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a> {par_content_linked}</h3>')
+                    else:
+                        # Paragraf z samym numerem
+                        html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}"><a href="#par-{num}" class="ref-paragraf">§&nbsp;{num}</a></h3>')
                 else:
                     html.append(f'    <h3 id="par-{num}" class="prawo-paragraf" data-par="{num}">{text_linked}</h3>')
 
@@ -799,6 +959,18 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
             elif par_type == 'tiret':
                 html.append(f'    <p class="prawo-tiret">{text_linked}</p>')
 
+            elif par_type == 'zalacznik':
+                zal_id = f'zalacznik-{num}'
+                html.append(f'    <h2 id="{zal_id}" class="prawo-zalacznik" data-zalacznik="{num}">Załącznik nr {num}</h2>')
+                # Sprawdź czy następny element to tytuł załącznika
+                if i + 1 < len(content) and content[i + 1][0] == 'P':
+                    next_text = content[i + 1][2]
+                    next_type, _, _ = classify_paragraph(next_text)
+                    if next_type == 'tekst':
+                        tytul_escaped = escape_html(next_text)
+                        html.append(f'    <p class="prawo-zalacznik-tytul">{tytul_escaped}</p>')
+                        skip_next = True
+
             elif par_type != 'tekst' or not skip_next:
                 html.append(f'    <p class="prawo-tekst">{text_linked}</p>')
 
@@ -812,16 +984,36 @@ def content_to_html_dzial(content: list, par_to_dzial: dict, current_dzial: str)
             html.append('        <thead>')
             html.append('          <tr>')
             for cell in table_data[0]:
-                cell_escaped = escape_html(cell).replace('\n', '<br>')
-                html.append(f'            <th>{cell_escaped}</th>')
+                if cell.get('skip', False):
+                    continue
+                cell_text = cell.get('text', '') if isinstance(cell, dict) else cell
+                cell_escaped = escape_html(cell_text).replace('\n', ' ')
+                colspan = cell.get('colspan', 1) if isinstance(cell, dict) else 1
+                rowspan = cell.get('rowspan', 1) if isinstance(cell, dict) else 1
+                attrs = ''
+                if colspan > 1:
+                    attrs += f' colspan="{colspan}"'
+                if rowspan > 1:
+                    attrs += f' rowspan="{rowspan}"'
+                html.append(f'            <th{attrs}>{cell_escaped}</th>')
             html.append('          </tr>')
             html.append('        </thead>')
             html.append('        <tbody>')
             for row in table_data[1:]:
                 html.append('          <tr>')
                 for cell in row:
-                    cell_escaped = escape_html(cell).replace('\n', '<br>')
-                    html.append(f'            <td>{cell_escaped}</td>')
+                    if cell.get('skip', False):
+                        continue
+                    cell_text = cell.get('text', '') if isinstance(cell, dict) else cell
+                    cell_escaped = escape_html(cell_text).replace('\n', ' ')
+                    colspan = cell.get('colspan', 1) if isinstance(cell, dict) else 1
+                    rowspan = cell.get('rowspan', 1) if isinstance(cell, dict) else 1
+                    attrs = ''
+                    if colspan > 1:
+                        attrs += f' colspan="{colspan}"'
+                    if rowspan > 1:
+                        attrs += f' rowspan="{rowspan}"'
+                    html.append(f'            <td{attrs}>{cell_escaped}</td>')
                 html.append('          </tr>')
             html.append('        </tbody>')
             html.append('      </table>')
