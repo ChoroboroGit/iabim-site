@@ -570,6 +570,22 @@ body:has(.prawo-dokument) .prawo-meta {
   margin-bottom: 0.3rem;
 }
 
+.prawo-2col .prawo-tekst {
+  font-weight: 400;
+}
+
+.prawo-2col .prawo-tekst .ref-paragraf {
+  font-weight: 700;
+}
+
+/* Załączniki 12, 13: Legenda */
+.prawo-2col-legenda img,
+.prawo-legenda-img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
 @media screen and (max-width: 960px) {
   .prawo-2col,
   .prawo-2col-row,
