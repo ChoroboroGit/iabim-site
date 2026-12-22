@@ -595,3 +595,13 @@ body:has(.prawo-dokument) .prawo-meta {
     width: 100%;
   }
 }
+
+/* Wzory matematyczne (MathJax) */
+.prawo-wzor {
+  font-size: 1.2em;
+  text-align: center;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: var(--md-code-bg-color, #f8f8f8);
+  border-radius: 4px;
+}
