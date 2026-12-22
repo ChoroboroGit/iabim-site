@@ -140,6 +140,38 @@ body:has(.prawo-dokument) .md-main__inner {
   animation: highlight-pulse 2s ease-out;
 }
 
+/* Treść paragrafu bez punktacji (§ 393 itp.) */
+.prawo-paragraf-tresc {
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+}
+
+/* Załącznik - nagłówek */
+.prawo-zalacznik {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+  margin: 2rem 0 0.5rem 0;
+  padding: 0.5rem 0.6rem;
+  background: var(--md-code-bg-color, #f8f8f8);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 0 3px 3px 0;
+  text-align: left;
+}
+
+.prawo-zalacznik:target {
+  animation: highlight-pulse 2s ease-out;
+}
+
+/* Tytuł załącznika */
+.prawo-zalacznik-tytul {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  text-align: left;
+  color: var(--md-default-fg-color);
+}
+
 @keyframes highlight-pulse {
   0% { background-color: rgba(255, 235, 59, 0.5); }
   100% { background-color: var(--md-code-bg-color, #f8f8f8); }
@@ -288,6 +320,40 @@ body:has(.prawo-dokument) .prawo-meta {
 .toc-rozdzial > a {
   color: var(--md-default-fg-color);
   text-decoration: none;
+}
+
+.toc-zalacznik {
+  font-weight: 500;
+  font-size: 0.62rem;
+  margin: 0.1rem 0;
+}
+
+.toc-zalacznik > a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+/* Rysunki/obrazy */
+.prawo-rysunek {
+  margin: 1rem 0 !important;
+  text-align: left !important;
+  display: block !important;
+}
+
+.prawo-rysunek img {
+  max-width: 756px !important;
+  height: auto !important;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+  display: block !important;
+  margin: 0 !important;
+}
+
+.prawo-rysunek figcaption {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.5rem;
+  font-style: italic;
 }
 
 .toc-par {
@@ -455,4 +521,61 @@ body:has(.prawo-dokument) .prawo-meta {
   font-style: italic;
   margin: 0 0 0.5rem 0;
   color: var(--md-default-fg-color--light);
+}
+
+/* Układ 2-kolumnowy dla Załącznika 2 */
+.prawo-2col {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.prawo-2col-row {
+  display: table-row;
+}
+
+.prawo-2col-left,
+.prawo-2col-right {
+  display: table-cell;
+  vertical-align: top;
+  padding: 0.5rem;
+}
+
+.prawo-2col-left {
+  width: 45%;
+}
+
+.prawo-2col-right {
+  width: 55%;
+}
+
+.prawo-2col-left img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.5rem auto;
+}
+
+.prawo-2col-right img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.5rem 0;
+}
+
+.prawo-2col-label {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 0.3rem;
+}
+
+@media screen and (max-width: 960px) {
+  .prawo-2col,
+  .prawo-2col-row,
+  .prawo-2col-left,
+  .prawo-2col-right {
+    display: block;
+    width: 100%;
+  }
 }
