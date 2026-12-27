@@ -218,6 +218,62 @@ body:has(.prawo-dokument) .md-main__inner {
   text-decoration: underline;
 }
 
+/* === PRAWO BUDOWLANE - artykuły === */
+
+/* Artykuł - nagłówek */
+.prawo-artykul {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  margin: 1rem 0 0.2rem 0;
+  padding: 0.3rem 0.4rem;
+  background: var(--md-code-bg-color, #f8f8f8);
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-radius: 0 3px 3px 0;
+  text-align: left;
+}
+
+.prawo-artykul:target {
+  animation: highlight-pulse 2s ease-out;
+}
+
+/* Treść artykułu */
+.prawo-artykul-tresc {
+  margin: 0 0 0.4rem 0;
+  text-align: left;
+}
+
+/* Linki do artykułów */
+.ref-artykul {
+  color: var(--md-accent-fg-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ref-artykul:hover {
+  text-decoration: underline;
+}
+
+/* Rozdziały w Prawie budowlanym - TOC simple */
+.toc-rozdzial.toc-simple {
+  margin: 0.1rem 0;
+  padding: 0.1rem 0;
+}
+
+.toc-rozdzial.toc-simple a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.toc-rozdzial.toc-simple a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.toc-rozdzial.toc-current a {
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+}
+
 /* --- Tabele prawne --- */
 .prawo-tabela-wrapper {
   overflow-x: auto;
@@ -271,6 +327,19 @@ body:has(.prawo-dokument) .md-typeset h1 {
   margin-left: 420px;
 }
 
+/* Nagłówek h2 poza prawo-dokument (tytuł rozdziału) */
+body:has(.prawo-dokument) .md-typeset > h2 {
+  text-align: left;
+  margin-left: 420px;
+}
+
+/* h2 wewnątrz prawo-tresc - brak dodatkowego marginesu */
+.prawo-tresc h2,
+.prawo-tresc .prawo-artykul {
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
 body:has(.prawo-dokument) .prawo-powrot {
   margin-left: 420px;
 }
@@ -281,6 +350,7 @@ body:has(.prawo-dokument) .prawo-meta {
 
 @media screen and (max-width: 960px) {
   body:has(.prawo-dokument) .md-typeset h1,
+  body:has(.prawo-dokument) .md-typeset h2,
   body:has(.prawo-dokument) .prawo-powrot,
   body:has(.prawo-dokument) .prawo-meta {
     margin-left: 0;
@@ -604,4 +674,75 @@ body:has(.prawo-dokument) .prawo-meta {
   padding: 0.5rem;
   background: var(--md-code-bg-color, #f8f8f8);
   border-radius: 4px;
+}
+
+/* === PRZYCISKI NAWIGACJI === */
+
+.prawo-nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.prawo-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--md-code-bg-color, #f5f5f5);
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: all 0.2s ease;
+  min-width: 140px;
+}
+
+.prawo-nav-btn:hover {
+  background: var(--md-primary-fg-color);
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.prawo-nav-prev {
+  align-items: flex-start;
+}
+
+.prawo-nav-next {
+  align-items: flex-end;
+}
+
+.prawo-nav-btn .nav-arrow {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.prawo-nav-btn .nav-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.prawo-nav-btn .nav-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.prawo-nav-disabled {
+  visibility: hidden;
+}
+
+@media screen and (max-width: 600px) {
+  .prawo-nav-buttons {
+    flex-direction: column;
+  }
+  
+  .prawo-nav-btn {
+    width: 100%;
+    align-items: center !important;
+  }
 }

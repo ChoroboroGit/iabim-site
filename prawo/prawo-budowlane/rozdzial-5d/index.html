@@ -1,0 +1,645 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="BIM Documentation for Industry – Revit • IFC • ISO 19650 • Automation (Python/pyRevit)">
+      
+      
+        <meta name="author" content="IABIM">
+      
+      
+        <link rel="canonical" href="https://iabim.eu/prawo/prawo-budowlane/rozdzial-5d/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>Rozdział 5d – Cyfrowa książka obiektu budowlanego - IABIM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../prawo.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J7FDJWV784"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J7FDJWV784",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J7FDJWV784",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rozdzia-5d" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IABIM" class="md-header__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IABIM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rozdział 5d – Cyfrowa książka obiektu budowlanego
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IABIM" class="md-nav__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    IABIM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prawo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wiedza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Centrum wiedzy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#oferta" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Oferta
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Portfolio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#onas" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    O nas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<p><a href="../" class="prawo-powrot">← Powrót do spisu</a></p>
+<h1 id="rozdzia-5d">Rozdział 5d</h1>
+<h2 id="cyfrowa-ksiazka-obiektu-budowlanego">Cyfrowa książka obiektu budowlanego</h2>
+<div class="prawo-dokument">
+  <div class="prawo-toc" id="prawo-toc">
+    <h4>Spis treści</h4>
+    <div class="toc-lista">
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-1/">Rozdział 1 – Przepisy ogólne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-2/">Rozdział 2 – Samodzielne funkcje techniczne w budownictwie</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-3/">Rozdział 3 – Prawa i obowiązki uczestników procesu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-4/">Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5/">Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5a/">Rozdział 5a – Dziennik budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5b/">Rozdział 5b – Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5c/">Rozdział 5c – Zakończenie budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple toc-current">
+        <a href="#">Rozdział 5d – Cyfrowa książka obiektu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-6/">Rozdział 6 – Utrzymanie obiektów budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-7/">Rozdział 7 – Katastrofa budowlana</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-7a/">Rozdział 7a – Portal e-Budownictwo</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-8/">Rozdział 8 – Organy administracji architektoniczno-budowlanej i nadzoru budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-9/">Rozdział 9 – Przepisy karne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-10a/">Rozdział 10a – Przepisy epizodyczne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-11/">Rozdział 11 – Przepisy przejściowe i końcowe</a>
+      </div>
+    </div>
+  </div>
+
+  <article class="prawo-tresc">
+    <p id="art-60a" class="prawo-artykul" data-art="60a"><a href="#art-60a" class="ref-artykul">Art.&nbsp;60a.</a></p>
+    <p class="prawo-artykul-tresc">Książka obiektu budowlanego jest dokumentem przeznaczonym do dokonywania wpisów w zakresie:</p>
+    <p class="prawo-punkt" id="art-60a-pkt-1" data-pkt="1">1) informacji o obiekcie budowlanym;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-2" data-pkt="2">2) imienia i nazwiska albo nazwy, adresu zamieszkania lub siedziby oraz e-maila właściciela lub zarządcy;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-3" data-pkt="3">3) kontroli, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-4" data-pkt="4">4) ekspertyz i opinii technicznych dotyczących obiektu budowlanego oraz imion i nazwisk osób, przez które zostały sporządzone;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-5" data-pkt="5">5) przeglądów technicznych, konserwacji oraz napraw urządzeń przeciwpożarowych, o których mowa w <a href="../rozdzial-1/#art-4-ust-1-pkt-3" class="ref-artykul">art.&nbsp;4 ust. 1 pkt 3</a> ustawy z dnia 24 sierpnia 1991 r. o ochronie przeciwpożarowej, oraz imion i nazwisk osób, które dokonały tych czynności;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-6" data-pkt="6">6) robót budowlanych związanych z obiektem budowlanym, a wykonywanych po oddaniu do użytkowania;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-7" data-pkt="7">7) katastrof budowlanych dotyczących obiektu budowlanego;</p>
+    <p class="prawo-punkt" id="art-60a-pkt-8" data-pkt="8">8) decyzji, postanowień, zaświadczeń i innych dokumentów wydanych przez organy administracji publicznej, dotyczących obiektu budowlanego.</p>
+    <p id="art-60b" class="prawo-artykul" data-art="60b"><a href="#art-60b" class="ref-artykul">Art.&nbsp;60b.</a></p>
+    <p class="prawo-ustep" id="art-60b-ust-1" data-ust="1">1. Książkę obiektu budowlanego prowadzi się na bieżąco dla każdego: 1) budynku oraz</p>
+    <p class="prawo-punkt" id="art-60b-pkt-2" data-pkt="2">2) obiektu budowlanego niebędącego budynkiem, którego projekt jest objęty obowiązkiem sprawdzenia, o którym mowa w <a href="../rozdzial-3/#art-20-ust-2" class="ref-artykul">art.&nbsp;20 ust. 2</a>.</p>
+    <p class="prawo-ustep" id="art-60b-ust-2" data-ust="2">2. Obowiązek prowadzenia książki obiektu budowlanego nie obejmuje:</p>
+    <p class="prawo-punkt" id="art-60b-pkt-1" data-pkt="1">1)   budynków:</p>
+    <p class="prawo-punkt" id="art-60b-pkt-1" data-pkt="1">1) mieszkalnych jednorodzinnych,</p>
+    <p class="prawo-punkt" id="art-60b-pkt-2" data-pkt="2">2) garażowych i gospodarczych w zabudowie jednorodzinnej; 2) obiektów budowlanych:</p>
+    <p class="prawo-punkt" id="art-60b-pkt-1" data-pkt="1">1) budownictwa zagrodowego i letniskowego,</p>
+    <p class="prawo-punkt" id="art-60b-pkt-2" data-pkt="2">2) wymienionych w <a href="../rozdzial-4/#art-29-ust-1" class="ref-artykul">art.&nbsp;29 ust. 1</a> i 2, z wyłączeniem sieci gazowych oraz budynków, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 1</a>b;</p>
+    <p class="prawo-punkt" id="art-60b-pkt-3" data-pkt="3">3) dróg lub obiektów mostowych, dla których jest prowadzona książka drogi lub książka obiektu mostowego na podstawie przepisów o drogach publicznych.</p>
+    <p id="art-60c" class="prawo-artykul" data-art="60c"><a href="#art-60c" class="ref-artykul">Art.&nbsp;60c.</a></p>
+    <p class="prawo-artykul-tresc">Książkę obiektu budowlanego zakłada właściciel lub zarządca obiektu budowlanego w terminie 30 dni od dnia:</p>
+    <p class="prawo-punkt" id="art-60c-pkt-1" data-pkt="1">1) doręczenia decyzji o pozwoleniu na użytkowanie – w przypadku obiektu budowlanego, do którego użytkowania jest wymagana decyzja o pozwoleniu na użytkowanie;</p>
+    <p class="prawo-punkt" id="art-60c-pkt-2" data-pkt="2">2) upływu terminu na zgłoszenie, w drodze decyzji, przez organ nadzoru budowlanego sprzeciwu do zawiadomienia o zakończeniu budowy albo doręczenia zaświadczenia organu nadzoru budowlanego o braku podstaw do wniesienia sprzeciwu – w przypadku obiektu budowlanego, do użytkowania którego jest wymagane zawiadomienie o zakończeniu budowy;</p>
+    <p class="prawo-punkt" id="art-60c-pkt-3" data-pkt="3">3) dokonania zmiany sposobu użytkowania obiektu budowlanego lub jego części – jeżeli w wyniku tej zmiany obiekt budowlany niewymagający wcześniej założenia książki obiektu budowlanego stał się obiektem budowlanym, dla którego należy prowadzić książkę obiektu budowlanego.</p>
+    <p id="art-60d" class="prawo-artykul" data-art="60d"><a href="#art-60d" class="ref-artykul">Art.&nbsp;60d.</a></p>
+    <p class="prawo-artykul-tresc">Właściciel lub zarządca obiektu budowlanego wskazuje w książce obiektu budowlanego osobę fizyczną do prowadzenia tej książki. Za prowadzenie książki obiektu budowlanego odpowiada wskazana w tej książce osoba fizyczna.</p>
+    <p id="art-60e" class="prawo-artykul" data-art="60e"><a href="#art-60e" class="ref-artykul">Art.&nbsp;60e.</a></p>
+    <p class="prawo-ustep" id="art-60e-ust-1" data-ust="1">1. Uprawnionymi do dokonywania wpisów w książce obiektu budowlanego są:</p>
+    <p class="prawo-punkt" id="art-60e-pkt-1" data-pkt="1">1) właściciel lub zarządca obiektu budowlanego w zakresie niezbędnym do założenia książki obiektu budowlanego oraz jej zamknięcia; 2) osoba wskazana w książce obiektu budowlanego do jej prowadzenia; 3) osoby przeprowadzające kontrole, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>.</p>
+    <p class="prawo-ustep" id="art-60e-ust-2" data-ust="2">2. Osoby, o których mowa w ust. 1 pkt 1 i 2, dokonują wpisów w zakresie, o którym mowa w <a href="#art-60a-pkt-1" class="ref-artykul">art.&nbsp;60a pkt 1</a>, 2 oraz 4–8.</p>
+    <p class="prawo-ustep" id="art-60e-ust-3" data-ust="3">3. Osoby przeprowadzające kontrole, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>, dokonują wpisów w zakresie, o którym mowa w <a href="#art-60a-pkt-3" class="ref-artykul">art.&nbsp;60a pkt 3</a>.</p>
+    <p id="art-60f" class="prawo-artykul" data-art="60f"><a href="#art-60f" class="ref-artykul">Art.&nbsp;60f.</a></p>
+    <p class="prawo-ustep" id="art-60f-ust-1" data-ust="1">1. Wpisu w książce obiektu budowlanego dokonuje się niezwłocznie, jednak niepóźniej niż w terminie 7 dni od dnia zaistnienia okoliczności, której wpis dotyczy.</p>
+    <p class="prawo-ustep" id="art-60f-ust-2" data-ust="2">2. W przypadku awarii lub przerwy w działaniu systemu Cyfrowa Książka Obiektu Budowlanego, zwanego dalej „systemem c-KOB”, uniemożliwiającej dokonanie wpisu, o którym mowa w ust. 1, w książce obiektu budowlanego prowadzonej w postaci elektronicznej, wpisu dokonuje się niezwłocznie po ustaniu tej awarii lub tej przerwy.</p>
+    <p id="art-60g" class="prawo-artykul" data-art="60g"><a href="#art-60g" class="ref-artykul">Art.&nbsp;60g.</a></p>
+    <p class="prawo-artykul-tresc">W terminie miesiąca od dnia zakończenia rozbiórki obiektu budowlanego jego właściciel lub zarządca zamyka prowadzoną w systemie c-KOB książkę obiektu budowlanego.</p>
+    <p id="art-60h" class="prawo-artykul" data-art="60h"><a href="#art-60h" class="ref-artykul">Art.&nbsp;60h.</a></p>
+    <p class="prawo-ustep" id="art-60h-ust-1" data-ust="1">1. Książkę obiektu budowlanego zakłada się i prowadzi w postaci elektronicznej w systemie c-KOB.</p>
+    <p class="prawo-ustep" id="art-60h-ust-2" data-ust="2">2. Przepisu ust. 1 nie stosuje się do obiektów budowlanych usytuowanych w całości lub w części na terenach zamkniętych. Dla tych obiektów budowlanych książkę obiektu budowlanego prowadzi się w postaci papierowej.</p>
+    <p class="prawo-ustep" id="art-60h-ust-3" data-ust="3">3. Adres strony internetowej, na której jest udostępniony system c-KOB, Główny Inspektor Nadzoru Budowlanego udostępnia w Biuletynie Informacji Publicznej na stronie podmiotowej obsługującego go urzędu.</p>
+    <p class="prawo-ustep" id="art-60h-ust-4" data-ust="4">4. System c-KOB jest systemem teleinformatycznym w rozumieniu <a href="../rozdzial-1/#art-3-pkt-3" class="ref-artykul">art.&nbsp;3 pkt 3</a> ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne.</p>
+    <p class="prawo-ustep" id="art-60h-ust-5" data-ust="5">5. Każdej książce obiektu budowlanego prowadzonej w postaci elektronicznej nadaje się w systemie c-KOB indywidualny numer.</p>
+    <p class="prawo-ustep" id="art-60h-ust-6" data-ust="6">6. System c-KOB zawiera zabezpieczenia uniemożliwiające usunięcie oraz zmianę wprowadzonych danych.</p>
+    <p class="prawo-ustep" id="art-60h-ust-7" data-ust="7">7. Aktualizacji danych lub korekt wprowadzonych wpisów mogą dokonywać podmioty wymienione w <a href="#art-60e-ust-1" class="ref-artykul">art.&nbsp;60e ust. 1</a> w zakresie dokonanych przez siebie wpisów.</p>
+    <p class="prawo-ustep" id="art-60h-ust-8" data-ust="8">8. System c-KOB zapewnia rozliczalność wprowadzonych danych i dokonanych wpisów oraz dostępność tych danych i wpisów.</p>
+    <p class="prawo-ustep" id="art-60h-ust-9" data-ust="9">9. W trakcie zakładania książki obiektu budowlanego w systemie c-KOB system ten weryfikuje, czy istnieje w nim książka obiektu budowlanego dla obiektu budowlanego o wskazanej lokalizacji.</p>
+    <p class="prawo-ustep" id="art-60h-ust-10" data-ust="10">10. System c-KOB w zakresie postępowania z dokumentacją w postaci elektronicznej spełnia warunki określone w przepisach ustawy z dnia 14 lipca 1983 r. o narodowym zasobie archiwalnym i archiwach.</p>
+    <p id="art-60i" class="prawo-artykul" data-art="60i"><a href="#art-60i" class="ref-artykul">Art.&nbsp;60i.</a></p>
+    <p class="prawo-ustep" id="art-60i-ust-1" data-ust="1">1. W przypadku zmiany właściciela lub zarządcy obiektu budowlanego dotychczasowy właściciel lub zarządca obiektu budowlanego przekazuje nowemu właścicielowi lub zarządcy tego obiektu książkę obiektu budowlanego.</p>
+    <p class="prawo-ustep" id="art-60i-ust-2" data-ust="2">2. Książkę obiektu budowlanego prowadzoną w postaci elektronicznej przekazuje się w systemie c-KOB.</p>
+    <p class="prawo-ustep" id="art-60i-ust-3" data-ust="3">3. W przypadku nieprzekazania książki obiektu budowlanego prowadzonej w postaci elektronicznej przez dotychczasowego właściciela lub zarządcę obiektu budowlanego Główny Inspektor Nadzoru Budowlanego na wniosek nowego właściciela lub zarządcy przekazuje im do dalszego prowadzenia tę książkę w systemie c-KOB. Przekazanie, o którym mowa w zdaniu pierwszym, następuje po przedstawieniu przez nowego właściciela lub zarządcę dokumentów potwierdzających prawo właściciela lub zarządcy do obiektu budowlanego.</p>
+    <p id="art-60j" class="prawo-artykul" data-art="60j"><a href="#art-60j" class="ref-artykul">Art.&nbsp;60j.</a></p>
+    <p class="prawo-ustep" id="art-60j-ust-1" data-ust="1">1. W celu założenia książki obiektu budowlanego w postaci elektronicznej oraz dokonywania w niej wpisów osoby, o których mowa w <a href="#art-60e-ust-1" class="ref-artykul">art.&nbsp;60e ust. 1</a>, są obowiązane posiadać konto w systemie c-KOB.</p>
+    <p class="prawo-ustep" id="art-60j-ust-2" data-ust="2">2. Przy zakładaniu konta w systemie c-KOB wprowadza się w tym systemie:</p>
+    <p class="prawo-punkt" id="art-60j-pkt-1" data-pkt="1">1) imię i nazwisko lub nazwę;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-2" data-pkt="2">2) adres zamieszkania lub siedziby;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-3" data-pkt="3">3) e-mail;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-4" data-pkt="4">4) tytuł prawny, z którego wynika uprawnienie do reprezentowania właściciela lub zarządcy obiektu budowlanego – w przypadku osoby fizycznej działającej w imieniu właściciela lub zarządcy;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-5" data-pkt="5">5) rodzaj i zakres posiadanych uprawnień budowlanych albo innych uprawnień dających podstawę do dokonywania kontroli – w przypadku osoby przeprowadzającej kontrolę, o której mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>.</p>
+    <p class="prawo-ustep" id="art-60j-ust-3" data-ust="3">3. Przy zakładaniu książki obiektu budowlanego w postaci elektronicznej wprowadza się do systemu c-KOB:</p>
+    <p class="prawo-punkt" id="art-60j-pkt-1" data-pkt="1">1) dane dotyczące właściciela lub zarządcy obiektu budowlanego:</p>
+    <p class="prawo-punkt" id="art-60j-pkt-1" data-pkt="1">1) imię i nazwisko lub nazwę,</p>
+    <p class="prawo-punkt" id="art-60j-pkt-2" data-pkt="2">2) adres zamieszkania lub siedziby,</p>
+    <p class="prawo-punkt" id="art-60j-pkt-3" data-pkt="3">3) e-mail;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-4" data-pkt="4">4) dane dotyczące osoby fizycznej działającej w imieniu właściciela lub zarządcy obiektu budowlanego, jeżeli występuje:</p>
+    <p class="prawo-punkt" id="art-60j-pkt-1" data-pkt="1">1) imię i nazwisko,</p>
+    <p class="prawo-punkt" id="art-60j-pkt-2" data-pkt="2">2) adres zamieszkania,</p>
+    <p class="prawo-punkt" id="art-60j-pkt-3" data-pkt="3">3) e-mail,</p>
+    <p class="prawo-punkt" id="art-60j-pkt-4" data-pkt="4">4) tytuł prawny, z którego wynika uprawnienie do reprezentowania właściciela lub zarządcy;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-5" data-pkt="5">5) dane dotyczące obiektu budowlanego, w szczególności adres i lokalizację obiektu na mapie w systemie c-KOB;</p>
+    <p class="prawo-punkt" id="art-60j-pkt-6" data-pkt="6">6) dokument, z którego wynika tytuł prawny właściciela lub zarządcy do obiektu budowlanego.</p>
+    <p id="art-60k" class="prawo-artykul" data-art="60k"><a href="#art-60k" class="ref-artykul">Art.&nbsp;60k.</a></p>
+    <p class="prawo-ustep" id="art-60k-ust-1" data-ust="1">1. Osoba wskazana w książce obiektu budowlanego do jej prowadzenia zapewnia dołączenie do książki obiektu budowlanego planu sytuacyjnego.</p>
+    <p class="prawo-ustep" id="art-60k-ust-2" data-ust="2">2. Plan sytuacyjny zawiera:</p>
+    <p class="prawo-punkt" id="art-60k-pkt-1" data-pkt="1">1) zaznaczone granice nieruchomości, na której jest usytuowany obiekt budowlany, a w przypadku sieci – oznaczenie jej lokalizacji w terenie;</p>
+    <p class="prawo-punkt" id="art-60k-pkt-2" data-pkt="2">2) określenie istniejących miejsc przyłączenia obiektu budowlanego do sieci uzbrojenia terenu;</p>
+    <p class="prawo-punkt" id="art-60k-pkt-3" data-pkt="3">3) określenie istniejących miejsc usytuowania urządzeń przeznaczonych do odcinania instalacji od przyłączy oraz przyłączy od sieci;</p>
+    <p class="prawo-punkt" id="art-60k-pkt-4" data-pkt="4">4) określenie przebiegu istniejących dróg pożarowych;</p>
+    <p class="prawo-punkt" id="art-60k-pkt-5" data-pkt="5">5) określenie miejsc usytuowania istniejących hydrantów zewnętrznych lub innych punktów poboru wody do celów przeciwpożarowych oraz stanowisk czerpania wody.</p>
+    <p class="prawo-ustep" id="art-60k-ust-3" data-ust="3">3. W przypadku usytuowania urządzeń przeznaczonych do odcinania instalacji od przyłączy wewnątrz obiektu budowlanego do książki obiektu budowlanego dołącza się opis pozwalający na zlokalizowanie tych urządzeń.</p>
+    <p id="art-60l" class="prawo-artykul" data-art="60l"><a href="#art-60l" class="ref-artykul">Art.&nbsp;60l.</a></p>
+    <p class="prawo-ustep" id="art-60l-ust-1" data-ust="1">1. Organom nadzoru budowlanego oraz innym organom lub służbom uprawnionym do kontroli przestrzegania przepisów w zakresie utrzymania obiektów budowlanych lub do prowadzenia działań ratowniczych zapewnia się dostęp do systemu c-KOB o charakterze:</p>
+    <p class="prawo-punkt" id="art-60l-pkt-1" data-pkt="1">1) stałym lub</p>
+    <p class="prawo-punkt" id="art-60l-pkt-2" data-pkt="2">2) czasowym – na czas niezbędny do przeprowadzenia czynności.</p>
+    <p class="prawo-punkt" id="art-60l-pkt-3" data-pkt="3">3) Dostęp do systemu c-KOB o charakterze stałym przydziela Główny Inspektor Nadzoru Budowlanego lub podmiot przez niego upoważniony – w zakresie wszystkich książek obiektu budowlanego lub niektórych książek obiektu budowlanego.</p>
+    <p class="prawo-punkt" id="art-60l-pkt-4" data-pkt="4">4) Dostęp do systemu c-KOB o charakterze czasowym może przydzielić:</p>
+    <p class="prawo-punkt" id="art-60l-pkt-1" data-pkt="1">1) Główny Inspektor Nadzoru Budowlanego – w zakresie wszystkich książek obiektu budowlanego lub niektórych książek obiektu budowlanego;</p>
+    <p class="prawo-punkt" id="art-60l-pkt-2" data-pkt="2">2) organ, któremu przydzielono dostęp do systemu c-KOB o charakterze stałym – w zakresie wszystkich książek obiektu budowlanego, do których organ ten ma dostęp stały, lub niektórych z tych książek obiektu budowlanego;</p>
+    <p class="prawo-punkt" id="art-60l-pkt-3" data-pkt="3">3) właściciel lub zarządca obiektu budowlanego – w zakresie prowadzonej książki obiektu budowlanego.</p>
+    <p class="prawo-ustep" id="art-60l-ust-4" data-ust="4">4. W przypadkach, o których mowa w ust. 2 i ust. 3 pkt 1 i 2, przydzielenie dostępu do systemu c-KOB następuje na wniosek organu lub służby, o których mowa w ust. 1. Wniosek powinien wskazywać co najmniej: 1) czas, na jaki ma być przydzielony dostęp;</p>
+    <p class="prawo-ustep" id="art-60l-ust-5" data-ust="5">5. zakres, w jakim ma być przydzielony dostęp;</p>
+    <p class="prawo-ustep" id="art-60l-ust-6" data-ust="6">6. cel, który ma zostać zrealizowany przez przydzielony dostęp, uzasadniający przydzielenie dostępu.</p>
+    <p class="prawo-ustep" id="art-60l-ust-7" data-ust="7">7. W przypadkach, o których mowa w ust. 2 i ust. 3 pkt 1 i 2, Główny Inspektor Nadzoru Budowlanego lub organ, któremu przydzielono dostęp do systemu c-KOB o charakterze stałym, może odmówić, w drodze decyzji, przydzielenia dostępu do systemu c-KOB, jeżeli uzna, że cel, który ma zostać zrealizowany przez przydzielony dostęp, nie uzasadnia przydzielenia dostępu.</p>
+    <p class="prawo-ustep" id="art-60l-ust-8" data-ust="8">8. W przypadku, o którym mowa w ust. 3 pkt 3, przydzielenie dostępu do systemu c-KOB następuje na żądanie organu, o którym mowa w ust. 1.</p>
+    <p id="art-60m" class="prawo-artykul" data-art="60m"><a href="#art-60m" class="ref-artykul">Art.&nbsp;60m.</a></p>
+    <p class="prawo-artykul-tresc">Osoby, o których mowa w <a href="#art-60e-ust-1-pkt-1" class="ref-artykul">art.&nbsp;60e ust. 1 pkt 1</a> i 2, w związku z kontrolą, o której mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>, zapewniają osobie przeprowadzającej tę kontrolę dostęp do książki obiektu budowlanego w systemie c-KOB, w tym do dokonania wpisów.</p>
+    <p id="art-60n" class="prawo-artykul" data-art="60n"><a href="#art-60n" class="ref-artykul">Art.&nbsp;60n.</a></p>
+    <p class="prawo-ustep" id="art-60n-ust-1" data-ust="1">1. System c-KOB zapewnia:</p>
+    <p class="prawo-punkt" id="art-60n-pkt-1" data-pkt="1">1) osobom, o których mowa w <a href="#art-60e-ust-1-pkt-1" class="ref-artykul">art.&nbsp;60e ust. 1 pkt 1</a> i 2, możliwość pozbawienia dostępu do książki obiektu budowlanego w stosunku do osób</p>
+    <p class="prawo-tekst">przeprowadzających kontrole, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>;</p>
+    <p class="prawo-punkt" id="art-60n-pkt-2" data-pkt="2">2) właścicielowi lub zarządcy obiektu budowlanego możliwość pozbawienia dostępu do książki obiektu budowlanego w stosunku do osoby, o której mowa w <a href="#art-60e-ust-1-pkt-2" class="ref-artykul">art.&nbsp;60e ust. 1 pkt 2</a>.</p>
+    <p class="prawo-ustep" id="art-60n-ust-2" data-ust="2">2. Pozbawienie dostępu, o którym mowa w ust. 1 pkt 1, nie może utrudniać lub uniemożliwiać osobom przeprowadzającym kontrole, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>, wykonywania praw lub obowiązków wynikających z ustawy.</p>
+    <p id="art-60o" class="prawo-artykul" data-art="60o"><a href="#art-60o" class="ref-artykul">Art.&nbsp;60o.</a></p>
+    <p class="prawo-ustep" id="art-60o-ust-1" data-ust="1">1. Główny Inspektor Nadzoru Budowlanego jest administratorem danych przetwarzanych w systemie c-KOB oraz odpowiada za jego utrzymanie i rozwój.</p>
+    <p class="prawo-ustep" id="art-60o-ust-2" data-ust="2">2. W systemie c-KOB są przechowywane dane osobowe:</p>
+    <p class="prawo-punkt" id="art-60o-pkt-1" data-pkt="1">1)   użytkowników kont:</p>
+    <p class="prawo-punkt" id="art-60o-pkt-1" data-pkt="1">1) imię,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-2" data-pkt="2">2) nazwisko,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-3" data-pkt="3">3) adres zamieszkania,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-4" data-pkt="4">4) e-mail,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-5" data-pkt="5">5) numer telefonu – jeżeli został wskazany przez użytkownika konta,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-6" data-pkt="6">6) numer PESEL – jeżeli został wskazany w ramach uwierzytelnienia,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-7" data-pkt="7">7) numer uprawnień budowlanych lub decyzji o nadaniu uprawnień albo innych dokumentów dających podstawę do dokonywania kontroli – w przypadku osób przeprowadzających kontrole, o których mowa w <a href="../rozdzial-6/#art-62-ust-1" class="ref-artykul">art.&nbsp;62 ust. 1</a>,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-8" data-pkt="8">8) tytuł prawny, z którego wynika uprawnienie do reprezentowania właściciela lub zarządcy obiektu budowlanego – w przypadku osoby fizycznej działającej w imieniu właściciela lub zarządcy; 2)   znajdujące się:</p>
+    <p class="prawo-punkt" id="art-60o-pkt-1" data-pkt="1">1) we wpisach dokonanych w książce obiektu budowlanego,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-2" data-pkt="2">2) w dokumentach załączonych do książki obiektu budowlanego,</p>
+    <p class="prawo-punkt" id="art-60o-pkt-3" data-pkt="3">3) w dokumentach zapisanych na kontach użytkowników.</p>
+    <p id="art-60p" class="prawo-artykul" data-art="60p"><a href="#art-60p" class="ref-artykul">Art.&nbsp;60p.</a></p>
+    <p class="prawo-artykul-tresc">Dostęp do systemu c-KOB następuje przez uwierzytelnienie i autoryzację osoby w tym systemie za pośrednictwem konta.</p>
+    <p id="art-60q" class="prawo-artykul" data-art="60q"><a href="#art-60q" class="ref-artykul">Art.&nbsp;60q.</a></p>
+    <p class="prawo-ustep" id="art-60q-ust-1" data-ust="1">1. System c-KOB zapewnia przechowywanie książki obiektu budowlanego przez okres istnienia obiektu budowlanego.</p>
+    <p class="prawo-ustep" id="art-60q-ust-2" data-ust="2">2. Po upływie 10 lat od dnia zamknięcia książki obiektu budowlanego dane zgromadzone w systemie c-KOB dotyczące tej książki są automatycznie usuwane, z uwzględnieniem przepisów ustawy z dnia 14 lipca 1983 r. o narodowym zasobie archiwalnym i archiwach.</p>
+    <p id="art-60r" class="prawo-artykul" data-art="60r"><a href="#art-60r" class="ref-artykul">Art.&nbsp;60r.</a></p>
+    <p class="prawo-artykul-tresc">Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia:</p>
+    <p class="prawo-punkt" id="art-60r-pkt-1" data-pkt="1">1) szczegółowy sposób prowadzenia książki obiektu budowlanego w postaci papierowej i elektronicznej, w tym dokonywania wpisów,</p>
+    <p class="prawo-punkt" id="art-60r-pkt-2" data-pkt="2">2) szczegółowy sposób uwierzytelniania i autoryzacji w systemie c-KOB</p>
+    <p class="prawo-tiret">– mając na względzie zapewnienie nieusuwalności, przejrzystości i chronologii wpisów w książce obiektu budowlanego oraz zapewnienie bezpieczeństwa gromadzonych danych.</p>
+  </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../rozdzial-5c/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Rozdział 5c</span>
+  </a>
+  <a href="../rozdzial-6/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Rozdział 6</span>
+    <span class="nav-arrow">→</span>
+  </a>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2025 Industry Architecture iABIM &bull; <a href='/polityka-prywatnosci/'>Polityka prywatności</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.sections", "navigation.top", "content.code.copy", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+      
+        <script src="../../../js/lightbox.js?v=5"></script>
+      
+        <script src="../../../js/wiedza-filter.js"></script>
+      
+        <script src="../../../js/slider.js"></script>
+      
+        <script src="../../../js/prawo-toc.js?v=2"></script>
+      
+        <script src="../../../js/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,573 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="BIM Documentation for Industry – Revit • IFC • ISO 19650 • Automation (Python/pyRevit)">
+      
+      
+        <meta name="author" content="IABIM">
+      
+      
+        <link rel="canonical" href="https://iabim.eu/prawo/prawo-budowlane/rozdzial-7a/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>Rozdział 7a – Portal e-Budownictwo - IABIM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../prawo.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J7FDJWV784"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J7FDJWV784",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J7FDJWV784",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rozdzia-7a" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IABIM" class="md-header__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IABIM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rozdział 7a – Portal e-Budownictwo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IABIM" class="md-nav__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    IABIM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prawo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wiedza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Centrum wiedzy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#oferta" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Oferta
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Portfolio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#onas" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    O nas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<p><a href="../" class="prawo-powrot">← Powrót do spisu</a></p>
+<h1 id="rozdzia-7a">Rozdział 7a</h1>
+<h2 id="portal-e-budownictwo">Portal e-Budownictwo</h2>
+<div class="prawo-dokument">
+  <div class="prawo-toc" id="prawo-toc">
+    <h4>Spis treści</h4>
+    <div class="toc-lista">
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-1/">Rozdział 1 – Przepisy ogólne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-2/">Rozdział 2 – Samodzielne funkcje techniczne w budownictwie</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-3/">Rozdział 3 – Prawa i obowiązki uczestników procesu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-4/">Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5/">Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5a/">Rozdział 5a – Dziennik budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5b/">Rozdział 5b – Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5c/">Rozdział 5c – Zakończenie budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-5d/">Rozdział 5d – Cyfrowa książka obiektu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-6/">Rozdział 6 – Utrzymanie obiektów budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-7/">Rozdział 7 – Katastrofa budowlana</a>
+      </div>
+      <div class="toc-rozdzial toc-simple toc-current">
+        <a href="#">Rozdział 7a – Portal e-Budownictwo</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-8/">Rozdział 8 – Organy administracji architektoniczno-budowlanej i nadzoru budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-9/">Rozdział 9 – Przepisy karne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-10a/">Rozdział 10a – Przepisy epizodyczne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple">
+        <a href="../rozdzial-11/">Rozdział 11 – Przepisy przejściowe i końcowe</a>
+      </div>
+    </div>
+  </div>
+
+  <article class="prawo-tresc">
+    <p id="art-79a" class="prawo-artykul" data-art="79a"><a href="#art-79a" class="ref-artykul">Art.&nbsp;79a.</a></p>
+    <p class="prawo-ustep" id="art-79a-ust-1" data-ust="1">1. Portal e-Budownictwo zapewnia możliwość wygenerowania:</p>
+    <p class="prawo-punkt" id="art-79a-pkt-1" data-pkt="1">1) wniosku o pozwolenie na budowę;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-2" data-pkt="2">2) zgłoszenia budowy lub wykonywania innych robót budowlanych;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-3" data-pkt="3">3) wniosku o pozwolenie na rozbiórkę;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-4" data-pkt="4">4) zgłoszenia rozbiórki;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-5" data-pkt="5">5) oświadczenia o posiadanym prawie do dysponowania nieruchomością na cele budowlane;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-6" data-pkt="6">6) wniosku o wydanie odrębnej decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-7" data-pkt="7">7) wniosku o zmianę pozwolenia na budowę;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-8" data-pkt="8">8) wniosku o wydanie pozwolenia na budowę tymczasowego obiektu budowlanego; 9) wniosku o przeniesienie decyzji o pozwoleniu na budowę;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-9" data-pkt="9">9) wniosku o przeniesienie decyzji o pozwoleniu na wznowienie robót budowlanych, o której mowa w <a href="../rozdzial-5b/#art-51-ust-4" class="ref-artykul">art.&nbsp;51 ust. 4</a>;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-10" data-pkt="10">10) wniosku o przeniesienie praw i obowiązków wynikających ze zgłoszenia, wobec którego organ nie wniósł sprzeciwu;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-11" data-pkt="11">11) zawiadomienia o zamierzonym terminie rozpoczęcia robót budowlanych;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-12" data-pkt="12">12) wniosku o wydanie decyzji o wyłączeniu stosowania przepisów <a href="../rozdzial-5/#art-45a-ust-1" class="ref-artykul">art.&nbsp;45a ust. 1</a>;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-13" data-pkt="13">13) wniosku o wydanie decyzji o niezbędności wejścia do sąsiedniego budynku, lokalu lub na teren sąsiedniej nieruchomości;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-14" data-pkt="14">14) wniosku o wszczęcie uproszczonego postępowania legalizacyjnego;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-15" data-pkt="15">15) zawiadomienia o zakończeniu budowy; 17) wniosku o pozwolenie na użytkowanie;</p>
+    <p class="prawo-punkt" id="art-79a-pkt-18" data-pkt="18">18) zgłoszenia zmiany sposobu użytkowania obiektu budowlanego lub jego części.</p>
+    <p class="prawo-punkt" id="art-79a-pkt-16" data-pkt="16">16) Główny Inspektor Nadzoru Budowlanego może zamieścić w portalu e-Budownictwo, do dobrowolnego stosowania, formularze innych dokumentów niż wymienione w ust. 1, w celu zapewnienia możliwości wygenerowania takich dokumentów.</p>
+    <p class="prawo-punkt" id="art-79a-pkt-17" data-pkt="17">17) Wygenerowanie dokumentu, o którym mowa w ust. 1 i 2, polega na:</p>
+    <p class="prawo-punkt" id="art-79a-pkt-1" data-pkt="1">1) wypełnieniu formularza takiego dokumentu w portalu e-Budownictwo oraz</p>
+    <p class="prawo-punkt" id="art-79a-pkt-2" data-pkt="2">2) zapisaniu wypełnionego formularza w postaci pliku komputerowego poza portalem e-Budownictwo albo jego wydrukowaniu.</p>
+    <p id="art-79b" class="prawo-artykul" data-art="79b"><a href="#art-79b" class="ref-artykul">Art.&nbsp;79b.</a></p>
+    <p class="prawo-artykul-tresc">Wygenerowanie dokumentu, o którym mowa w <a href="#art-79a-ust-1" class="ref-artykul">art.&nbsp;79a ust. 1</a> lub 2, wymaga posiadania konta w portalu e-Budownictwo.</p>
+    <p id="art-79c" class="prawo-artykul" data-art="79c"><a href="#art-79c" class="ref-artykul">Art.&nbsp;79c.</a></p>
+    <p class="prawo-artykul-tresc">Założenie konta w portalu e-Budownictwo odbywa się przez:</p>
+    <p class="prawo-punkt" id="art-79c-pkt-1" data-pkt="1">1) rejestrację albo</p>
+    <p class="prawo-punkt" id="art-79c-pkt-2" data-pkt="2">2) uwierzytelnienie.</p>
+    <p id="art-79d" class="prawo-artykul" data-art="79d"><a href="#art-79d" class="ref-artykul">Art.&nbsp;79d.</a></p>
+    <p class="prawo-ustep" id="art-79d-ust-1" data-ust="1">1. Rejestrując się w portalu e-Budownictwo, należy wskazać e-mail.</p>
+    <p class="prawo-ustep" id="art-79d-ust-2" data-ust="2">2. Nazwa e-mail, o którym mowa w ust. 1, stanowi identyfikator użytkownika w portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" id="art-79d-ust-3" data-ust="3">3. Rejestrując się w portalu e-Budownictwo, osoba zakładająca konto ustala hasło.</p>
+    <p id="art-79e" class="prawo-artykul" data-art="79e"><a href="#art-79e" class="ref-artykul">Art.&nbsp;79e.</a></p>
+    <p class="prawo-ustep" id="art-79e-ust-1" data-ust="1">1. Osoba, która założyła konto w portalu e-Budownictwo, zwana dalej „użytkownikiem konta”, staje się wyłącznym użytkownikiem tego konta.</p>
+    <p class="prawo-ustep" id="art-79e-ust-2" data-ust="2">2. Portal e-Budownictwo zabezpiecza konto należące do użytkownika konta przed dostępem osób trzecich.</p>
+    <p id="art-79f" class="prawo-artykul" data-art="79f"><a href="#art-79f" class="ref-artykul">Art.&nbsp;79f.</a></p>
+    <p class="prawo-artykul-tresc">Dostęp do konta w portalu e-Budownictwo następuje przez: 1) podanie identyfikatora użytkownika i hasła albo 2) uwierzytelnienie.</p>
+    <p id="art-79g" class="prawo-artykul" data-art="79g"><a href="#art-79g" class="ref-artykul">Art.&nbsp;79g.</a></p>
+    <p class="prawo-artykul-tresc">Uwierzytelnienie, o którym mowa w <a href="#art-79c-pkt-2" class="ref-artykul">art.&nbsp;79c pkt 2</a> i <a href="#art-79f-pkt-2" class="ref-artykul">art.&nbsp;79f pkt 2</a>, wymaga użycia środka identyfikacji elektronicznej, wydanego w systemie identyfikacji elektronicznej przyłączonym do węzła krajowego identyfikacji elektronicznej, o którym mowa w <a href="../rozdzial-3/#art-21a-ust-1-pkt-2" class="ref-artykul">art.&nbsp;21a ust. 1 pkt 2</a> lit. a ustawy z dnia 5 września 2016 r. o usługach zaufania oraz identyfikacji elektronicznej (Dz. U. z 2024 r. poz. 1725 oraz z 2026 r. poz. 252).</p>
+    <p id="art-79h" class="prawo-artykul" data-art="79h"><a href="#art-79h" class="ref-artykul">Art.&nbsp;79h.</a></p>
+    <p class="prawo-ustep" id="art-79h-ust-1" data-ust="1">1. Użytkownik konta może w każdym momencie usunąć konto w portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" id="art-79h-ust-2" data-ust="2">2. Konto w portalu e-Budownictwo podlega automatycznemu usunięciu przez portal e-Budownictwo po upływie 2 lat od dnia ostatniego logowania do tego konta.</p>
+    <p id="art-79i" class="prawo-artykul" data-art="79i"><a href="#art-79i" class="ref-artykul">Art.&nbsp;79i.</a></p>
+    <p class="prawo-artykul-tresc">Na koncie w portalu e-Budownictwo są gromadzone dokumenty, o których mowa w <a href="#art-79a-ust-1" class="ref-artykul">art.&nbsp;79a ust. 1</a> i 2, których formularze zostały wypełnione i zapisane na koncie w portalu e-Budownictwo przez użytkownika konta.</p>
+    <p id="art-79j" class="prawo-artykul" data-art="79j"><a href="#art-79j" class="ref-artykul">Art.&nbsp;79j.</a></p>
+    <p class="prawo-ustep" id="art-79j-ust-1" data-ust="1">1. W portalu e-Budownictwo są przechowywane dane osobowe:</p>
+    <p class="prawo-punkt" id="art-79j-pkt-1" data-pkt="1">1)   użytkowników kont:</p>
+    <p class="prawo-punkt" id="art-79j-pkt-1" data-pkt="1">1) imię,</p>
+    <p class="prawo-punkt" id="art-79j-pkt-2" data-pkt="2">2) nazwisko,</p>
+    <p class="prawo-punkt" id="art-79j-pkt-3" data-pkt="3">3) e-mail,</p>
+    <p class="prawo-punkt" id="art-79j-pkt-4" data-pkt="4">4) numer PESEL – jeżeli założenie konta nastąpiło przez uwierzytelnienie; 2)     znajdujące się w dokumentach zapisanych na kontach użytkowników kont.</p>
+    <p class="prawo-ustep" id="art-79j-ust-2" data-ust="2">2. Z chwilą usunięcia konta w portalu e-Budownictwo wszystkie dane dotyczące tego konta, w tym dotyczące użytkownika konta, oraz dokumenty zapisane na koncie są usuwane automatycznie.</p>
+    <p id="art-79k" class="prawo-artykul" data-art="79k"><a href="#art-79k" class="ref-artykul">Art.&nbsp;79k.</a></p>
+    <p class="prawo-ustep" id="art-79k-ust-1" data-ust="1">1. Główny Inspektor Nadzoru Budowlanego:</p>
+    <p class="prawo-punkt" id="art-79k-pkt-1" data-pkt="1">1) zapewnia funkcjonowanie portalu e-Budownictwo, w tym ochronę przed nieuprawnionym dostępem osób trzecich, zniszczeniem oraz utratą danych; 2) jest administratorem danych osobowych, o których mowa w <a href="#art-79j-ust-1" class="ref-artykul">art.&nbsp;79j ust. 1</a>.</p>
+    <p class="prawo-ustep" id="art-79k-ust-2" data-ust="2">2. Główny Inspektor Nadzoru Budowlanego udostępnia adres elektroniczny portalu e-Budownictwo w Biuletynie Informacji Publicznej na stronie podmiotowej obsługującego go urzędu.</p>
+  </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../rozdzial-7/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Rozdział 7</span>
+  </a>
+  <a href="../rozdzial-8/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Rozdział 8</span>
+    <span class="nav-arrow">→</span>
+  </a>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2025 Industry Architecture iABIM &bull; <a href='/polityka-prywatnosci/'>Polityka prywatności</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.sections", "navigation.top", "content.code.copy", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+      
+        <script src="../../../js/lightbox.js?v=5"></script>
+      
+        <script src="../../../js/wiedza-filter.js"></script>
+      
+        <script src="../../../js/slider.js"></script>
+      
+        <script src="../../../js/prawo-toc.js?v=2"></script>
+      
+        <script src="../../../js/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
