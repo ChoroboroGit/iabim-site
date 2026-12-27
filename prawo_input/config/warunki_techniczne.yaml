@@ -1,0 +1,71 @@
+# Konfiguracja konwertera: Warunki Techniczne 2026
+# Rozporządzenie Ministra Rozwoju i Technologii z dnia 27 października 2023 r.
+
+meta:
+  id: "warunki-techniczne"
+  nazwa: "Warunki techniczne, jakim powinny odpowiadać budynki i ich usytuowanie"
+  nazwa_skrocona: "Warunki Techniczne 2026"
+  typ: "rozporzadzenie"
+
+pliki:
+  docx: "D20261579.docx"
+  katalog_wyjsciowy: "warunki-techniczne"
+
+# Struktura dokumentu - hierarchia
+struktura:
+  # Poziom 1: DZIAŁ (np. "DZIAŁ I", "DZIAŁ II")
+  podzial_glowny:
+    pattern: "^DZIAŁ\\s+([IVXLCDM]+)\\s*$"
+    nazwa: "dzial"
+    numeracja: "rzymska"  # I, II, III...
+
+  # Poziom 2: Rozdział (np. "Rozdział 1", "Rozdział 2")
+  podzial_sredni:
+    pattern: "^Rozdział\\s+(\\d+)\\s*$"
+    nazwa: "rozdzial"
+    numeracja: "arabska"
+
+  # Jednostka redakcyjna: Paragraf (np. "§ 1.", "§ 238.")
+  jednostka:
+    pattern: "^§\\s*(\\d+)\\."
+    nazwa: "paragraf"
+    symbol: "§"
+    zakres: [1, 395]  # § 1 do § 395
+
+# Załączniki
+zalaczniki:
+  aktywne: true
+  pattern: "^Załącznik\\s+nr\\s+(\\d+)\\s*$"
+  zakres: [1, 13]  # Załącznik nr 1 do 13
+
+# Obrazy
+obrazy:
+  aktywne: true
+  format: "webp"
+  rozmiary:
+    zal2_aks_wid: 505
+    zal2_rys: 756
+    zal456: 545
+    zal11: 550
+    legenda: 828
+    default: 500
+
+# Wzory matematyczne (OMML -> LaTeX)
+wzory:
+  aktywne: true
+
+# Mapowanie działów na pliki
+dzialy:
+  - {numer: "I", plik: "dzial-I.md", zakres_par: [1, 8]}
+  - {numer: "II", plik: "dzial-II.md", zakres_par: [9, 54]}
+  - {numer: "III", plik: "dzial-III.md", zakres_par: [55, 95]}
+  - {numer: "IV", plik: "dzial-IV.md", zakres_par: [96, 139]}
+  - {numer: "V", plik: "dzial-V.md", zakres_par: [140, 175]}
+  - {numer: "VI", plik: "dzial-VI.md", zakres_par: [176, 206]}
+  - {numer: "VII", plik: "dzial-VII.md", zakres_par: [207, 290]}
+  - {numer: "VIII", plik: "dzial-VIII.md", zakres_par: [291, 350]}
+  - {numer: "IX", plik: "dzial-IX.md", zakres_par: [351, 365]}
+  - {numer: "X", plik: "dzial-X.md", zakres_par: [366, 378]}
+  - {numer: "XI", plik: "dzial-XI.md", zakres_par: [379, 392]}
+  - {numer: "XII", plik: "dzial-XII.md", zakres_par: [393, 394]}
+  - {numer: "XIII", plik: "dzial-XIII.md", zakres_par: [395, 395]}

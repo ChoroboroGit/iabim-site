@@ -400,6 +400,12 @@ def extract_range(doc, start_par: int, end_par: int, embed_to_filename=None):
     previous_text = ""
     embed_to_filename = embed_to_filename or {}
 
+    # Obsługa wielopoziomowych list w załącznikach
+    in_zalacznik = False
+    zal_level_counters = [0, 0, 0, 0]  # Liczniki dla poziomów L0, L1, L2, L3
+    zal_prev_level = -1
+    zal_colon_level = -1  # Poziom na którym był dwukropek (dla podpunktów)
+
     for element in doc.element.body:
         if element.tag.endswith('p'):
             para = Paragraph(element, doc)
@@ -433,6 +439,13 @@ def extract_range(doc, start_par: int, end_par: int, embed_to_filename=None):
             if in_range and text:
                 style = para.style.name if para.style else ""
 
+                # Wykryj wejście do załącznika
+                zal_match = re.match(r'^Załącznik\s+nr\s+(\d+)\s*$', text)
+                if zal_match:
+                    in_zalacznik = True
+                    zal_level_counters = [0, 0, 0, 0]  # Reset liczników
+                    zal_prev_level = -1
+
                 # Sprawdź czy to nowy paragraf: § X. 1. Treść...
                 par_match = re.match(r'^§\s*(\d+)\.\s*(\d+)\.\s*(.+)', text)
                 if par_match:
@@ -462,16 +475,40 @@ def extract_range(doc, start_par: int, end_par: int, embed_to_filename=None):
                     previous_text = text
                     continue
 
+                # Sprawdź czy paragraf jest częścią listy numerowanej
+                is_list, level = get_list_info(para)
+
                 # Sprawdź czy ma już numer w tekście
+                # Numer wielopoziomowy: 1.2.3. lub 2.3.4. (w załącznikach)
+                has_multilevel = re.match(r'^(\d+)\.(\d+)(?:\.(\d+))?(?:\.(\d+))?\.\s+', text)
                 has_ustep = re.match(r'^(\d+)\.\s+', text)
                 has_punkt = re.match(r'^(\d+)\)\s+', text)
                 has_litera = re.match(r'^([a-z])\)\s+', text)
+
+                # Numer wielopoziomowy w tekście - synchronizuj liczniki (w załącznikach)
+                if has_multilevel and in_zalacznik:
+                    zal_level_counters[0] = int(has_multilevel.group(1))
+                    zal_level_counters[1] = int(has_multilevel.group(2))
+                    zal_level_counters[2] = int(has_multilevel.group(3)) if has_multilevel.group(3) else 0
+                    zal_level_counters[3] = int(has_multilevel.group(4)) if has_multilevel.group(4) else 0
+                    # Zapamiętaj poziom listy (dla śledzenia dwukropków)
+                    if is_list:
+                        zal_prev_level = level
+                    content.append(('P', style, text))
+                    previous_text = text
+                    continue
 
                 # Ustęp z numerem w tekście - zamyka listę podpunktów
                 if has_ustep:
                     ustep_counter = int(has_ustep.group(1))
                     punkt_counter = 0
                     expecting_points = False
+                    # W załącznikach: synchronizuj licznik główny z numerem w tekście
+                    if in_zalacznik:
+                        zal_level_counters[0] = int(has_ustep.group(1))
+                        zal_level_counters[1] = 0
+                        zal_level_counters[2] = 0
+                        zal_level_counters[3] = 0
                     content.append(('P', style, text))
                     previous_text = text
                     continue
@@ -482,10 +519,46 @@ def extract_range(doc, start_par: int, end_par: int, embed_to_filename=None):
                     previous_text = text
                     continue
 
-                # Sprawdź czy paragraf jest częścią listy numerowanej (brakujący numer)
-                is_list, level = get_list_info(para)
+                # W załącznikach: wielopoziomowa numeracja na podstawie poziomów listy
+                if is_list and in_zalacznik:
+                    # Sprawdź czy poprzedni tekst kończył się dwukropkiem
+                    if previous_text.rstrip().endswith(':'):
+                        expecting_points = True
+                        zal_colon_level = zal_prev_level  # Zapamiętaj poziom elementu z dwukropkiem
+                        punkt_counter = 0
 
-                if is_list and current_par_num:
+                    # Podpunkty po dwukropku - na innym poziomie niż element z dwukropkiem
+                    # (może być wyższy LUB niższy, zależnie od struktury DOCX)
+                    if expecting_points and level != zal_colon_level:
+                        punkt_counter += 1
+                        text = f'{punkt_counter}) {text}'
+                    else:
+                        # Wyłącz tryb podpunktów gdy wracamy do tego samego poziomu
+                        expecting_points = False
+                        # Aktualizuj liczniki na podstawie poziomu
+                        if level == 0:
+                            zal_level_counters[0] += 1
+                            zal_level_counters[1] = 0
+                            zal_level_counters[2] = 0
+                            zal_level_counters[3] = 0
+                            text = f'{zal_level_counters[0]}. {text}'
+                        elif level == 1:
+                            zal_level_counters[1] += 1
+                            zal_level_counters[2] = 0
+                            zal_level_counters[3] = 0
+                            text = f'{zal_level_counters[0]}.{zal_level_counters[1]}. {text}'
+                        elif level == 2:
+                            zal_level_counters[2] += 1
+                            zal_level_counters[3] = 0
+                            text = f'{zal_level_counters[0]}.{zal_level_counters[1]}.{zal_level_counters[2]}. {text}'
+                        elif level >= 3:
+                            zal_level_counters[3] += 1
+                            text = f'{zal_level_counters[0]}.{zal_level_counters[1]}.{zal_level_counters[2]}.{zal_level_counters[3]}. {text}'
+                    # Zapamiętaj poziom listy (dla śledzenia dwukropków)
+                    zal_prev_level = level
+
+                elif is_list and current_par_num:
+                    # Poza załącznikami: obecna logika
                     # Jeśli poprzedni tekst kończył się dwukropkiem - oczekujemy podpunktów
                     if previous_text.rstrip().endswith(':'):
                         expecting_points = True

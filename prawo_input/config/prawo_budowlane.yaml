@@ -1,0 +1,61 @@
+# Konfiguracja konwertera: Prawo budowlane
+# Ustawa z dnia 7 lipca 1994 r. - Prawo budowlane
+
+meta:
+  id: "prawo-budowlane"
+  nazwa: "Prawo budowlane"
+  nazwa_skrocona: "Prawo budowlane"
+  typ: "ustawa"
+
+pliki:
+  docx: "D19940414Lj.pdf.docx"
+  katalog_wyjsciowy: "prawo-budowlane"
+
+# Struktura dokumentu - hierarchia
+struktura:
+  # Poziom 1: Rozdział (np. "Rozdział 1", "Rozdział 5a")
+  podzial_glowny:
+    pattern: "^Rozdział\\s+(\\d+[a-z]?)\\s*$"
+    nazwa: "rozdzial"
+    numeracja: "arabska_z_literami"  # 1, 2, 3, 5a, 5b...
+
+  # Brak poziomu średniego (w ustawach zwykle nie ma)
+  podzial_sredni: null
+
+  # Jednostka redakcyjna: Artykuł (np. "Art. 1.", "Art. 5a.")
+  jednostka:
+    pattern: "^Art\\.\\s+(\\d+[a-z]?)\\."
+    nazwa: "artykul"
+    symbol: "Art."
+    zakres: ["1", "108"]  # Art. 1 do Art. 108
+
+# Załączniki
+zalaczniki:
+  aktywne: false
+
+# Obrazy
+obrazy:
+  aktywne: false
+
+# Wzory matematyczne
+wzory:
+  aktywne: false
+
+# Mapowanie rozdziałów na pliki
+rozdzialy:
+  - {numer: "1", plik: "rozdzial-1.md", zakres_art: ["1", "11"], tytul: "Przepisy ogólne"}
+  - {numer: "2", plik: "rozdzial-2.md", zakres_art: ["12", "16"], tytul: "Samodzielne funkcje techniczne w budownictwie"}
+  - {numer: "3", plik: "rozdzial-3.md", zakres_art: ["17", "27a"], tytul: "Prawa i obowiązki uczestników procesu budowlanego"}
+  - {numer: "4", plik: "rozdzial-4.md", zakres_art: ["28", "40a"], tytul: "Postępowanie poprzedzające rozpoczęcie robót budowlanych"}
+  - {numer: "5", plik: "rozdzial-5.md", zakres_art: ["41", "47"], tytul: "Budowa i oddawanie do użytku obiektów budowlanych"}
+  - {numer: "5a", plik: "rozdzial-5a.md", zakres_art: ["47a", "47v"], tytul: "Dziennik budowy"}
+  - {numer: "5b", plik: "rozdzial-5b.md", zakres_art: ["48", "53a"], tytul: "Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy"}
+  - {numer: "5c", plik: "rozdzial-5c.md", zakres_art: ["54", "60"], tytul: "Zakończenie budowy"}
+  - {numer: "5d", plik: "rozdzial-5d.md", zakres_art: ["60a", "60r"], tytul: "Cyfrowa książka obiektu budowlanego"}
+  - {numer: "6", plik: "rozdzial-6.md", zakres_art: ["61", "72a"], tytul: "Utrzymanie obiektów budowlanych"}
+  - {numer: "7", plik: "rozdzial-7.md", zakres_art: ["73", "79"], tytul: "Katastrofa budowlana"}
+  - {numer: "7a", plik: "rozdzial-7a.md", zakres_art: ["79a", "79k"], tytul: "Portal e-Budownictwo"}
+  - {numer: "8", plik: "rozdzial-8.md", zakres_art: ["80", "89c"], tytul: "Organy administracji architektoniczno-budowlanej i nadzoru budowlanego"}
+  - {numer: "9", plik: "rozdzial-9.md", zakres_art: ["91", "101"], tytul: "Przepisy karne"}
+  - {numer: "10a", plik: "rozdzial-10a.md", zakres_art: ["102a", "102c"], tytul: "Przepisy epizodyczne"}
+  - {numer: "11", plik: "rozdzial-11.md", zakres_art: ["103", "108"], tytul: "Przepisy przejściowe i końcowe"}
