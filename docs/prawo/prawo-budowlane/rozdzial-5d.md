@@ -211,11 +211,11 @@ title: "Rozdział 5d – Cyfrowa książka obiektu budowlanego"
   <a href="../rozdzial-5c/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 5c</span>
+    <span class="nav-title">Rozdział 5c. Zakończenie budowy</span>
   </a>
   <a href="../rozdzial-6/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 6</span>
+    <span class="nav-title">Rozdział 6. Utrzymanie obiektów budowlanych</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

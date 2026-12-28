@@ -135,11 +135,11 @@ title: "Rozdział 7a – Portal e-Budownictwo"
   <a href="../rozdzial-7/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 7</span>
+    <span class="nav-title">Rozdział 7. Katastrofa budowlana</span>
   </a>
   <a href="../rozdzial-8/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 8</span>
+    <span class="nav-title">Rozdział 8. Organy administracji architektoniczno-budowlanej i nadzoru budowlanego</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

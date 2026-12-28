@@ -235,11 +235,11 @@ title: "Rozdział 5c – Zakończenie budowy"
   <a href="../rozdzial-5b/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 5b</span>
+    <span class="nav-title">Rozdział 5b. Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy</span>
   </a>
   <a href="../rozdzial-5d/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 5d</span>
+    <span class="nav-title">Rozdział 5d. Cyfrowa książka obiektu budowlanego</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

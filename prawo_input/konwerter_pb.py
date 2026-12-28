@@ -1114,7 +1114,7 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
         md.append(f'  <a href="../rozdzial-{prev_num}/" class="prawo-nav-btn prawo-nav-prev">')
         md.append(f'    <span class="nav-arrow">←</span>')
         md.append(f'    <span class="nav-label">Poprzedni</span>')
-        md.append(f'    <span class="nav-title">Rozdział {prev_num}</span>')
+        md.append(f'    <span class="nav-title">Rozdział {prev_num}. {prev_tytul}</span>')
         md.append(f'  </a>')
     else:
         md.append('  <span class="prawo-nav-btn prawo-nav-disabled"></span>')
@@ -1124,7 +1124,7 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
         next_tytul = next_rozdzial['tytul']
         md.append(f'  <a href="../rozdzial-{next_num}/" class="prawo-nav-btn prawo-nav-next">')
         md.append(f'    <span class="nav-label">Następny</span>')
-        md.append(f'    <span class="nav-title">Rozdział {next_num}</span>')
+        md.append(f'    <span class="nav-title">Rozdział {next_num}. {next_tytul}</span>')
         md.append(f'    <span class="nav-arrow">→</span>')
         md.append(f'  </a>')
     else:

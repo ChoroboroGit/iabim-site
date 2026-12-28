@@ -238,11 +238,11 @@ title: "Rozdział 6 – Utrzymanie obiektów budowlanych"
   <a href="../rozdzial-5d/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 5d</span>
+    <span class="nav-title">Rozdział 5d. Cyfrowa książka obiektu budowlanego</span>
   </a>
   <a href="../rozdzial-7/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 7</span>
+    <span class="nav-title">Rozdział 7. Katastrofa budowlana</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

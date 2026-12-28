@@ -254,7 +254,7 @@ title: "Rozdział 1 – Przepisy ogólne"
   <span class="prawo-nav-btn prawo-nav-disabled"></span>
   <a href="../rozdzial-2/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 2</span>
+    <span class="nav-title">Rozdział 2. Samodzielne funkcje techniczne w budownictwie</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

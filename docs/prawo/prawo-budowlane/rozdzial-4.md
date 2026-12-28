@@ -710,11 +710,11 @@ title: "Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowla
   <a href="../rozdzial-3/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 3</span>
+    <span class="nav-title">Rozdział 3. Prawa i obowiązki uczestników procesu budowlanego</span>
   </a>
   <a href="../rozdzial-5/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 5</span>
+    <span class="nav-title">Rozdział 5. Budowa i oddawanie do użytku obiektów budowlanych</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>

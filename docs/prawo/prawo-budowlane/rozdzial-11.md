@@ -422,7 +422,7 @@ hale sportowe i widowiskowe, kryte baseny</td>
   <a href="../rozdzial-10a/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 10a</span>
+    <span class="nav-title">Rozdział 10a. Przepisy epizodyczne</span>
   </a>
   <span class="prawo-nav-btn prawo-nav-disabled"></span>
 </div>

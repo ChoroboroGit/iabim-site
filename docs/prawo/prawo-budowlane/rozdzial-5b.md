@@ -249,11 +249,11 @@ title: "Rozdział 5b – Postępowanie w sprawie rozpoczęcia i prowadzenia rob�
   <a href="../rozdzial-5a/" class="prawo-nav-btn prawo-nav-prev">
     <span class="nav-arrow">←</span>
     <span class="nav-label">Poprzedni</span>
-    <span class="nav-title">Rozdział 5a</span>
+    <span class="nav-title">Rozdział 5a. Dziennik budowy</span>
   </a>
   <a href="../rozdzial-5c/" class="prawo-nav-btn prawo-nav-next">
     <span class="nav-label">Następny</span>
-    <span class="nav-title">Rozdział 5c</span>
+    <span class="nav-title">Rozdział 5c. Zakończenie budowy</span>
     <span class="nav-arrow">→</span>
   </a>
 </div>
