@@ -33,10 +33,12 @@ def extract_footnotes(docx_path):
     pdf_id_mapping = {}  # stary_PDF_ID -> nowy_ID
 
     # 1. Wczytaj wszystkie teksty z XML do listy (w kolejności, z rozdzielonymi)
-    # all_texts: lista (xml_id, embedded_pdf_num, tekst)
-    # - xml_id: dla pierwszego tekstu z footnote
-    # - embedded_pdf_num: dla embedded przypisów (np. "22)" w środku tekstu)
+    # all_texts: lista (xml_id, old_pdf_num, tekst)
+    # - xml_id: dla pierwszego tekstu z footnote (do xml_id_mapping)
+    # - old_pdf_num: sekwencyjny numer PDF (do pdf_id_mapping)
     all_texts = []
+    next_pdf_num = 3  # Pierwszy przypis w PDF to 3 (1-2 są hardcoded)
+
     with ZipFile(docx_path) as z:
         if 'word/footnotes.xml' in z.namelist():
             xml = z.read('word/footnotes.xml')
@@ -50,32 +52,28 @@ def extract_footnotes(docx_path):
                     # Usuń początkowy nawias i spacje
                     text = re.sub(r'^[\s\)]+', '', text)
 
-                    # Stary PDF numer dla tego XML footnote = XML_ID + 2
-                    old_pdf_num = str(int(xml_id) + 2)
-
                     # Rozdziel połączone przypisy (zawierające " X) " w środku)
                     first_part = True
                     while True:
                         split_match = re.search(r'\s+(\d+)\)\s+', text)
                         if split_match:
-                            embedded_pdf_num = split_match.group(1)
                             parts = re.split(r'\s+\d+\)\s+', text, maxsplit=1)
                             if len(parts) == 2:
                                 if first_part:
-                                    all_texts.append((xml_id, old_pdf_num, parts[0].strip()))
+                                    all_texts.append((xml_id, str(next_pdf_num), parts[0].strip()))
                                     first_part = False
                                 else:
-                                    all_texts.append((None, None, parts[0].strip()))
-                                # Następna część ma embedded numer
+                                    all_texts.append((None, str(next_pdf_num), parts[0].strip()))
+                                next_pdf_num += 1
                                 text = parts[1]
-                                old_pdf_num = embedded_pdf_num  # dla następnej iteracji
                             else:
                                 break
                         else:
                             if first_part:
-                                all_texts.append((xml_id, old_pdf_num, text.strip()))
+                                all_texts.append((xml_id, str(next_pdf_num), text.strip()))
                             else:
-                                all_texts.append((None, old_pdf_num, text.strip()))
+                                all_texts.append((None, str(next_pdf_num), text.strip()))
+                            next_pdf_num += 1
                             break
 
     # 2. Ponumeruj od 3 (1-2 są hardcoded)

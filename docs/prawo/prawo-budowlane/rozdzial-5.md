@@ -102,7 +102,7 @@ title: "Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych"
     <p class="prawo-litera" data-lit="a">a) robót budowlanych objętych decyzją o pozwoleniu na budowę,</p>
     <p class="prawo-litera" data-lit="b">b) )  budowy, o której mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 1</a>, 1b, 2–4, 9, 27 i 30, oraz instalowania, o którym mowa w <a href="../rozdzial-4/#art-29" class="ref-artykul">art.&nbsp;29</a><sup class="fn-ref"><a href="#fn-69">[69]</a></sup></p>
     <p class="prawo-tekst">ust. 3 pkt 3 lit. d, e i g,</p>
-    <p class="prawo-punkt" id="art-42-pkt-69" data-pkt="69">69)  przebudowy, o której mowa w <a href="../rozdzial-4/#art-29-ust-3-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 3 pkt 1</a> lit. a i aa, ca) rozbiórki objętej decyzją o pozwoleniu na rozbiórkę,<sup class="fn-ref"><a href="#fn-78">[78]</a></sup></p>
+    <p class="prawo-punkt" id="art-42-pkt-69" data-pkt="69">69)  przebudowy, o której mowa w <a href="../rozdzial-4/#art-29-ust-3-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 3 pkt 1</a> lit. a i aa, ca) rozbiórki objętej decyzją o pozwoleniu na rozbiórkę,<sup class="fn-ref"><a href="#fn-69">[69]</a></sup></p>
     <p class="prawo-litera" data-lit="c">c) robót budowlanych objętych decyzją o legalizacji budowy, o której mowa w <a href="../rozdzial-5b/#art-49-ust-4" class="ref-artykul">art.&nbsp;49 ust. 4</a>, w której nałożono obowiązek uzyskania pozwolenia na użytkowanie,</p>
     <p class="prawo-litera" data-lit="d">d) robót budowlanych objętych decyzją o pozwoleniu na wznowienie robót budowlanych, o której mowa w <a href="../rozdzial-5b/#art-51" class="ref-artykul">art.&nbsp;51</a></p>
     <p class="prawo-tekst">ust. 4;</p>
@@ -121,7 +121,7 @@ title: "Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych"
     <p class="prawo-punkt" id="art-43-pkt-1" data-pkt="1">1) obiekty budowlane wymagające decyzji o pozwoleniu na budowę;</p>
     <p class="prawo-punkt" id="art-43-pkt-2" data-pkt="2">2) obiekty, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 1</a>–4, 10 i 23 oraz w ust. 2 pkt 17 i 26.</p>
     <p class="prawo-tekst">1a. Obowiązkowi geodezyjnego wyznaczenia, o którym mowa w ust. 1, nie podlegają przyłącza, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-23" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 23</a>, jeżeli ich połączenie z siecią znajduje się na tej samej działce co przyłącza lub na działce do niej przyległej.</p>
-    <p class="prawo-tekst">1aa.70) Obowiązkowi geodezyjnej inwentaryzacji powykonawczej, o której mowa w ust. 1, podlegają:<sup class="fn-ref"><a href="#fn-79">[79]</a></sup></p>
+    <p class="prawo-tekst">1aa.70) Obowiązkowi geodezyjnej inwentaryzacji powykonawczej, o której mowa w ust. 1, podlegają:<sup class="fn-ref"><a href="#fn-70">[70]</a></sup></p>
     <p class="prawo-punkt" id="art-43-pkt-1" data-pkt="1">1) budynki, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-16" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 16</a> lit. b;</p>
     <p class="prawo-punkt" id="art-43-pkt-2" data-pkt="2">2) stacje ładowania, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-25" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 25</a>;</p>
     <p class="prawo-punkt" id="art-43-pkt-3" data-pkt="3">3) obiekty budowlane, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-29" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 29</a> lit. c i e, pkt 32–34, 36, 38 i 39 oraz ust. 2 pkt 33 i 36;</p>
@@ -201,8 +201,7 @@ title: "Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych"
       <p class="prawo-przypisy-tytul">Przypisy</p>
       <p class="prawo-przypis" id="fn-68"><sup>[68]</sup> W brzmieniu ustalonym przez art. 1 pkt 14 lit. a ustawy, o której mowa w odnośniku 2.</p>
       <p class="prawo-przypis" id="fn-69"><sup>[69]</sup> W brzmieniu ustalonym przez art. 1 pkt 14 lit. b ustawy, o której mowa w odnośniku 2.</p>
-      <p class="prawo-przypis" id="fn-78"><sup>[78]</sup> Dodany przez art. 1 pkt 18 ustawy, o której mowa w odnośniku 2.</p>
-      <p class="prawo-przypis" id="fn-79"><sup>[79]</sup> Zdanie pierwsze w brzmieniu ustalonym przez art. 1 pkt 19 ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-70"><sup>[70]</sup> W brzmieniu ustalonym przez art. 1 pkt 15 ustawy, o której mowa w odnośniku 2.</p>
     </div>
   </article>
 </div>
