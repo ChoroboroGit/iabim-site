@@ -83,7 +83,7 @@ title: "Rozdział 2 – Samodzielne funkcje techniczne w budownictwie"
     <p class="prawo-punkt" id="art-12-pkt-2" data-pkt="2">2) egzaminu ze znajomości procesu budowlanego oraz umiejętności praktycznego zastosowania wiedzy technicznej.</p>
     <p class="prawo-ustep" id="art-12-ust-4" data-ust="4">4. Egzamin składa się przed komisją egzaminacyjną powoływaną przez organ samorządu zawodowego albo inny upoważniony organ.</p>
     <p class="prawo-tekst">4a. Egzamin składa się z części pisemnej, przeprowadzanej w formie testu, oraz z części ustnej.</p>
-    <p class="prawo-tekst">4b. Z egzaminu zwalnia się absolwenta studiów prowadzonych na podstawie umowy, o której mowa w <a href="../rozdzial-6/#art-61" class="ref-artykul">art.&nbsp;61</a> ustawy z dnia 20 lipca 2018 r. – Prawo o szkolnictwie wyższym i nauce (Dz. U. z 2024 r. poz. 1571, z późn. zm.)), zawartej między uczelnią a właściwym organem samorządu zawodowego w zakresie odpowiadającym programowi studiów opracowanemu z udziałem organu samorządu zawodowego oraz zgodnie z przepisami wydanymi na podstawie <a href="#art-16" class="ref-artykul">art.&nbsp;16</a>.<sup class="fn-ref"><a href="#fn-12">[12]</a></sup></p>
+    <p class="prawo-tekst">4b. Z egzaminu zwalnia się absolwenta studiów prowadzonych na podstawie umowy, o której mowa w <a href="../rozdzial-6/#art-61" class="ref-artykul">art.&nbsp;61</a> ustawy z dnia 20 lipca 2018 r. – Prawo o szkolnictwie wyższym i nauce (Dz. U. z 2024 r. poz. 1571, z późn. zm.)), zawartej między uczelnią a właściwym organem samorządu zawodowego w zakresie odpowiadającym programowi studiów opracowanemu z udziałem organu samorządu zawodowego oraz zgodnie z przepisami wydanymi na podstawie <a href="#art-16" class="ref-artykul">art.&nbsp;16</a>.<sup class="fn-ref"><a href="#fn-14">[14]</a></sup></p>
     <p class="prawo-tekst">4c. W zależności od posiadanego wykształcenia i zakresu odbytej praktyki zawodowej egzamin jest przeprowadzany na uprawnienia budowlane do:</p>
     <p class="prawo-punkt" id="art-12-pkt-1" data-pkt="1">1) projektowania w danej specjalności;</p>
     <p class="prawo-punkt" id="art-12-pkt-2" data-pkt="2">2) kierowania robotami budowlanymi w danej specjalności;</p>
@@ -257,7 +257,7 @@ title: "Rozdział 2 – Samodzielne funkcje techniczne w budownictwie"
     <hr class="prawo-przypisy-hr">
     <div class="prawo-przypisy">
       <p class="prawo-przypisy-tytul">Przypisy</p>
-      <p class="prawo-przypis" id="fn-12"><sup>[12]</sup> Przez art. 1 pkt 5 lit. a ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-14"><sup>[14]</sup> Zmiany tekstu jednolitego wymienionej ustawy zostały ogłoszone w Dz. U. z 2024 r. poz. 1871 i 1897, z 2025 r. poz. 619, 620, 621, 622, 1162, 1794, 1837 i 1864 oraz z 2026 r. poz. 187, 203, 328 i 370.</p>
     </div>
   </article>
 </div>

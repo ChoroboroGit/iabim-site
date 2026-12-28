@@ -87,7 +87,7 @@ title: "Rozdział 5d – Cyfrowa książka obiektu budowlanego"
     <p class="prawo-litera" data-lit="b">b) garażowych i gospodarczych w zabudowie jednorodzinnej;</p>
     <p class="prawo-punkt" id="art-60b-pkt-2" data-pkt="2">2) obiektów budowlanych:</p>
     <p class="prawo-litera" data-lit="a">a) budownictwa zagrodowego i letniskowego,</p>
-    <p class="prawo-litera" data-lit="b">b) )  wymienionych w <a href="../rozdzial-4/#art-29-ust-1" class="ref-artykul">art.&nbsp;29 ust. 1</a> i 2, z wyłączeniem sieci gazowych oraz budynków, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 1</a>b;<sup class="fn-ref"><a href="#fn-75">[75]</a></sup></p>
+    <p class="prawo-litera" data-lit="b">b) )  wymienionych w <a href="../rozdzial-4/#art-29-ust-1" class="ref-artykul">art.&nbsp;29 ust. 1</a> i 2, z wyłączeniem sieci gazowych oraz budynków, o których mowa w <a href="../rozdzial-4/#art-29-ust-1-pkt-1" class="ref-artykul">art.&nbsp;29 ust. 1 pkt 1</a>b;<sup class="fn-ref"><a href="#fn-87">[87]</a></sup></p>
     <p class="prawo-punkt" id="art-60b-pkt-3" data-pkt="3">3) dróg lub obiektów mostowych, dla których jest prowadzona książka drogi lub książka obiektu mostowego na podstawie przepisów o drogach publicznych.</p>
     <p id="art-60c" class="prawo-artykul" data-art="60c"><a href="#art-60c" class="ref-artykul">Art.&nbsp;60c.</a></p>
     <p class="prawo-artykul-tresc">Książkę obiektu budowlanego zakłada właściciel lub zarządca obiektu budowlanego w terminie 30 dni od dnia:</p>
@@ -201,7 +201,7 @@ title: "Rozdział 5d – Cyfrowa książka obiektu budowlanego"
     <hr class="prawo-przypisy-hr">
     <div class="prawo-przypisy">
       <p class="prawo-przypisy-tytul">Przypisy</p>
-      <p class="prawo-przypis" id="fn-75"><sup>[75]</sup> Ze zmianą wprowadzoną przez art. 12 pkt 2 lit. b ustawy, o której mowa w odnośniku 58; wejdzie w życie z dniem 1 lipca 2026 r.</p>
+      <p class="prawo-przypis" id="fn-87"><sup>[87]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 23 ustawy, o której mowa w odnośniku 2.</p>
     </div>
   </article>
 </div>
