@@ -167,12 +167,29 @@ def get_list_info(paragraph):
 
 
 def get_table_with_spans(table):
-    """Wyodrębnia dane tabeli z obsługą scalania komórek"""
+    """Wyodrębnia dane tabeli z obsługą scalania komórek
+
+    UWAGA: python-docx zwraca zduplikowane referencje do scalonych komórek.
+    Np. komórka z gridSpan=4 pojawi się 4 razy w row.cells.
+    Filtrujemy duplikaty po id(cell._tc).
+
+    Pomijamy wiersze "separatorowe" z powtórzonym tytułem kolumny
+    (używane w PDF dla czytelności przy drukowaniu).
+    """
     rows_data = []
     for row in table.rows:
         row_data = []
+        seen_cell_ids = set()  # Śledź id komórek aby pominąć duplikaty
+
         for cell in row.cells:
             tc = cell._tc
+            cell_id = id(tc)
+
+            # Pomiń duplikaty (scalone komórki pojawiają się wielokrotnie)
+            if cell_id in seen_cell_ids:
+                continue
+            seen_cell_ids.add(cell_id)
+
             tcPr = tc.find(qn('w:tcPr'))
 
             colspan = 1
@@ -200,6 +217,13 @@ def get_table_with_spans(table):
                 'rowspan': rowspan,
                 'skip': skip
             })
+
+        # Pomiń wiersze separatorowe (puste col 0-1, col 2 zawiera "Współczynnik")
+        if len(row_data) >= 3:
+            if row_data[0]['text'] == '' and row_data[1]['text'] == '':
+                if 'Współczynnik' in row_data[2]['text']:
+                    continue  # Pomiń ten wiersz
+
         rows_data.append(row_data)
     return rows_data
 
@@ -979,6 +1003,22 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
             table_data = item[1]
             md.append('    <div class="prawo-tabela-wrapper">')
             md.append('      <table class="prawo-tabela">')
+
+            # Szerokości kolumn: pierwsza 70%, reszta równo
+            # Oblicz rzeczywistą liczbę kolumn (uwzględniając colspan)
+            if table_data:
+                max_cols = 0
+                for row in table_data:
+                    row_cols = sum(cell.get('colspan', 1) for cell in row if not cell.get('skip'))
+                    max_cols = max(max_cols, row_cols)
+
+                if max_cols > 1:
+                    other_width = 30 // (max_cols - 1)  # Pozostałe 30% dzielone równo
+                    md.append('        <colgroup>')
+                    md.append('          <col style="width: 70%">')
+                    for _ in range(max_cols - 1):
+                        md.append(f'          <col style="width: {other_width}%">')
+                    md.append('        </colgroup>')
 
             for row_idx, row in enumerate(table_data):
                 if row_idx == 0:
