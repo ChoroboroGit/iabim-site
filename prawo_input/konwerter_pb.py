@@ -17,21 +17,26 @@ import yaml
 
 
 def extract_footnotes(docx_path):
-    """Wyciąga przypisy z DOCX - zwraca dict {id: tekst} oraz mapowanie XML_ID -> nowy_ID
+    """Wyciąga przypisy z DOCX - zwraca dict {id: tekst} oraz mapowania
 
     UWAGA: W DOCX numeracja przypisów jest przesunięta o 2 względem PDF.
     XML[N] → PDF[N+2]. Przypisy 1-2 są hardcodowane (brak w XML).
     Niektóre przypisy w XML są połączone (zawierają "X) " w środku) - rozdzielamy.
 
-    Zwraca: (footnotes_dict, id_mapping)
+    Zwraca: (footnotes_dict, xml_id_mapping, pdf_id_mapping)
     - footnotes_dict: {nowy_id: tekst}
-    - id_mapping: {xml_id: nowy_id} - mapowanie starych XML ID na nowe
+    - xml_id_mapping: {xml_id: nowy_id} - mapowanie XML ID na nowe
+    - pdf_id_mapping: {stary_pdf_id: nowy_id} - mapowanie starych PDF numerów na nowe
     """
     footnotes = {}
-    id_mapping = {}  # XML_ID -> nowy_ID
+    xml_id_mapping = {}  # XML_ID -> nowy_ID
+    pdf_id_mapping = {}  # stary_PDF_ID -> nowy_ID
 
     # 1. Wczytaj wszystkie teksty z XML do listy (w kolejności, z rozdzielonymi)
-    all_texts = []  # lista (xml_id, tekst) - xml_id dla pierwszego tekstu z danego footnote
+    # all_texts: lista (xml_id, embedded_pdf_num, tekst)
+    # - xml_id: dla pierwszego tekstu z footnote
+    # - embedded_pdf_num: dla embedded przypisów (np. "22)" w środku tekstu)
+    all_texts = []
     with ZipFile(docx_path) as z:
         if 'word/footnotes.xml' in z.namelist():
             xml = z.read('word/footnotes.xml')
@@ -45,36 +50,42 @@ def extract_footnotes(docx_path):
                     # Usuń początkowy nawias i spacje
                     text = re.sub(r'^[\s\)]+', '', text)
 
+                    # Stary PDF numer dla tego XML footnote = XML_ID + 2
+                    old_pdf_num = str(int(xml_id) + 2)
+
                     # Rozdziel połączone przypisy (zawierające " X) " w środku)
                     first_part = True
                     while True:
                         split_match = re.search(r'\s+(\d+)\)\s+', text)
                         if split_match:
-                            embedded_num = split_match.group(1)
+                            embedded_pdf_num = split_match.group(1)
                             parts = re.split(r'\s+\d+\)\s+', text, maxsplit=1)
                             if len(parts) == 2:
-                                # Pierwsza część - zachowaj xml_id
                                 if first_part:
-                                    all_texts.append((xml_id, parts[0].strip()))
+                                    all_texts.append((xml_id, old_pdf_num, parts[0].strip()))
                                     first_part = False
                                 else:
-                                    all_texts.append((None, parts[0].strip()))
+                                    all_texts.append((None, None, parts[0].strip()))
+                                # Następna część ma embedded numer
                                 text = parts[1]
+                                old_pdf_num = embedded_pdf_num  # dla następnej iteracji
                             else:
                                 break
                         else:
                             if first_part:
-                                all_texts.append((xml_id, text.strip()))
+                                all_texts.append((xml_id, old_pdf_num, text.strip()))
                             else:
-                                all_texts.append((None, text.strip()))
+                                all_texts.append((None, old_pdf_num, text.strip()))
                             break
 
-    # 2. Ponumeruj od 3 (1-2 są hardcoded, XML[1] = PDF[3])
-    for i, (xml_id, text) in enumerate(all_texts):
+    # 2. Ponumeruj od 3 (1-2 są hardcoded)
+    for i, (xml_id, old_pdf_num, text) in enumerate(all_texts):
         new_id = str(i + 3)
         footnotes[new_id] = text
         if xml_id:
-            id_mapping[xml_id] = new_id
+            xml_id_mapping[xml_id] = new_id
+        if old_pdf_num:
+            pdf_id_mapping[old_pdf_num] = new_id
 
     # 2. Hardcoduj przypisy 1-4 (brak w XML lub błędne)
     # Przypis 1: dyrektywy UE
@@ -96,7 +107,7 @@ def extract_footnotes(docx_path):
 
     # Przypisy 3+ pochodzą z XML (XML[N] → PDF[N+2])
 
-    return footnotes, id_mapping
+    return footnotes, xml_id_mapping, pdf_id_mapping
 
 
 def get_paragraph_with_footnotes(paragraph, footnotes_dict):
@@ -209,21 +220,27 @@ def load_config():
 
 
 def get_footnote_ids(para):
-    """Wyciąga ID przypisów z paragrafu - zarówno z XML jak i superscript (unikalne)"""
-    fn_ids = set()
+    """Wyciąga ID przypisów z paragrafu - osobno XML i superscript
 
-    # 1. XML footnoteReference
+    Zwraca: (xml_ids, superscript_ids)
+    - xml_ids: ID z footnoteReference (wymagają mapowania)
+    - superscript_ids: numery z superscriptu (już są w formacie PDF, nie mapować)
+    """
+    xml_ids = []
+    sup_ids = []
+
+    # 1. XML footnoteReference (te trzeba mapować)
     for ref in para._element.findall('.//' + qn('w:footnoteReference')):
         fn_id = ref.get(qn('w:id'))
-        if fn_id:
-            fn_ids.add(fn_id)
+        if fn_id and fn_id not in xml_ids:
+            xml_ids.append(fn_id)
 
-    # 2. Superscript footnotes (np. "1)", "10)")
-    sup_ids = get_superscript_footnotes(para)
-    for fn_id in sup_ids:
-        fn_ids.add(fn_id)
+    # 2. Superscript footnotes (np. "1)", "10)") - już w formacie PDF
+    for fn_id in get_superscript_footnotes(para):
+        if fn_id not in sup_ids and fn_id not in xml_ids:
+            sup_ids.append(fn_id)
 
-    return list(fn_ids)
+    return (xml_ids, sup_ids)
 
 
 def extract_content(doc, start_art=None, end_art=None):
@@ -246,8 +263,8 @@ def extract_content(doc, start_art=None, end_art=None):
             if not text:
                 continue
 
-            # Wyciągnij ID przypisów z tego paragrafu
-            fn_ids = get_footnote_ids(para)
+            # Wyciągnij ID przypisów z tego paragrafu (xml_ids, sup_ids)
+            fn_ids = get_footnote_ids(para)  # zwraca (xml_ids, sup_ids)
 
             # Sprawdź początek zakresu (Art. X)
             if start_art and not in_range:
@@ -733,7 +750,8 @@ def content_to_html(content: list, config: dict,
 def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                            art_to_rozdzial: dict,
                            prev_rozdzial: dict = None, next_rozdzial: dict = None,
-                           footnotes_dict: dict = None, fn_id_mapping: dict = None) -> str:
+                           footnotes_dict: dict = None,
+                           xml_id_mapping: dict = None, pdf_id_mapping: dict = None) -> str:
     """Generuje stronę MD dla pojedynczego rozdziału"""
 
     rozdzial_config = next((r for r in config['rozdzialy'] if r['numer'] == rozdzial_num), None)
@@ -743,18 +761,41 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
     used_footnotes = []
 
     def add_footnote_links(text, fn_ids):
-        """Dodaje linki do przypisów - zarówno z footnoteReference jak i ręczne w tekście"""
+        """Dodaje linki do przypisów - zarówno z footnoteReference jak i ręczne w tekście
+
+        fn_ids może być:
+        - tuple (xml_ids, sup_ids) - nowy format
+        - list - stary format (traktuj jak xml_ids)
+        """
         if not footnotes_dict:
             return text
 
-        # 1. Dodaj linki z fn_ids (XML + superscript) - tylko unikalne
-        # Mapuj stare XML ID na nowe ID
+        # Rozdziel źródła
+        if isinstance(fn_ids, tuple) and len(fn_ids) == 2:
+            xml_ids, sup_ids = fn_ids
+        else:
+            xml_ids = fn_ids if fn_ids else []
+            sup_ids = []
+
         added_in_text = set()
-        for old_fn_id in fn_ids:
-            # Mapuj stary ID na nowy (jeśli istnieje mapowanie)
-            fn_id = fn_id_mapping.get(old_fn_id, old_fn_id) if fn_id_mapping else old_fn_id
-            if fn_id in footnotes_dict and fn_id not in used_footnotes and fn_id not in added_in_text:
-                used_footnotes.append(fn_id)
+
+        # 1. XML footnoteReference - mapuj przez xml_id_mapping
+        for old_fn_id in xml_ids:
+            fn_id = xml_id_mapping.get(old_fn_id, old_fn_id) if xml_id_mapping else old_fn_id
+            if fn_id in footnotes_dict and fn_id not in added_in_text:
+                # Dodaj do used_footnotes dla sekcji końcowej (bez duplikatów)
+                if fn_id not in used_footnotes:
+                    used_footnotes.append(fn_id)
+                added_in_text.add(fn_id)
+                text += f'<sup class="fn-ref"><a href="#fn-{fn_id}">[{fn_id}]</a></sup>'
+
+        # 2. Superscript - mapuj przez pdf_id_mapping (stare PDF numery)
+        for old_pdf_id in sup_ids:
+            fn_id = pdf_id_mapping.get(old_pdf_id, old_pdf_id) if pdf_id_mapping else old_pdf_id
+            if fn_id in footnotes_dict and fn_id not in added_in_text:
+                # Dodaj do used_footnotes dla sekcji końcowej (bez duplikatów)
+                if fn_id not in used_footnotes:
+                    used_footnotes.append(fn_id)
                 added_in_text.add(fn_id)
                 text += f'<sup class="fn-ref"><a href="#fn-{fn_id}">[{fn_id}]</a></sup>'
 
@@ -1149,7 +1190,7 @@ def main():
 
     # Wyciągnij przypisy
     print("   Wyciąganie przypisów...")
-    footnotes_dict, fn_id_mapping = extract_footnotes(DOCX_PATH)
+    footnotes_dict, xml_id_mapping, pdf_id_mapping = extract_footnotes(DOCX_PATH)
     print(f"   Znaleziono {len(footnotes_dict)} przypisów")
 
     # Ekstrakcja całej treści
@@ -1198,7 +1239,8 @@ def main():
 
         rozdzial_md = generate_rozdzial_page(
             rozdzial_num, rozdzial_content, config, art_to_rozdzial,
-            prev_rozdzial, next_rozdzial, footnotes_dict, fn_id_mapping
+            prev_rozdzial, next_rozdzial, footnotes_dict,
+            xml_id_mapping, pdf_id_mapping
         )
 
         rozdzial_path = OUTPUT_DIR / f"rozdzial-{rozdzial_num}.md"
