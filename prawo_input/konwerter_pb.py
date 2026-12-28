@@ -10,7 +10,121 @@ from docx.oxml.ns import qn
 import re
 import os
 from pathlib import Path
+from datetime import date
+from zipfile import ZipFile
+from lxml import etree
 import yaml
+
+
+def extract_footnotes(docx_path):
+    """Wyciąga przypisy z DOCX - zwraca dict {id: tekst}
+
+    UWAGA: W DOCX numeracja przypisów jest przesunięta o 2 względem PDF.
+    XML[N] → PDF[N+2]. Przypisy 1-2 są hardcodowane (brak w XML).
+    Niektóre przypisy w XML są połączone (zawierają "X) " w środku) - rozdzielamy.
+    """
+    footnotes = {}
+
+    # 1. Wczytaj wszystkie teksty z XML do listy (w kolejności, z rozdzielonymi)
+    all_texts = []
+    with ZipFile(docx_path) as z:
+        if 'word/footnotes.xml' in z.namelist():
+            xml = z.read('word/footnotes.xml')
+            root = etree.fromstring(xml)
+            ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+
+            for fn in root.findall('.//w:footnote', ns):
+                fn_id = fn.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}id')
+                if fn_id not in ['-1', '0']:  # pomiń separatory
+                    text = ''.join(fn.itertext()).strip()
+                    # Usuń początkowy nawias i spacje
+                    text = re.sub(r'^[\s\)]+', '', text)
+
+                    # Rozdziel połączone przypisy (zawierające " X) " w środku)
+                    while True:
+                        split_match = re.search(r'\s+\d+\)\s+', text)
+                        if split_match:
+                            parts = re.split(r'\s+\d+\)\s+', text, maxsplit=1)
+                            if len(parts) == 2:
+                                all_texts.append(parts[0].strip())
+                                text = parts[1]
+                            else:
+                                break
+                        else:
+                            all_texts.append(text.strip())
+                            break
+
+    # 2. Ponumeruj od 3 (1-2 są hardcoded, XML[1] = PDF[3])
+    for i, text in enumerate(all_texts):
+        footnotes[str(i + 3)] = text
+
+    # 2. Hardcoduj przypisy 1-4 (brak w XML lub błędne)
+    # Przypis 1: dyrektywy UE
+    footnotes['1'] = ("Niniejsza ustawa wdraża postanowienia następujących dyrektyw Unii Europejskiej: "
+                      "1) dyrektywy Rady 92/57/EWG z dnia 24 czerwca 1992 r. w sprawie wdrożenia minimalnych wymagań "
+                      "bezpieczeństwa i ochrony zdrowia na tymczasowych lub ruchomych budowach (ósma szczegółowa dyrektywa "
+                      "w rozumieniu art. 16 ust. 1 dyrektywy 89/391/EWG) (Dz. Urz. WE L 245 z 26.08.1992, str. 6; "
+                      "Dz. Urz. UE Polskie wydanie specjalne, rozdz. 5, t. 2, str. 71); "
+                      "2) częściowo dyrektywy Parlamentu Europejskiego i Rady 2010/31/UE z dnia 19 maja 2010 r. "
+                      "w sprawie charakterystyki energetycznej budynków (Dz. Urz. UE L 153 z 18.06.2010, str. 13); "
+                      "3) częściowo dyrektywy Parlamentu Europejskiego i Rady (UE) 2018/2001 z dnia 11 grudnia 2018 r. "
+                      "w sprawie promowania stosowania energii ze źródeł odnawialnych (Dz. Urz. UE L 328 z 21.12.2018, str. 82, z późn. zm.).")
+
+    # Przypis 2: informacja o dodaniu przepisu
+    footnotes['2'] = ("Dodany przez art. 1 pkt 1 lit. a ustawy z dnia 4 grudnia 2025 r. "
+                      "o zmianie ustawy – Prawo budowlane oraz niektórych innych ustaw "
+                      "(Dz. U. poz. 1847), która weszła w życie z dniem 7 stycznia 2026 r.; "
+                      "wejdzie w życie z dniem 20 września 2026 r.")
+
+    # Przypisy 3+ pochodzą z XML (XML[N] → PDF[N+2])
+
+    return footnotes
+
+
+def get_paragraph_with_footnotes(paragraph, footnotes_dict):
+    """Przetwarza paragraf i wstawia oznaczenia przypisów"""
+    text_parts = []
+    used_footnotes = []
+
+    for child in paragraph._element:
+        if child.tag.endswith('}r'):  # run
+            run_text = ''
+            for elem in child:
+                if elem.tag.endswith('}t'):
+                    run_text += elem.text if elem.text else ''
+                elif elem.tag.endswith('}footnoteReference'):
+                    fn_id = elem.get(qn('w:id'))
+                    if fn_id and fn_id in footnotes_dict:
+                        run_text += f'<sup class="fn-ref"><a href="#fn-{fn_id}">[{fn_id}]</a></sup>'
+                        used_footnotes.append(fn_id)
+            text_parts.append(run_text)
+
+    return ''.join(text_parts), used_footnotes
+
+
+def get_superscript_footnotes(paragraph):
+    """Wykrywa przypisy oznaczone superscriptem (np. '1)', '10)') i zwraca listę ID"""
+    footnote_ids = []
+    runs = list(paragraph.runs)  # Konwertuj na listę raz
+
+    for idx, run in enumerate(runs):
+        if run.font.superscript:
+            text = run.text.strip()
+            # Wzorzec: "X)" lub "X)Y)" - wyciągnij wszystkie numery przed )
+            matches = re.findall(r'(\d+)\)', text)
+            for m in matches:
+                if m not in footnote_ids:
+                    footnote_ids.append(m)
+            # Wzorzec: sam ")" - może być częścią "X)" gdzie X jest w poprzednim runie
+            if text == ')' and idx > 0:
+                prev_text = runs[idx - 1].text.strip()
+                # Sprawdź czy poprzedni kończy się cyfrą
+                num_match = re.search(r'(\d+)$', prev_text)
+                if num_match:
+                    fn_id = num_match.group(1)
+                    if fn_id not in footnote_ids:
+                        footnote_ids.append(fn_id)
+    return footnote_ids
 
 
 def get_list_info(paragraph):
@@ -66,7 +180,7 @@ def get_table_with_spans(table):
 # Ścieżki
 SCRIPT_DIR = Path(__file__).parent
 CONFIG_PATH = SCRIPT_DIR / "config" / "prawo_budowlane.yaml"
-DOCX_PATH = SCRIPT_DIR / "D19940414Lj.pdf.docx"
+DOCX_PATH = SCRIPT_DIR / "Prawo budowlane_z dnia 27 marca 2026 r. (Dz. U. poz. 524) .docx"
 OUTPUT_DIR = SCRIPT_DIR.parent / "docs" / "prawo" / "prawo-budowlane"
 
 
@@ -76,13 +190,32 @@ def load_config():
         return yaml.safe_load(f)
 
 
+def get_footnote_ids(para):
+    """Wyciąga ID przypisów z paragrafu - zarówno z XML jak i superscript (unikalne)"""
+    fn_ids = set()
+
+    # 1. XML footnoteReference
+    for ref in para._element.findall('.//' + qn('w:footnoteReference')):
+        fn_id = ref.get(qn('w:id'))
+        if fn_id:
+            fn_ids.add(fn_id)
+
+    # 2. Superscript footnotes (np. "1)", "10)")
+    sup_ids = get_superscript_footnotes(para)
+    for fn_id in sup_ids:
+        fn_ids.add(fn_id)
+
+    return list(fn_ids)
+
+
 def extract_content(doc, start_art=None, end_art=None):
-    """Ekstrakcja treści z DOCX - artykuły, ustępy, punkty, litery"""
+    """Ekstrakcja treści z DOCX - artykuły, ustępy, punkty, litery + przypisy"""
     content = []
     in_range = start_art is None  # Jeśli brak zakresu, bierz wszystko
 
     ustep_counter = 0
     punkt_counter = 0
+    litera_counter = 0
     expecting_points = False
     previous_text = ""
     current_art_num = None
@@ -94,6 +227,9 @@ def extract_content(doc, start_art=None, end_art=None):
 
             if not text:
                 continue
+
+            # Wyciągnij ID przypisów z tego paragrafu
+            fn_ids = get_footnote_ids(para)
 
             # Sprawdź początek zakresu (Art. X)
             if start_art and not in_range:
@@ -125,10 +261,11 @@ def extract_content(doc, start_art=None, end_art=None):
                         # Art. X. 1. Treść...
                         ustep_counter = int(ust_num.rstrip('.'))
                         punkt_counter = 0
+                        litera_counter = 0
                         expecting_points = False
-                        content.append(('P', style, f'Art. {art_num}.'))
+                        content.append(('P', style, f'Art. {art_num}.', []))
                         if art_text:
-                            content.append(('P', style, f'{ust_num} {art_text}'))
+                            content.append(('P', style, f'{ust_num} {art_text}', fn_ids))
                             previous_text = art_text
                         else:
                             previous_text = ""
@@ -136,28 +273,45 @@ def extract_content(doc, start_art=None, end_art=None):
                         # Art. X. Treść... (bez ustępu)
                         ustep_counter = 0
                         punkt_counter = 0
+                        litera_counter = 0
                         expecting_points = False
-                        content.append(('P', style, text))
+                        content.append(('P', style, text, fn_ids))
                         previous_text = art_text if art_text else text
                     continue
 
                 # Sprawdź czy ma już numer w tekście
-                has_ustep = re.match(r'^(\d+)\.\s+', text)
-                has_punkt = re.match(r'^(\d+)\)\s+', text)
-                has_litera = re.match(r'^([a-z])\)\s+', text)
+                # Ustęp: "3." lub "3a." lub "3b."
+                has_ustep = re.match(r'^(\d+[a-z]?)\.\s+', text)
+                has_punkt = re.match(r'^(\d+)\)\s*', text)
+                has_litera = re.match(r'^([a-z])\)\s*', text)
 
-                # Ustęp z numerem w tekście
+                # Ustęp z numerem w tekście (np. "3." lub "3a.")
                 if has_ustep:
-                    ustep_counter = int(has_ustep.group(1))
+                    ustep_num = has_ustep.group(1)
+                    # Wyciągnij numer bazowy dla licznika
+                    base_num = re.match(r'(\d+)', ustep_num)
+                    if base_num:
+                        ustep_counter = int(base_num.group(1))
                     punkt_counter = 0
+                    litera_counter = 0
                     expecting_points = False
-                    content.append(('P', style, text))
+                    content.append(('P', style, text, fn_ids))
                     previous_text = text
                     continue
 
                 # Punkt lub litera już w tekście
                 if has_punkt or has_litera:
-                    content.append(('P', style, text))
+                    # Sprawdź czy są połączone punkty (np. "1) tekst; 2) tekst")
+                    # Wzorzec: ; X) lub . X) gdzie X to cyfra
+                    if re.search(r'[;.]\s*\d+\)\s+', text):
+                        # Rozdziel na osobne punkty
+                        parts = re.split(r'(?<=[;.])\s*(?=\d+\)\s+)', text)
+                        for part in parts:
+                            part = part.strip()
+                            if part:
+                                content.append(('P', style, part, fn_ids if part == parts[-1] else []))
+                    else:
+                        content.append(('P', style, text, fn_ids))
                     previous_text = text
                     continue
 
@@ -165,26 +319,34 @@ def extract_content(doc, start_art=None, end_art=None):
                 is_list, level = get_list_info(para)
 
                 if is_list and current_art_num:
-                    # Jeśli poprzedni tekst kończył się dwukropkiem
+                    # Jeśli poprzedni tekst kończył się dwukropkiem - rozpocznij podpunkty
                     if previous_text.rstrip().endswith(':'):
                         expecting_points = True
-                        punkt_counter = 0
+                        litera_counter = 0  # reset tylko liter, NIE punktów
 
                     if expecting_points:
-                        punkt_counter += 1
-                        text = f'{punkt_counter}) {text}'
+                        if level == 0:
+                            # Punkt numeryczny: 1), 2), 3)...
+                            punkt_counter += 1
+                            litera_counter = 0  # reset liter przy nowym punkcie
+                            text = f'{punkt_counter}) {text}'
+                        else:
+                            # Litera: a), b), c)... (level > 0)
+                            litera_counter += 1
+                            text = f'{chr(ord("a") + litera_counter - 1)}) {text}'
                     else:
                         ustep_counter += 1
                         punkt_counter = 0
+                        litera_counter = 0
                         text = f'{ustep_counter}. {text}'
 
-                content.append(('P', style, text))
+                content.append(('P', style, text, fn_ids))
                 previous_text = text
 
         elif element.tag.endswith('tbl') and in_range:
             table = Table(element, doc)
             table_data = get_table_with_spans(table)
-            content.append(('T', table_data))
+            content.append(('T', table_data, []))
             expecting_points = False
             previous_text = "[TABELA]"
 
@@ -232,13 +394,13 @@ def classify_paragraph(text: str) -> tuple:
     if match:
         return ('ustep', match.group(1), text)
 
-    # Punkt: 1) Treść...
-    match = re.match(r'^(\d+)\)\s+(.+)', text)
+    # Punkt: 1) Treść... (z tolerancją na whitespace/taby)
+    match = re.match(r'^(\d+)\)\s*(.+)', text)
     if match:
         return ('punkt', match.group(1), text)
 
-    # Litera: a) Treść...
-    match = re.match(r'^([a-z])\)\s+(.+)', text)
+    # Litera: a) Treść... (z tolerancją na whitespace/taby)
+    match = re.match(r'^([a-z])\)\s*(.+)', text)
     if match:
         return ('litera', match.group(1), text)
 
@@ -321,6 +483,7 @@ def split_content_by_rozdzial(content: list) -> dict:
     rozdzialy = {}
     current_rozdzial = None
     current_content = []
+    pre_chapter_content = []  # Treść przed pierwszym rozdziałem (np. "Prawo budowlane1)")
 
     for item in content:
         if item[0] == 'P':
@@ -328,6 +491,9 @@ def split_content_by_rozdzial(content: list) -> dict:
             if par_type == 'rozdzial':
                 if current_rozdzial:
                     rozdzialy[current_rozdzial] = current_content
+                else:
+                    # Zapisz treść przed pierwszym rozdziałem
+                    pre_chapter_content = current_content
                 current_rozdzial = num
                 current_content = [item]
                 continue
@@ -336,6 +502,25 @@ def split_content_by_rozdzial(content: list) -> dict:
 
     if current_rozdzial:
         rozdzialy[current_rozdzial] = current_content
+
+    # Dodaj tylko tytuł ustawy (Prawo budowlane1)) przed rozdziałem 1
+    # Szukamy ostatnich 2-3 paragrafów przed "Rozdział 1": datę i tytuł
+    if pre_chapter_content and '1' in rozdzialy:
+        title_items = []
+        # Szukaj od końca - "Prawo budowlane" z przypisem i poprzedzająca data
+        for i in range(len(pre_chapter_content) - 1, -1, -1):
+            item = pre_chapter_content[i]
+            if item[0] == 'P':
+                text = item[2]
+                # Tytuł z przypisem: "Prawo budowlane1)" lub podobne
+                if re.match(r'^Prawo budowlane\d*\)?$', text):
+                    title_items.insert(0, item)
+                # Data ustawy: "z dnia 7 lipca 1994 r."
+                elif re.match(r'^z dnia \d+ \w+ \d{4} r\.\s*$', text):
+                    title_items.insert(0, item)
+                    break  # Mamy datę i tytuł, koniec
+        if title_items:
+            rozdzialy['1'] = title_items + rozdzialy['1']
 
     return rozdzialy
 
@@ -529,11 +714,107 @@ def content_to_html(content: list, config: dict,
 
 def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                            art_to_rozdzial: dict,
-                           prev_rozdzial: dict = None, next_rozdzial: dict = None) -> str:
+                           prev_rozdzial: dict = None, next_rozdzial: dict = None,
+                           footnotes_dict: dict = None) -> str:
     """Generuje stronę MD dla pojedynczego rozdziału"""
 
     rozdzial_config = next((r for r in config['rozdzialy'] if r['numer'] == rozdzial_num), None)
     tytul = rozdzial_config['tytul'] if rozdzial_config else ""
+
+    # Zbieraj użyte przypisy w tym rozdziale
+    used_footnotes = []
+
+    def add_footnote_links(text, fn_ids):
+        """Dodaje linki do przypisów - zarówno z footnoteReference jak i ręczne w tekście"""
+        if not footnotes_dict:
+            return text
+
+        # 1. Dodaj linki z fn_ids (XML + superscript) - tylko unikalne
+        added_in_text = set()
+        for fn_id in fn_ids:
+            if fn_id in footnotes_dict and fn_id not in used_footnotes and fn_id not in added_in_text:
+                used_footnotes.append(fn_id)
+                added_in_text.add(fn_id)
+                text += f'<sup class="fn-ref"><a href="#fn-{fn_id}">[{fn_id}]</a></sup>'
+
+        # 2. Wykryj ręczne numery przypisów w tekście
+        # Wzorzec A: X)) -> X) z przypisem (np. "3))" gdzie drugie ) to przypis)
+        def replace_double_paren(m):
+            num = m.group(1)  # numer punktu (np. "3")
+            # Szukamy przypisu który pasuje do kontekstu
+            # Sprawdź czy następny nieużyty przypis pasuje
+            for fn_id in footnotes_dict.keys():
+                if fn_id not in used_footnotes and fn_id not in added_in_text:
+                    used_footnotes.append(fn_id)
+                    added_in_text.add(fn_id)
+                    return f'{num})<sup class="fn-ref"><a href="#fn-{fn_id}">[{fn_id}]</a></sup>'
+            return f'{num})'  # Usuń drugie ) jeśli przypis już dodany
+
+        # Wzorzec B: )X) -> ) z przypisem X (np. "2b)2)" -> "2b)[2]")
+        def replace_manual_fn(m):
+            prefix = m.group(1)  # ")"
+            fn_num = m.group(2)  # numer przypisu
+            if fn_num in footnotes_dict:
+                if fn_num not in used_footnotes and fn_num not in added_in_text:
+                    used_footnotes.append(fn_num)
+                    added_in_text.add(fn_num)
+                    return f'{prefix}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+                else:
+                    # Przypis już dodany przez fn_ids - usuń tylko X) z tekstu
+                    return prefix
+            return m.group(0)
+
+        # Wzorzec C: X.Y) na początku tekstu -> X. z przypisem Y (np. "8.10) Treść" -> "8. Treść[10]")
+        def replace_ustep_fn(m):
+            ustep_num = m.group(1)  # np. "8"
+            fn_num = m.group(2)     # np. "10"
+            rest = m.group(3)       # reszta tekstu
+            if fn_num in footnotes_dict:
+                if fn_num not in used_footnotes and fn_num not in added_in_text:
+                    used_footnotes.append(fn_num)
+                    added_in_text.add(fn_num)
+                    return f'{ustep_num}. {rest}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+                else:
+                    # Przypis już dodany - usuń Y) bez dodawania linku
+                    return f'{ustep_num}. {rest}'
+            return f'{ustep_num}. {rest}'  # usuń Y) jeśli nie jest przypisem
+
+        # Sprawdź wzorzec na początku: "8.10) Treść..."
+        text = re.sub(r'^(\d+)\.(\d+)\)\s*(.*)$', replace_ustep_fn, text)
+
+        # Wzorzec D: X. )Y) -> X. [Y] (ust z ręcznym przypisem po ))
+        def replace_ustep_paren_fn(m):
+            ustep_num = m.group(1)
+            fn_num = m.group(2)
+            rest = m.group(3)
+            if fn_num in footnotes_dict:
+                if fn_num not in used_footnotes and fn_num not in added_in_text:
+                    used_footnotes.append(fn_num)
+                    added_in_text.add(fn_num)
+                    return f'{ustep_num}. {rest}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+                else:
+                    # Przypis już dodany - usuń )Y) bez dodawania linku
+                    return f'{ustep_num}. {rest}'
+            return f'{ustep_num}. {rest}'
+
+        # Wzorzec: "7. )8) Treść" lub "7.)8) Treść" -> "7. Treść[8]"
+        text = re.sub(r'^(\d+)\.\s*\)(\d+)\)\s*(.*)$', replace_ustep_paren_fn, text)
+
+        # Wzorzec E: X. ) -> X. (usuń zbędne ) po ustępie jeśli nie ma przypisu)
+        text = re.sub(r'^(\d+)\.\s*\)\s+', r'\1. ', text)
+
+        # Najpierw )X) - gdy numer przypisu jest jawny
+        text = re.sub(r'(\))(\d+)\)', replace_manual_fn, text)
+
+        # Wzorzec F: słowoX) -> słowo (usuń X) bo przypis już dodany z superscript/XML)
+        # Np. "budowlane1)" -> "budowlane" (link [1] jest już dodany przez fn_ids)
+        text = re.sub(r'([a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)(\d+)\)', r'\1', text)
+
+        # Usuń podwójne )) przy punktach - np. "3))" -> "3)"
+        # (nadmiarowe ) pochodzi z formatowania przypisów w DOCX)
+        text = re.sub(r'(\d+)\)\)', r'\1)', text)
+
+        return text
 
     md = []
     md.append('---')
@@ -586,8 +867,10 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
 
         if item[0] == 'P':
             style, text = item[1], item[2]
+            fn_ids = item[3] if len(item) > 3 else []
             text_escaped = escape_html(text)
             text_linked = add_article_links(text_escaped, art_to_rozdzial, rozdzial_num)
+            text_with_fn = add_footnote_links(text_linked, fn_ids)
 
             par_type, num, _ = classify_paragraph(text)
 
@@ -612,24 +895,25 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                 # Treść artykułu (jeśli jest)
                 if art_content:
                     content_linked = add_article_links(escape_html(art_content), art_to_rozdzial, rozdzial_num)
-                    md.append(f'    <p class="prawo-artykul-tresc">{content_linked}</p>')
+                    content_with_fn = add_footnote_links(content_linked, fn_ids)
+                    md.append(f'    <p class="prawo-artykul-tresc">{content_with_fn}</p>')
 
             elif par_type == 'ustep':
                 ust_id = f"art-{current_art}-ust-{num}" if current_art else f"ust-{num}"
-                md.append(f'    <p class="prawo-ustep" id="{ust_id}" data-ust="{num}">{text_linked}</p>')
+                md.append(f'    <p class="prawo-ustep" id="{ust_id}" data-ust="{num}">{text_with_fn}</p>')
 
             elif par_type == 'punkt':
                 pkt_id = f"art-{current_art}-pkt-{num}" if current_art else f"pkt-{num}"
-                md.append(f'    <p class="prawo-punkt" id="{pkt_id}" data-pkt="{num}">{text_linked}</p>')
+                md.append(f'    <p class="prawo-punkt" id="{pkt_id}" data-pkt="{num}">{text_with_fn}</p>')
 
             elif par_type == 'litera':
-                md.append(f'    <p class="prawo-litera" data-lit="{num}">{text_linked}</p>')
+                md.append(f'    <p class="prawo-litera" data-lit="{num}">{text_with_fn}</p>')
 
             elif par_type == 'tiret':
-                md.append(f'    <p class="prawo-tiret">{text_linked}</p>')
+                md.append(f'    <p class="prawo-tiret">{text_with_fn}</p>')
 
             else:
-                md.append(f'    <p class="prawo-tekst">{text_linked}</p>')
+                md.append(f'    <p class="prawo-tekst">{text_with_fn}</p>')
 
         elif item[0] == 'T':
             table_data = item[1]
@@ -665,6 +949,20 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
             md.append('      </table>')
             md.append('    </div>')
 
+    # Sekcja przypisów na końcu rozdziału (posortowane numerycznie)
+    if used_footnotes and footnotes_dict:
+        md.append('')
+        md.append('    <hr class="prawo-przypisy-hr">')
+        md.append('    <div class="prawo-przypisy">')
+        md.append('      <p class="prawo-przypisy-tytul">Przypisy</p>')
+        # Sortuj numerycznie
+        sorted_footnotes = sorted(set(used_footnotes), key=lambda x: int(x) if x.isdigit() else 999)
+        for fn_id in sorted_footnotes:
+            if fn_id in footnotes_dict:
+                fn_text = escape_html(footnotes_dict[fn_id])
+                md.append(f'      <p class="prawo-przypis" id="fn-{fn_id}"><sup>[{fn_id}]</sup> {fn_text}</p>')
+        md.append('    </div>')
+
     md.append('  </article>')
     md.append('</div>')
 
@@ -697,7 +995,41 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
     return '\n'.join(md)
 
 
-def generate_index_page(config: dict) -> str:
+def extract_metadata(doc) -> dict:
+    """Wyciąga metadane z obwieszczenia (pierwsze paragrafy dokumentu)"""
+    meta = {
+        'dziennik': 'DZIENNIK USTAW RZECZYPOSPOLITEJ POLSKIEJ',
+        'data_publikacji': '',
+        'pozycja': '',
+        'data_obwieszczenia': '',
+        'tytul_obwieszczenia': ''
+    }
+
+    for i, para in enumerate(doc.paragraphs[:15]):
+        text = para.text.strip()
+        if not text:
+            continue
+
+        # Warszawa, dnia X r.
+        if text.startswith('Warszawa, dnia'):
+            meta['data_publikacji'] = text
+
+        # Poz. XXX
+        if text.startswith('Poz.'):
+            meta['pozycja'] = text
+
+        # z dnia X r. (data obwieszczenia)
+        if text.startswith('z dnia') and 'r.' in text and i < 10:
+            meta['data_obwieszczenia'] = text
+
+        # w sprawie ogłoszenia...
+        if text.startswith('w sprawie'):
+            meta['tytul_obwieszczenia'] = text
+
+    return meta
+
+
+def generate_index_page(config: dict, meta: dict = None) -> str:
     """Generuje stronę główną index.md"""
 
     md = []
@@ -730,8 +1062,50 @@ def generate_index_page(config: dict) -> str:
     md.append('    <h1 class="prawo-dzial-header">Prawo budowlane</h1>')
     md.append('    <p class="prawo-meta">')
     md.append('    Ustawa z dnia 7 lipca 1994 r.<br>')
+    if meta:
+        if meta.get('pozycja'):
+            md.append(f'    <strong>Dz.U. {meta["pozycja"].replace("Poz.", "poz.")}</strong><br>')
+        if meta.get('data_obwieszczenia'):
+            md.append(f'    Tekst jednolity {meta["data_obwieszczenia"]}<br>')
     md.append('    <em>Art. 1–108 (16 Rozdziałów)</em>')
     md.append('    </p>')
+
+    # Sekcja informacyjna o źródle - wewnątrz article
+    md.append('')
+    md.append('    <div class="prawo-zrodlo">')
+    md.append('      <h4>Informacja o źródle i aktualności przepisów</h4>')
+    md.append('      <p>Treść aktu prawnego udostępniono w celach informacyjnych i edukacyjnych.</p>')
+
+    # Źródło z linkami
+    zrodlo = config.get('zrodlo', {})
+    zrodlo_links = []
+    if zrodlo.get('nazwa'):
+        zrodlo_links.append(zrodlo['nazwa'])
+    if zrodlo.get('isap'):
+        zrodlo_links.append(f'<a href="{zrodlo["isap"]}" target="_blank" rel="noopener">ISAP</a>')
+    if zrodlo.get('eli'):
+        zrodlo_links.append(f'<a href="{zrodlo["eli"]}" target="_blank" rel="noopener">ELI</a>')
+
+    if zrodlo_links:
+        md.append(f'      <p><strong>Źródło:</strong> {" / ".join(zrodlo_links)}</p>')
+
+    # Link do publikacji urzędowej
+    if zrodlo.get('eli'):
+        md.append(f'      <p><strong>Link do publikacji urzędowej:</strong> <a href="{zrodlo["eli"]}" target="_blank" rel="noopener">{zrodlo["eli"]}</a></p>')
+
+    # Stan prawny
+    if meta and meta.get('pozycja') and meta.get('data_obwieszczenia'):
+        stan = f"Dz.U. {meta['pozycja'].replace('Poz.', 'poz.')} – tekst jednolity {meta['data_obwieszczenia']}"
+        md.append(f'      <p><strong>Stan prawny / wersja dokumentu:</strong> {stan}</p>')
+
+    # Data weryfikacji (auto)
+    today = date.today().strftime('%d.%m.%Y')
+    md.append(f'      <p><strong>Data ostatniej weryfikacji:</strong> {today}</p>')
+
+    md.append('      <p class="prawo-disclaimer-note">Publikowany tekst oraz materiały informacyjne nie zastępują oficjalnego tekstu aktu prawnego ogłoszonego w Dzienniku Ustaw. W przypadku stosowania przepisów należy zweryfikować ich aktualne brzmienie, obowiązywanie oraz przepisy przejściowe w oficjalnym publikatorze.</p>')
+    md.append('      <p class="prawo-disclaimer-note">Komentarz architektoniczny stanowi opracowanie informacyjne i nie jest indywidualną opinią prawną ani ekspertyzą dotyczącą konkretnej inwestycji.</p>')
+    md.append('    </div>')
+
     md.append('  </article>')
     md.append('</div>')
 
@@ -752,6 +1126,11 @@ def main():
     print(f"2. Wczytywanie: {DOCX_PATH}")
     doc = Document(DOCX_PATH)
 
+    # Wyciągnij przypisy
+    print("   Wyciąganie przypisów...")
+    footnotes_dict = extract_footnotes(DOCX_PATH)
+    print(f"   Znaleziono {len(footnotes_dict)} przypisów")
+
     # Ekstrakcja całej treści
     print("3. Ekstrakcja treści...")
     content = extract_content(doc)
@@ -770,9 +1149,13 @@ def main():
     # Utwórz katalog wyjściowy
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Wyciągnij metadane z obwieszczenia
+    meta = extract_metadata(doc)
+    print(f"   Metadane: {meta.get('pozycja', '?')}, {meta.get('data_obwieszczenia', '?')}")
+
     # Generuj stronę główną
     print("6. Generowanie strony głównej...")
-    index_md = generate_index_page(config)
+    index_md = generate_index_page(config, meta)
     index_path = OUTPUT_DIR / "index.md"
     with open(index_path, 'w', encoding='utf-8') as f:
         f.write(index_md)
@@ -794,7 +1177,7 @@ def main():
 
         rozdzial_md = generate_rozdzial_page(
             rozdzial_num, rozdzial_content, config, art_to_rozdzial,
-            prev_rozdzial, next_rozdzial
+            prev_rozdzial, next_rozdzial, footnotes_dict
         )
 
         rozdzial_path = OUTPUT_DIR / f"rozdzial-{rozdzial_num}.md"

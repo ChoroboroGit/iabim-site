@@ -179,25 +179,25 @@ body:has(.prawo-dokument) .md-main__inner {
 
 /* Ustęp */
 .prawo-ustep {
-  margin: 0.4rem 0 0.3rem 0;
+  margin: 0.5rem 0 0.3rem 0;
   text-align: left;
 }
 
 /* Punkt */
 .prawo-punkt {
-  margin: 0.25rem 0 0.25rem 1rem;
+  margin: 0.3rem 0 0.3rem 1.5rem;
   text-align: left;
 }
 
 /* Litera */
 .prawo-litera {
-  margin: 0.2rem 0 0.2rem 2rem;
+  margin: 0.25rem 0 0.25rem 3rem;
   text-align: left;
 }
 
 /* Tiret */
 .prawo-tiret {
-  margin: 0.15rem 0 0.15rem 3rem;
+  margin: 0.2rem 0 0.2rem 4.5rem;
   text-align: left;
 }
 
@@ -745,4 +745,86 @@ body:has(.prawo-dokument) .prawo-meta {
     width: 100%;
     align-items: center !important;
   }
+}
+
+/* === SEKCJA ŹRÓDŁA I DISCLAIMER === */
+
+.prawo-zrodlo {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--md-code-bg-color);
+  border-radius: 4px;
+  border-left: 3px solid var(--md-primary-fg-color);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.prawo-zrodlo h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--md-primary-fg-color);
+}
+
+.prawo-zrodlo p {
+  margin: 0.4rem 0;
+}
+
+.prawo-zrodlo a {
+  color: var(--md-accent-fg-color);
+}
+
+.prawo-disclaimer-note {
+  margin-top: 1rem !important;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--md-default-fg-color--light);
+}
+
+/* === PRZYPISY === */
+
+.fn-ref {
+  font-size: 0.8em;
+  vertical-align: super;
+  line-height: 0;
+  font-weight: 600;
+  margin-left: 1px;
+}
+
+.fn-ref a {
+  color: #c62828;
+  text-decoration: none;
+}
+
+.fn-ref a:hover {
+  color: #e53935;
+  text-decoration: underline;
+}
+
+.prawo-przypisy-hr {
+  margin: 2rem 0 1rem 0;
+  border: none;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.prawo-przypisy {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.prawo-przypisy-tytul {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--md-default-fg-color);
+}
+
+.prawo-przypis {
+  margin: 0.3rem 0;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+}
+
+.prawo-przypis sup {
+  font-weight: 600;
+  color: var(--md-accent-fg-color);
 }

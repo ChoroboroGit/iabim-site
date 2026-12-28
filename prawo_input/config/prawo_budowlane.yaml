@@ -6,6 +6,12 @@ meta:
   nazwa: "Prawo budowlane"
   nazwa_skrocona: "Prawo budowlane"
   typ: "ustawa"
+  data_ustawy: "7 lipca 1994 r."
+
+zrodlo:
+  nazwa: "Dziennik Ustaw Rzeczypospolitej Polskiej"
+  eli: "https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf"
+  isap: "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000524"
 
 pliki:
   docx: "D19940414Lj.pdf.docx"

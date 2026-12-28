@@ -67,7 +67,20 @@ title: "Prawo budowlane"
     <h1 class="prawo-dzial-header">Prawo budowlane</h1>
     <p class="prawo-meta">
     Ustawa z dnia 7 lipca 1994 r.<br>
+    <strong>Dz.U. poz. 524</strong><br>
+    Tekst jednolity z dnia 27 marca 2026 r.<br>
     <em>Art. 1–108 (16 Rozdziałów)</em>
     </p>
+
+    <div class="prawo-zrodlo">
+      <h4>Informacja o źródle i aktualności przepisów</h4>
+      <p>Treść aktu prawnego udostępniono w celach informacyjnych i edukacyjnych.</p>
+      <p><strong>Źródło:</strong> Dziennik Ustaw Rzeczypospolitej Polskiej / <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000524" target="_blank" rel="noopener">ISAP</a> / <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf" target="_blank" rel="noopener">ELI</a></p>
+      <p><strong>Link do publikacji urzędowej:</strong> <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf" target="_blank" rel="noopener">https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf</a></p>
+      <p><strong>Stan prawny / wersja dokumentu:</strong> Dz.U. poz. 524 – tekst jednolity z dnia 27 marca 2026 r.</p>
+      <p><strong>Data ostatniej weryfikacji:</strong> 28.12.2026</p>
+      <p class="prawo-disclaimer-note">Publikowany tekst oraz materiały informacyjne nie zastępują oficjalnego tekstu aktu prawnego ogłoszonego w Dzienniku Ustaw. W przypadku stosowania przepisów należy zweryfikować ich aktualne brzmienie, obowiązywanie oraz przepisy przejściowe w oficjalnym publikatorze.</p>
+      <p class="prawo-disclaimer-note">Komentarz architektoniczny stanowi opracowanie informacyjne i nie jest indywidualną opinią prawną ani ekspertyzą dotyczącą konkretnej inwestycji.</p>
+    </div>
   </article>
 </div>

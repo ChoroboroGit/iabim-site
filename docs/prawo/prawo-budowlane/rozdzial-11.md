@@ -74,12 +74,11 @@ title: "Rozdział 11 – Przepisy przejściowe i końcowe"
     <p id="art-104" class="prawo-artykul" data-art="104"><a href="#art-104" class="ref-artykul">Art.&nbsp;104.</a></p>
     <p class="prawo-artykul-tresc">Osoby, które, przed dniem wejścia w życie ustawy, uzyskały uprawnienia budowlane lub stwierdzenie posiadania przygotowania zawodowego do pełnienia samodzielnych funkcji technicznych w budownictwie, zachowują uprawnienia do pełnienia tych funkcji w dotychczasowym zakresie.</p>
     <p id="art-105" class="prawo-artykul" data-art="105"><a href="#art-105" class="ref-artykul">Art.&nbsp;105.</a></p>
-    <p class="prawo-ustep" id="art-105-ust-1" data-ust="1">1. Decyzje o dopuszczeniu do powszechnego stosowania w budownictwie nowych materiałów budowlanych, wydane przed dniem wejścia w życie ustawy, pozostają w mocy w dotychczasowym zakresie.</p>
-    <p class="prawo-ustep" id="art-105-ust-2" data-ust="2">2. (pominięty)</p>
+    <p class="prawo-ustep" id="art-105-ust-1" data-ust="1">1. Decyzje o dopuszczeniu do powszechnego stosowania w budownictwie nowych materiałów budowlanych, wydane przed dniem wejścia w życie ustawy, pozostają w mocy w dotychczasowym zakresie. 2. (pominięty)</p>
     <p id="art-106" class="prawo-artykul" data-art="106"><a href="#art-106" class="ref-artykul">Art.&nbsp;106.</a></p>
     <p class="prawo-artykul-tresc">(pominięty)</p>
     <p id="art-107" class="prawo-artykul" data-art="107"><a href="#art-107" class="ref-artykul">Art.&nbsp;107.</a></p>
-    <p class="prawo-ustep" id="art-107-ust-1" data-ust="1">1. Traci moc ustawa z dnia 24 października 1974 r. – Prawo budowlane (Dz. U. poz. 229, z późn. zm.)), z zastrzeżeniem <a href="#art-103-ust-2" class="ref-artykul">art.&nbsp;103 ust. 2</a>.</p>
+    <p class="prawo-ustep" id="art-107-ust-1" data-ust="1">1. Traci moc ustawa z dnia 24 października 1974 r. – Prawo budowlane (Dz. U. poz. 229, z późn. zm.)), z zastrzeżeniem <a href="#art-103-ust-2" class="ref-artykul">art.&nbsp;103 ust. 2</a>.<sup class="fn-ref"><a href="#fn-83">[83]</a></sup></p>
     <p class="prawo-ustep" id="art-107-ust-2" data-ust="2">2. (pominięty)</p>
     <p id="art-108" class="prawo-artykul" data-art="108"><a href="#art-108" class="ref-artykul">Art.&nbsp;108.</a></p>
     <p class="prawo-artykul-tresc">Ustawa wchodzi w życie z dniem 1 stycznia 1995 r.</p>
@@ -179,8 +178,8 @@ title: "Rozdział 11 – Przepisy przejściowe i końcowe"
             <td></td>
             <td>≤ 2500</td>
             <td>&gt; 2500–5000</td>
-            <td>&gt; 5000–10 
-000</td>
+            <td>&gt; 5000–
+10 000</td>
             <td>&gt; 10 000</td>
           </tr>
           <tr>
@@ -298,8 +297,8 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>≤ 1000</td>
             <td>&gt; 1000–
 5000</td>
-            <td>&gt; 5000–10 
-000</td>
+            <td>&gt; 5000–
+10 000</td>
             <td>&gt; 10 000</td>
           </tr>
           <tr>
@@ -492,6 +491,12 @@ hale sportowe i widowiskowe, kryte baseny</td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <hr class="prawo-przypisy-hr">
+    <div class="prawo-przypisy">
+      <p class="prawo-przypisy-tytul">Przypisy</p>
+      <p class="prawo-przypis" id="fn-83"><sup>[83]</sup> Zdanie drugie dodane przez art. 1 pkt 21 lit. b ustawy, o której mowa w odnośniku 2.</p>
     </div>
   </article>
 </div>
