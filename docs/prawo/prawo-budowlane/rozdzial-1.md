@@ -69,6 +69,7 @@ title: "Rozdział 1 – Przepisy ogólne"
   <article class="prawo-tresc">
     <p class="prawo-tekst">z dnia 7 lipca 1994 r.</p>
     <p class="prawo-tekst">Prawo budowlane<sup class="fn-ref"><a href="#fn-1">[1]</a></sup></p>
+    <p class="prawo-tekst">Przepisy ogólne</p>
     <p id="art-1" class="prawo-artykul" data-art="1"><a href="#art-1" class="ref-artykul">Art.&nbsp;1.</a></p>
     <p class="prawo-artykul-tresc">Ustawa – Prawo budowlane, zwana dalej „ustawą”, normuje działalność obejmującą sprawy projektowania, budowy, utrzymania i rozbiórki obiektów budowlanych oraz określa zasady działania organów administracji publicznej w tych dziedzinach.</p>
     <p id="art-2" class="prawo-artykul" data-art="2"><a href="#art-2" class="ref-artykul">Art.&nbsp;2.</a></p>

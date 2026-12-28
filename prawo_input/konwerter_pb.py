@@ -942,11 +942,11 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
 
     # Treść bez TOC
     current_art = None
-    skip_next = False
+    skip_count = 0  # Ile elementów pominąć (dla łączenia tabel)
 
     for i, item in enumerate(content):
-        if skip_next:
-            skip_next = False
+        if skip_count > 0:
+            skip_count -= 1
             continue
 
         if item[0] == 'P':
@@ -1000,7 +1000,20 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                 md.append(f'    <p class="prawo-tekst">{text_with_fn}</p>')
 
         elif item[0] == 'T':
-            table_data = item[1]
+            table_data = list(item[1])  # Kopia danych tabeli
+
+            # Połącz kolejne tabele w jedną (pomiń ich nagłówki)
+            next_idx = i + 1
+            tables_merged = 0
+            while next_idx < len(content) and content[next_idx][0] == 'T':
+                next_table = content[next_idx][1]
+                # Dodaj wiersze bez nagłówka (od indeksu 1)
+                for row in next_table[1:]:
+                    table_data.append(row)
+                tables_merged += 1
+                next_idx += 1
+            skip_count = tables_merged  # Pomiń połączone tabele w głównej pętli
+
             md.append('    <div class="prawo-tabela-wrapper">')
             md.append('      <table class="prawo-tabela">')
 

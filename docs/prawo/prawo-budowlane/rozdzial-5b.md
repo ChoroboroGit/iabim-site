@@ -67,6 +67,7 @@ title: "Rozdział 5b – Postępowanie w sprawie rozpoczęcia i prowadzenia rob�
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy</p>
     <p id="art-48" class="prawo-artykul" data-art="48"><a href="#art-48" class="ref-artykul">Art.&nbsp;48.</a></p>
     <p class="prawo-ustep" id="art-48-ust-1" data-ust="1">1. Organ nadzoru budowlanego wydaje postanowienie o wstrzymaniu budowy w przypadku obiektu budowlanego lub jego części będącego w budowie albo wybudowanego:</p>
     <p class="prawo-punkt" id="art-48-pkt-1" data-pkt="1">1) bez wymaganej decyzji o pozwoleniu na budowę albo</p>

@@ -67,6 +67,7 @@ title: "Rozdział 5a – Dziennik budowy"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Dziennik budowy</p>
     <p id="art-47a" class="prawo-artykul" data-art="47a"><a href="#art-47a" class="ref-artykul">Art.&nbsp;47a.</a></p>
     <p class="prawo-ustep" id="art-47a-ust-1" data-ust="1">1. Dziennik budowy stanowi urzędowy dokument przeznaczony do rejestrowania:</p>
     <p class="prawo-punkt" id="art-47a-pkt-1" data-pkt="1">1) przebiegu robót budowlanych oraz</p>

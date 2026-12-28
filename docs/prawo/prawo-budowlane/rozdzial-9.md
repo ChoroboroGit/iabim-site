@@ -67,6 +67,7 @@ title: "Rozdział 9 – Przepisy karne"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Przepisy karne</p>
     <p id="art-90" class="prawo-artykul" data-art="90"><a href="#art-90" class="ref-artykul">Art.&nbsp;90.</a></p>
     <p class="prawo-artykul-tresc">(uchylony)</p>
     <p id="art-91" class="prawo-artykul" data-art="91"><a href="#art-91" class="ref-artykul">Art.&nbsp;91.</a></p>

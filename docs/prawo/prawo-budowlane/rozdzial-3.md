@@ -67,6 +67,7 @@ title: "Rozdział 3 – Prawa i obowiązki uczestników procesu budowlanego"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Prawa i obowiązki uczestników procesu budowlanego <a href="#art-17" class="ref-artykul">art.&nbsp;17</a>. Uczestnikami procesu budowlanego, w rozumieniu ustawy, są:</p>
     <p class="prawo-punkt" id="pkt-3" data-pkt="3">3) inwestor;</p>
     <p class="prawo-punkt" id="pkt-4" data-pkt="4">4) inspektor nadzoru inwestorskiego;</p>
     <p class="prawo-punkt" id="pkt-5" data-pkt="5">5) projektant;</p>

@@ -67,6 +67,7 @@ title: "Rozdział 8 – Organy administracji architektoniczno-budowlanej i nadzo
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Organy administracji architektoniczno-budowlanej i nadzoru budowlanego</p>
     <p id="art-80" class="prawo-artykul" data-art="80"><a href="#art-80" class="ref-artykul">Art.&nbsp;80.</a></p>
     <p class="prawo-ustep" id="art-80-ust-1" data-ust="1">1. Zadania administracji architektoniczno-budowlanej wykonują, z zastrzeżeniem ust. 4, następujące organy:</p>
     <p class="prawo-punkt" id="art-80-pkt-1" data-pkt="1">1) starosta;</p>

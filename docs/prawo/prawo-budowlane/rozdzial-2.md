@@ -67,6 +67,7 @@ title: "Rozdział 2 – Samodzielne funkcje techniczne w budownictwie"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Samodzielne funkcje techniczne w budownictwie</p>
     <p id="art-12" class="prawo-artykul" data-art="12"><a href="#art-12" class="ref-artykul">Art.&nbsp;12.</a></p>
     <p class="prawo-ustep" id="art-12-ust-1" data-ust="1">1. Za samodzielną funkcję techniczną w budownictwie uważa się działalność związaną z koniecznością fachowej oceny zjawisk technicznych lub samodzielnego rozwiązania zagadnień architektonicznych i technicznych oraz techniczno-organizacyjnych, a w szczególności działalność obejmującą:</p>
     <p class="prawo-punkt" id="art-12-pkt-1" data-pkt="1">1) projektowanie, sprawdzanie projektów architektoniczno-budowlanych i technicznych oraz sprawowanie nadzoru autorskiego;</p>

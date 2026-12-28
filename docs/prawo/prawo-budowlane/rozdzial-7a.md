@@ -67,6 +67,7 @@ title: "Rozdział 7a – Portal e-Budownictwo"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Portal e-Budownictwo</p>
     <p id="art-79a" class="prawo-artykul" data-art="79a"><a href="#art-79a" class="ref-artykul">Art.&nbsp;79a.</a></p>
     <p class="prawo-ustep" id="art-79a-ust-1" data-ust="1">1. Portal e-Budownictwo zapewnia możliwość wygenerowania:</p>
     <p class="prawo-punkt" id="art-79a-pkt-1" data-pkt="1">1) wniosku o pozwolenie na budowę;</p>

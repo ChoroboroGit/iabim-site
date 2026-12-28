@@ -67,6 +67,7 @@ title: "Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowla
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Postępowanie poprzedzające rozpoczęcie robót budowlanych</p>
     <p id="art-28" class="prawo-artykul" data-art="28"><a href="#art-28" class="ref-artykul">Art.&nbsp;28.</a></p>
     <p class="prawo-ustep" id="art-28-ust-1" data-ust="1">1. Roboty budowlane można rozpocząć jedynie na podstawie decyzji o pozwoleniu na budowę, z zastrzeżeniem <a href="#art-29" class="ref-artykul">art.&nbsp;29</a>–31.</p>
     <p class="prawo-tekst">1a. Decyzję o pozwoleniu na budowę wydaje organ administracji architektoniczno-budowlanej.</p>

@@ -67,6 +67,7 @@ title: "Rozdział 5 – Budowa i oddawanie do użytku obiektów budowlanych"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Rozpoczęcie i prowadzenie robót budowlanych</p>
     <p id="art-41" class="prawo-artykul" data-art="41"><a href="#art-41" class="ref-artykul">Art.&nbsp;41.</a></p>
     <p class="prawo-ustep" id="art-41-ust-1" data-ust="1">1. Rozpoczęcie budowy następuje z chwilą podjęcia prac przygotowawczych na terenie budowy.</p>
     <p class="prawo-ustep" id="art-41-ust-2" data-ust="2">2. Pracami przygotowawczymi są:</p>

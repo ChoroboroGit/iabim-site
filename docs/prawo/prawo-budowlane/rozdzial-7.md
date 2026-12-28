@@ -67,6 +67,7 @@ title: "Rozdział 7 – Katastrofa budowlana"
   </div>
 
   <article class="prawo-tresc">
+    <p class="prawo-tekst">Katastrofa budowlana</p>
     <p id="art-73" class="prawo-artykul" data-art="73"><a href="#art-73" class="ref-artykul">Art.&nbsp;73.</a></p>
     <p class="prawo-ustep" id="art-73-ust-1" data-ust="1">1. Katastrofą budowlaną jest niezamierzone, gwałtowne zniszczenie obiektu budowlanego lub jego części, a także konstrukcyjnych elementów rusztowań, elementów urządzeń formujących, ścianek szczelnych i obudowy wykopów.</p>
     <p class="prawo-ustep" id="art-73-ust-2" data-ust="2">2. Nie jest katastrofą budowlaną:</p>
