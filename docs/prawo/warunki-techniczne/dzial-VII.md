@@ -3,7 +3,7 @@ title: "DZIAŁ VII Warunki Techniczne 2026 – Bezpieczeństwo użytkowania"
 description: "Warunki Techniczne 2026 DZIAŁ VII: Bezpieczeństwo użytkowania. Przepisy § 320-336."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -213,4 +213,17 @@ description: "Warunki Techniczne 2026 DZIAŁ VII: Bezpieczeństwo użytkowania. 
     <p class="prawo-punkt" id="par-336-pkt-3" data-pkt="3">3) pomost dachowy umożliwiający dopięcie środków ochrony indywidualnej przed upadkiem z wysokości lub pomost dachowy wyposażony w balustradę, o której mowa w pkt 1;</p>
     <p class="prawo-punkt" id="par-336-pkt-4" data-pkt="4">4) poziomy system kotwiący umożliwiający dopięcie środków ochrony indywidualnej przed upadkiem z wysokości; 5) 	punkt kotwiący umożliwiający dopięcie środków ochrony indywidualnej przed upadkiem z wysokości.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-VI/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział VI. Bezpieczeństwo pożarowe</span>
+  </a>
+  <a href="../dzial-VIII/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział VIII. Higiena i zdrowie</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

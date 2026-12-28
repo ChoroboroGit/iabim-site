@@ -3,7 +3,7 @@ title: "DZIAŁ IV Warunki Techniczne 2026 – Wyposażenie techniczne budynków"
 description: "Warunki Techniczne 2026 DZIAŁ IV: Instalacje wodociągowe zimnej i ciepłej wody użytkowej, Kanalizacja ściekowa i deszczowa, Wewnętrzne urządzenia do usuwania odpadów stałych i inne. Przepisy § 110-213."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -1115,4 +1115,17 @@ description: "Warunki Techniczne 2026 DZIAŁ IV: Instalacje wodociągowe zimnej 
     <h3 id="par-213" class="prawo-paragraf" data-par="213"><a href="#par-213" class="ref-paragraf">§&nbsp;213</a></h3>
     <p class="prawo-paragraf-tresc">Szczegółowe wymagania, jakim mają odpowiadać dźwigi, inne urządzenia podnoszące, schody ruchome oraz pochylnie ruchome, określają przepisy odrębne.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-III/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział III. Budynki i pomieszczenia</span>
+  </a>
+  <a href="../dzial-V/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział V. Bezpieczeństwo konstrukcji</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

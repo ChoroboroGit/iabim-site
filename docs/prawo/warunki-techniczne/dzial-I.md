@@ -3,7 +3,7 @@ title: "DZIAŁ I Warunki Techniczne 2026 – Przepisy ogólne"
 description: "Warunki Techniczne 2026 DZIAŁ I: Przepisy ogólne. Przepisy § 1-9."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -129,4 +129,13 @@ description: "Warunki Techniczne 2026 DZIAŁ I: Przepisy ogólne. Przepisy § 1-
     <p class="prawo-ustep" id="par-9-ust-3" data-ust="3">3. Określoną w rozporządzeniu odległość budynku od innego budynku, urządzenia budowlanego lub granicy działki budowlanej mierzy się w poziomie w miejscu ich najmniejszego oddalenia.</p>
     <p class="prawo-ustep" id="par-9-ust-4" data-ust="4">4. Dla budynku istniejącego dopuszcza się przyjmowanie odległości, o której mowa w ust. 3, bez uwzględnienia grubości warstw izolacji cieplnej, tynku lub okładziny zewnętrznej, przy czym nie dotyczy to ściany budynku usytuowanej bezpośrednio przy granicy działki budowlanej.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <span class="prawo-nav-btn prawo-nav-disabled"></span>
+  <a href="../dzial-II/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział II. Zabudowa i zagospodarowanie działki budowlanej</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

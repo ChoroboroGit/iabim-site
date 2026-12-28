@@ -3,7 +3,7 @@ title: "DZIAŁ V Warunki Techniczne 2026 – Bezpieczeństwo konstrukcji"
 description: "Warunki Techniczne 2026 DZIAŁ V: Bezpieczeństwo konstrukcji. Przepisy § 214-216."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -75,4 +75,17 @@ description: "Warunki Techniczne 2026 DZIAŁ V: Bezpieczeństwo konstrukcji. Prz
     <h3 id="par-216" class="prawo-paragraf" data-par="216"><a href="#par-216" class="ref-paragraf">§&nbsp;216</a></h3>
     <p class="prawo-paragraf-tresc">Na terenie podlegającym wpływom eksploatacji górniczej stosuje się zabezpieczenie konstrukcji budynku, odpowiednie do stanu zagrożenia, wynikającego z prognozowanych oddziaływań powodowanych eksploatacją górniczą, przez które rozumie się wymuszone przemieszczenie i odkształcenie oraz drgania podłoża.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-IV/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział IV. Wyposażenie techniczne budynków</span>
+  </a>
+  <a href="../dzial-VI/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział VI. Bezpieczeństwo pożarowe</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

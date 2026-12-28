@@ -3,7 +3,7 @@ title: "DZIAŁ XIII Warunki Techniczne 2026 – Przepisy przejściowe i końcowe
 description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANYCH W ROZPORZĄDZENIU, SPOSÓB WYZNACZANIA POZIOMU PRZYLEGAJĄCEGO TERENU, SPOSÓB WYZNACZANIA ODLEGŁOŚCI ŚCIANY BUDYNKU i inne. Przepisy § 393-395."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -3024,4 +3024,13 @@ description: "Warunki Techniczne 2026 DZIAŁ XIII: WYKAZ POLSKICH NORM POWOŁANY
       </div>
     </div>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-XII/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział XII. Użytkowanie budynków mieszkalnych</span>
+  </a>
+  <span class="prawo-nav-btn prawo-nav-disabled"></span>
 </div>

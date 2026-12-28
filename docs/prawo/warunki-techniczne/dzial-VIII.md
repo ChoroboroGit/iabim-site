@@ -3,7 +3,7 @@ title: "DZIAŁ VIII Warunki Techniczne 2026 – Higiena i zdrowie"
 description: "Warunki Techniczne 2026 DZIAŁ VIII: Warunki ogólne, Ochrona czystości powietrza, Ochrona przed promieniowaniem jonizującym i polami elektromagnetycznymi i inne. Przepisy § 337-350."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -121,4 +121,17 @@ description: "Warunki Techniczne 2026 DZIAŁ VIII: Warunki ogólne, Ochrona czys
     <p class="prawo-ustep" id="par-350-ust-1" data-ust="1">1. Rozwiązania materiałowo-konstrukcyjne zewnętrznej przegrody budynku, warunki cieplno-wilgotnościowe, a także intensywność wymiany powietrza w pomieszczeniu mają uniemożliwiać powstanie zagrzybienia.</p>
     <p class="prawo-ustep" id="par-350-ust-2" data-ust="2">2. Do budowy stosuje się materiały, wyroby i elementy budowlane odporne lub uodpornione na zagrzybienie i inne formy biodegradacji, odpowiednio do stopnia zagrożenia korozją biologiczną.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-VII/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział VII. Bezpieczeństwo użytkowania</span>
+  </a>
+  <a href="../dzial-IX/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział IX. Ochrona przed hałasem i drganiami</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

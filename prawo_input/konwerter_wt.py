@@ -1098,8 +1098,9 @@ def get_dzial_par_range(dzial_num: str, hierarchy: list) -> str:
     return ""
 
 
-def generate_dzial_wrapper(html_content: str, dzial_num: str, dzial_tytul: str, hierarchy: list) -> str:
-    """Generuje plik Markdown dla pojedynczego działu z bocznym TOC"""
+def generate_dzial_wrapper(html_content: str, dzial_num: str, dzial_tytul: str, hierarchy: list,
+                           prev_dzial: dict = None, next_dzial: dict = None) -> str:
+    """Generuje plik Markdown dla pojedynczego działu z bocznym TOC i nawigacją"""
 
     # Generuj TOC dla nawigacji między działami
     toc_html = generate_toc_html_for_nav(hierarchy, dzial_num)
@@ -1111,12 +1112,41 @@ def generate_dzial_wrapper(html_content: str, dzial_num: str, dzial_tytul: str, 
     seo_title = f"DZIAŁ {dzial_num} Warunki Techniczne 2026 – {dzial_tytul}"
     seo_desc = f"Warunki Techniczne 2026 DZIAŁ {dzial_num}: {keywords}. Przepisy {par_range}."
 
+    # Nawigacja między działami
+    nav_html = []
+    nav_html.append('<div class="prawo-nav-buttons">')
+
+    if prev_dzial:
+        prev_num = prev_dzial['num']
+        prev_tytul = prev_dzial['tytul']
+        nav_html.append(f'  <a href="../dzial-{prev_num}/" class="prawo-nav-btn prawo-nav-prev">')
+        nav_html.append(f'    <span class="nav-arrow">←</span>')
+        nav_html.append(f'    <span class="nav-label">Poprzedni</span>')
+        nav_html.append(f'    <span class="nav-title">Dział {prev_num}. {prev_tytul}</span>')
+        nav_html.append(f'  </a>')
+    else:
+        nav_html.append('  <span class="prawo-nav-btn prawo-nav-disabled"></span>')
+
+    if next_dzial:
+        next_num = next_dzial['num']
+        next_tytul = next_dzial['tytul']
+        nav_html.append(f'  <a href="../dzial-{next_num}/" class="prawo-nav-btn prawo-nav-next">')
+        nav_html.append(f'    <span class="nav-label">Następny</span>')
+        nav_html.append(f'    <span class="nav-title">Dział {next_num}. {next_tytul}</span>')
+        nav_html.append(f'    <span class="nav-arrow">→</span>')
+        nav_html.append(f'  </a>')
+    else:
+        nav_html.append('  <span class="prawo-nav-btn prawo-nav-disabled"></span>')
+
+    nav_html.append('</div>')
+    nav_str = '\n'.join(nav_html)
+
     return f'''---
 title: "{seo_title}"
 description: "{seo_desc}"
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -1131,6 +1161,8 @@ description: "{seo_desc}"
 {html_content}
   </article>
 </div>
+
+{nav_str}
 '''
 
 
@@ -1188,10 +1220,9 @@ def generate_toc_html_for_nav(hierarchy: list, current_dzial: str) -> str:
 
 
 def generate_index_page(hierarchy: list) -> str:
-    """Generuje stronę główną WT z TOC linkującym do działów"""
+    """Generuje stronę główną WT z TOC po lewej (jak PB)"""
     toc = []
-    toc.append('<div class="prawo-index">')
-    toc.append('<ul class="prawo-index-lista">')
+    toc.append('    <div class="toc-lista">')
 
     for dzial in hierarchy:
         if dzial['num']:
@@ -1200,27 +1231,50 @@ def generate_index_page(hierarchy: list) -> str:
                 dzial_label += f" – {dzial['tytul']}"
 
             href = f"dzial-{dzial['num']}/"
-            toc.append(f'  <li><a href="{href}">{dzial_label}</a></li>')
+            toc.append(f'      <div class="toc-rozdzial toc-simple">')
+            toc.append(f'        <a href="{href}">{dzial_label}</a>')
+            toc.append(f'      </div>')
 
-    toc.append('</ul>')
-    toc.append('</div>')
+    toc.append('    </div>')
 
     return f'''---
+hide:
+  - navigation
+search:
+  boost: 2
 title: "Warunki Techniczne 2026 – Rozporządzenie w sprawie warunków technicznych budynków"
 description: "Warunki Techniczne 2026 – pełny tekst rozporządzenia § 1-395. Przepisy ogólne, zabudowa działki, budynki, instalacje, bezpieczeństwo pożarowe, higiena, oszczędność energii."
 ---
 
 <a href="../" class="prawo-powrot">← Powrót</a>
 
-# Warunki Techniczne 2026
-
-<p class="prawo-meta">
-Rozporządzenie Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r.<br>
-w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie<br>
-<em>§ 1–395 (13 Działów)</em>
-</p>
-
+<div class="prawo-dokument">
+  <div class="prawo-toc" id="prawo-toc">
+    <h4>Spis treści</h4>
 {chr(10).join(toc)}
+  </div>
+
+  <article class="prawo-tresc">
+    <h1 class="prawo-dzial-header">Warunki Techniczne 2026</h1>
+    <p class="prawo-meta">
+    Rozporządzenie Ministra Rozwoju i Technologii z dnia 20 listopada 2026 r.<br>
+    w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie<br>
+    <strong>Dz.U. 2026 poz. 1579</strong><br>
+    <em>§ 1–395 (13 Działów)</em>
+    </p>
+
+    <div class="prawo-zrodlo">
+      <h4>Informacja o źródle i aktualności przepisów</h4>
+      <p>Treść aktu prawnego udostępniono w celach informacyjnych i edukacyjnych.</p>
+      <p><strong>Źródło:</strong> Dziennik Ustaw Rzeczypospolitej Polskiej / <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001579" target="_blank" rel="noopener">ISAP</a> / <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf" target="_blank" rel="noopener">ELI</a></p>
+      <p><strong>Link do publikacji urzędowej:</strong> <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf" target="_blank" rel="noopener">https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf</a></p>
+      <p><strong>Stan prawny:</strong> Dz.U. 2026 poz. 1579 – obowiązuje od 1 kwietnia 2027 r.</p>
+      <p><strong>Data ostatniej weryfikacji:</strong> 28.12.2026</p>
+      <p class="prawo-disclaimer-note">Publikowany tekst oraz materiały informacyjne nie zastępują oficjalnego tekstu aktu prawnego ogłoszonego w Dzienniku Ustaw. W przypadku stosowania przepisów należy zweryfikować ich aktualne brzmienie, obowiązywanie oraz przepisy przejściowe w oficjalnym publikatorze.</p>
+      <p class="prawo-disclaimer-note">Komentarz architektoniczny stanowi opracowanie informacyjne i nie jest indywidualną opinią prawną ani ekspertyzą dotyczącą konkretnej inwestycji.</p>
+    </div>
+  </article>
+</div>
 '''
 
 
@@ -1645,17 +1699,29 @@ def main():
 
     # Generuj strony działów
     print("6. Generowanie stron działów...")
+
+    # Lista działów z numerami (w kolejności)
+    dzialy_list = [d for d in hierarchy if d['num']]
+
     for dzial_num, dzial_content in dzialy.items():
-        # Znajdź tytuł działu
+        # Znajdź tytuł działu oraz poprzedni/następny
         dzial_tytul = ""
-        for d in hierarchy:
+        prev_dzial = None
+        next_dzial = None
+
+        for idx, d in enumerate(dzialy_list):
             if d['num'] == dzial_num:
                 dzial_tytul = d['tytul']
+                if idx > 0:
+                    prev_dzial = dzialy_list[idx - 1]
+                if idx < len(dzialy_list) - 1:
+                    next_dzial = dzialy_list[idx + 1]
                 break
 
         # Generuj HTML
         html_content = content_to_html_dzial(dzial_content, par_to_dzial, dzial_num)
-        md_content = generate_dzial_wrapper(html_content, dzial_num, dzial_tytul, hierarchy)
+        md_content = generate_dzial_wrapper(html_content, dzial_num, dzial_tytul, hierarchy,
+                                            prev_dzial, next_dzial)
 
         # Zapisz
         md_path = wt_dir / f"dzial-{dzial_num}.md"

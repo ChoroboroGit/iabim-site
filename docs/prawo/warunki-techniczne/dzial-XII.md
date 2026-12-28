@@ -3,7 +3,7 @@ title: "DZIAŁ XII Warunki Techniczne 2026 – Użytkowanie budynków mieszkalny
 description: "Warunki Techniczne 2026 DZIAŁ XII: Przepisy ogólne, Ogólne warunki użytkowania budynku mieszkalnego i lokalu mieszkalnego, Ogólne warunki użytkowania instalacji i urządzeń w budynku mieszkalnym i lokalu mieszkalnym i inne. Przepisy § 359-392."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -238,4 +238,17 @@ description: "Warunki Techniczne 2026 DZIAŁ XII: Przepisy ogólne, Ogólne waru
     <h3 id="par-392" class="prawo-paragraf" data-par="392"><a href="#par-392" class="ref-paragraf">§&nbsp;392</a></h3>
     <p class="prawo-paragraf-tresc">Zalecenia, o których mowa w art. 62a ust. 3 ustawy z dnia 7 lipca 1994 r. – Prawo budowlane, realizuje się zgodnie z priorytetem ich ważności, zapewniając bezpieczeństwo użytkowników budynku mieszkalnego, w tym osób ze szczególnymi potrzebami.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-XI/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział XI. Wykorzystanie energii promieniowania słonecznego</span>
+  </a>
+  <a href="../dzial-XIII/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział XIII. Przepisy przejściowe i końcowe</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

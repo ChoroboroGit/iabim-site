@@ -3,7 +3,7 @@ title: "DZIAŁ X Warunki Techniczne 2026 – Oszczędność energii i izolacyjno
 description: "Warunki Techniczne 2026 DZIAŁ X: Oszczędność energii i izolacyjność cieplna. Przepisy § 356-357."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -319,4 +319,17 @@ description: "Warunki Techniczne 2026 DZIAŁ X: Oszczędność energii i izolacy
     <p class="prawo-tekst">Af,i –  oznacza powierzchnię pomieszczeń o regulowanej temperaturze powietrza (ogrzewaną lub chłodzoną) dla części budynku o jednolitej funkcji użytkowej, określoną zgodnie z przepisami wydanymi na podstawie art. 15 ustawy z dnia 29 sierpnia 2014 r. o charakterystyce energetycznej budynków.</p>
     <p class="prawo-ustep" id="par-357-ust-4" data-ust="4">4. Wymagania określone w <a href="#par-356-ust-6" class="ref-paragraf">§&nbsp;356 ust. 6</a> uznaje się za spełnione, jeżeli okno oraz inna przegroda przeszklona i przezroczysta odpowiadają co najmniej wymaganiom, o których mowa w pkt 2.1.1 załącznika nr 7 do rozporządzenia.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-IX/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział IX. Ochrona przed hałasem i drganiami</span>
+  </a>
+  <a href="../dzial-XI/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział XI. Wykorzystanie energii promieniowania słonecznego</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

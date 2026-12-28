@@ -3,7 +3,7 @@ title: "DZIAŁ VI Warunki Techniczne 2026 – Bezpieczeństwo pożarowe"
 description: "Warunki Techniczne 2026 DZIAŁ VI: Zasady ogólne, Odporność pożarowa budynków, Strefy pożarowe i oddzielenia przeciwpożarowe i inne. Przepisy § 217-319."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -1929,4 +1929,17 @@ description: "Warunki Techniczne 2026 DZIAŁ VI: Zasady ogólne, Odporność po�
     <h3 id="par-319" class="prawo-paragraf" data-par="319"><a href="#par-319" class="ref-paragraf">§&nbsp;319</a></h3>
     <p class="prawo-paragraf-tresc">Warunków, o których mowa w <a href="#par-311-ust-2" class="ref-paragraf">§&nbsp;311 ust. 2</a>, <a href="#par-313-ust-2" class="ref-paragraf">§&nbsp;313 ust. 2</a> i 3 oraz <a href="#par-317-ust-1-pkt-1" class="ref-paragraf">§&nbsp;317 ust. 1 pkt 1</a> lit. a, pkt 2 lit. a, pkt 3 lit. a, pkt 4 lit. a i b, nie stosuje się do magazynu energii BESS, w którym energia elektryczna jest magazynowana w akumulatorach z elektrolitem wodnym lub w akumulatorach przepływowych.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-V/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział V. Bezpieczeństwo konstrukcji</span>
+  </a>
+  <a href="../dzial-VII/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział VII. Bezpieczeństwo użytkowania</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

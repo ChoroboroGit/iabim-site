@@ -3,7 +3,7 @@ title: "DZIAŁ II Warunki Techniczne 2026 – Zabudowa i zagospodarowanie dział
 description: "Warunki Techniczne 2026 DZIAŁ II: Usytuowanie budynku, Dojścia i dojazdy, Stanowiska postojowe i garaże dla samochodów i inne. Przepisy § 10-38."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -343,4 +343,17 @@ description: "Warunki Techniczne 2026 DZIAŁ II: Usytuowanie budynku, Dojścia i
     <h3 id="par-38" class="prawo-paragraf" data-par="38"><a href="#par-38" class="ref-paragraf">§&nbsp;38</a></h3>
     <p class="prawo-paragraf-tresc">Szerokość bramy ma wynosić w świetle co najmniej 2,6 m, a w przypadku zastosowania furtki jej szerokość w świetle przejścia ma wynosić co najmniej 1 m. Na drodze pożarowej szerokości te regulują przepisy odrębne dotyczące ochrony przeciwpożarowej.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-I/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział I. Przepisy ogólne</span>
+  </a>
+  <a href="../dzial-III/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział III. Budynki i pomieszczenia</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

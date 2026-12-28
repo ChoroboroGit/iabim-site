@@ -3,7 +3,7 @@ title: "DZIAŁ IX Warunki Techniczne 2026 – Ochrona przed hałasem i drganiami
 description: "Warunki Techniczne 2026 DZIAŁ IX: Ochrona przed hałasem i drganiami. Przepisy § 351-355."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -98,4 +98,17 @@ description: "Warunki Techniczne 2026 DZIAŁ IX: Ochrona przed hałasem i drgani
     <p class="prawo-ustep" id="par-355-ust-3" data-ust="3">3. Sposób posadowienia urządzeń zlokalizowanych w pomieszczeniach, o których mowa w ust. 1, oraz sposób ich połączenia z przewodami i elementami konstrukcyjnymi budynku, jak również sposób połączenia poszczególnych odcinków przewodów między sobą i z elementami konstrukcyjnymi budynku ma zapobiegać powstawaniu i rozchodzeniu się hałasów i drgań do pomieszczenia podlegającego ochronie lub do otoczenia budynku.</p>
     <p class="prawo-ustep" id="par-355-ust-4" data-ust="4">4. Ściana i strop oraz inne elementy budowlane pomieszczenia technicznego i garażu w budynku mieszkalnym wielorodzinnym, budynku mieszkalnym jednorodzinnym w zabudowie bliźniaczej lub szeregowej oraz budynku jednorodzinnym, w których wydzielono dwa lokale, lub w budynku zamieszkania zbiorowego mają mieć konstrukcję uniemożliwiającą przenikanie z tego pomieszczenia hałasu i drgań do chronionych pomieszczeń zgodnie co najmniej z wymaganiami określonymi w Polskich Normach dotyczących izolacyjności akustycznej przegród w budynkach i elementów budowlanych oraz dopuszczalnego poziomu dźwięku w pomieszczeniach.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-VIII/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział VIII. Higiena i zdrowie</span>
+  </a>
+  <a href="../dzial-X/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział X. Oszczędność energii i izolacyjność cieplna</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>

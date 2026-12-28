@@ -3,7 +3,7 @@ title: "DZIAŁ III Warunki Techniczne 2026 – Budynki i pomieszczenia"
 description: "Warunki Techniczne 2026 DZIAŁ III: Wymagania ogólne, Oświetlenie i nasłonecznienie, Wejścia do budynków i lokali mieszkalnych i inne. Przepisy § 39-109."
 ---
 
-<a href="../../" class="prawo-powrot">← Powrót</a>
+<a href="../" class="prawo-powrot">← Powrót do spisu</a>
 
 <div class="prawo-dokument">
   <div class="prawo-toc" id="prawo-toc">
@@ -660,4 +660,17 @@ description: "Warunki Techniczne 2026 DZIAŁ III: Wymagania ogólne, Oświetleni
     <h3 id="par-109" class="prawo-paragraf" data-par="109"><a href="#par-109" class="ref-paragraf">§&nbsp;109</a></h3>
     <p class="prawo-paragraf-tresc">Dopuszcza się niewyposażenie pomieszczenia przeznaczonego do chowu lub hodowli zwierząt, użytkowanego okresowo, w instalacje i urządzenia elektryczne.</p>
   </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../dzial-II/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Dział II. Zabudowa i zagospodarowanie działki budowlanej</span>
+  </a>
+  <a href="../dzial-IV/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Dział IV. Wyposażenie techniczne budynków</span>
+    <span class="nav-arrow">→</span>
+  </a>
 </div>
