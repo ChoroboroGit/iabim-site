@@ -683,7 +683,9 @@ body:has(.prawo-dokument) .prawo-meta {
   justify-content: space-between;
   gap: 1rem;
   margin-top: 3rem;
+  margin-left: 420px;
   padding-top: 2rem;
+  padding-right: 1rem;
   border-top: 1px solid var(--md-default-fg-color--lightest);
 }
 
@@ -740,11 +742,18 @@ body:has(.prawo-dokument) .prawo-meta {
   visibility: hidden;
 }
 
+@media screen and (max-width: 960px) {
+  .prawo-nav-buttons {
+    margin-left: 0;
+    padding-right: 0;
+  }
+}
+
 @media screen and (max-width: 600px) {
   .prawo-nav-buttons {
     flex-direction: column;
   }
-  
+
   .prawo-nav-btn {
     width: 100%;
     align-items: center !important;
