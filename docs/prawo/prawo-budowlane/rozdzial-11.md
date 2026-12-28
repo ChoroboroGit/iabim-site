@@ -143,6 +143,11 @@ title: "Rozdział 11 – Przepisy przejściowe i końcowe"
             <td>5,0</td>
             <td colspan="4">1,0</td>
           </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">kubatura w m3</th>
+          </tr>
           <tr>
             <td></td>
             <td></td>
@@ -233,6 +238,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>2,0</td>
             <td>2,5</td>
           </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">powierzchnia w m2</th>
+          </tr>
           <tr>
             <td></td>
             <td></td>
@@ -267,6 +277,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>2,0</td>
             <td>2,5</td>
           </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">powierzchnia w ha</th>
+          </tr>
           <tr>
             <td></td>
             <td></td>
@@ -290,6 +305,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>1,5</td>
             <td>2,0</td>
             <td>2,5</td>
+          </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">długość w km</th>
           </tr>
           <tr>
             <td></td>
@@ -315,6 +335,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>2,0</td>
             <td>2,5</td>
           </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">długość w m</th>
+          </tr>
           <tr>
             <td></td>
             <td></td>
@@ -339,6 +364,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>2,0</td>
             <td>2,5</td>
           </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">wysokość w m</th>
+          </tr>
           <tr>
             <td></td>
             <td></td>
@@ -354,6 +384,11 @@ hale sportowe i widowiskowe, kryte baseny</td>
             <td>1,5</td>
             <td>2,0</td>
             <td>2,5</td>
+          </tr>
+          <tr class="tabela-jednostka">
+            <th></th>
+            <th></th>
+            <th colspan="4">wydajność w m3/h</th>
           </tr>
           <tr>
             <td></td>

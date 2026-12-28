@@ -218,13 +218,19 @@ def get_table_with_spans(table):
                 'skip': skip
             })
 
-        # Pomiń wiersze separatorowe (puste col 0-1, col 2 zawiera "Współczynnik")
+        # Oznacz wiersze z jednostkami (puste col 0-1, col 2 zawiera "Współczynnik")
+        is_unit_header = False
         if len(row_data) >= 3:
             if row_data[0]['text'] == '' and row_data[1]['text'] == '':
                 if 'Współczynnik' in row_data[2]['text']:
-                    continue  # Pomiń ten wiersz
+                    is_unit_header = True
+                    # Wyciągnij tylko jednostkę z tekstu (np. "kubatura w m3")
+                    import re
+                    match = re.search(r'\(([^)]+)\)\s*$', row_data[2]['text'])
+                    if match:
+                        row_data[2]['text'] = match.group(1)  # np. "kubatura w m3"
 
-        rows_data.append(row_data)
+        rows_data.append({'cells': row_data, 'is_unit_header': is_unit_header})
     return rows_data
 
 
@@ -1021,8 +1027,9 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
             # Oblicz rzeczywistą liczbę kolumn (uwzględniając colspan)
             if table_data:
                 max_cols = 0
-                for row in table_data:
-                    row_cols = sum(cell.get('colspan', 1) for cell in row if not cell.get('skip'))
+                for row_obj in table_data:
+                    cells = row_obj['cells'] if isinstance(row_obj, dict) else row_obj
+                    row_cols = sum(cell.get('colspan', 1) for cell in cells if not cell.get('skip'))
                     max_cols = max(max_cols, row_cols)
 
                 if max_cols > 1:
@@ -1033,7 +1040,15 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                         md.append(f'          <col style="width: {other_width}%">')
                     md.append('        </colgroup>')
 
-            for row_idx, row in enumerate(table_data):
+            for row_idx, row_obj in enumerate(table_data):
+                # Obsługa nowej struktury {cells, is_unit_header} lub starej [cells]
+                if isinstance(row_obj, dict):
+                    row = row_obj['cells']
+                    is_unit_header = row_obj.get('is_unit_header', False)
+                else:
+                    row = row_obj
+                    is_unit_header = False
+
                 if row_idx == 0:
                     md.append('        <thead>')
                     md.append('          <tr>')
@@ -1047,6 +1062,17 @@ def generate_rozdzial_page(rozdzial_num: str, content: list, config: dict,
                     md.append('          </tr>')
                     md.append('        </thead>')
                     md.append('        <tbody>')
+                elif is_unit_header:
+                    # Wiersz z jednostką - wyróżniony jako nagłówek podsekcji
+                    md.append('          <tr class="tabela-jednostka">')
+                    for cell in row:
+                        if not cell['skip']:
+                            attrs = []
+                            if cell['colspan'] > 1:
+                                attrs.append(f'colspan="{cell["colspan"]}"')
+                            attr_str = ' ' + ' '.join(attrs) if attrs else ''
+                            md.append(f'            <th{attr_str}>{escape_html(cell["text"])}</th>')
+                    md.append('          </tr>')
                 else:
                     md.append('          <tr>')
                     for cell in row:
