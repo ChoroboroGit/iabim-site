@@ -813,8 +813,11 @@ CO DZIAŁA - Konwerter Sejm API:
 - Indeksy górne: Art. 15¹, Art. 99⁶, Rozdział 12¹, Oddział 3²
 - Zakresy artykułów: Art. 9-13
 - Litery w artykułach: Art. 8a, Art. 37ea
+- Rozdziały z literami: Rozdział 5a, 5b
+- Rozdziały uchylone: &quot;(uchylony)&quot; w tytule
 - Przypisy linkowane per rozdział
 - Metryczka z historią aktu
+- **Linkowanie wewnętrzne**: art. 67d ust. 1 pkt 2 → link do artykułu
 
 UŻYCIE KONWERTERA:
 # Z HTML (domyślnie, zalecane):
@@ -935,7 +938,9 @@ DO ZROBIENIA (opcjonalnie):
 <li><code>parsuj_numer_artykulu()</code> - rozpoznaje indeksy górne (151 → 15¹)</li>
 <li><code>formatuj_artykul_html()</code> - generuje HTML z Unicode superscripts</li>
 <li><code>zamien_oddzial_z_tytulem()</code> - normalizuje oddziały z przypisami (32 38) → 3² [38])</li>
-<li><code>zapisz_akt()</code> - zapisuje strukturę do plików MD</li>
+<li><code>zbuduj_mape_artykulow()</code> - mapuje artykuł → (slug_rozdziału, id)</li>
+<li><code>linkuj_artykuly()</code> - zamienia "art. 67d ust. 1" na link wewnętrzny</li>
+<li><code>zapisz_akt()</code> - zapisuje strukturę do plików MD (z linkowaniem)</li>
 </ul>
 <h3 id="obsuga-indeksow-gornych-w-pdf">Obsługa indeksów górnych w PDF:</h3>
 <div class="highlight"><pre><span></span><code>Problem: PDF łączy indeksy z numerem (Art. 151 zamiast Art. 15¹)
