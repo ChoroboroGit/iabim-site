@@ -15,10 +15,27 @@ import argparse
 from datetime import date
 from bs4 import BeautifulSoup, NavigableString
 from pathlib import Path
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List, Optional, Dict
 
+# PDF support
+try:
+    import pdfplumber
+    PDF_SUPPORT = True
+except ImportError:
+    PDF_SUPPORT = False
+
 API_BASE = "https://api.sejm.gov.pl/eli/acts"
+
+
+@dataclass
+class MetadaneRozszerzone:
+    """Rozszerzone metadane aktu z historią zmian."""
+    akt_pierwotny: Optional[Dict] = None  # ELI i tytuł aktu pierwotnego
+    teksty_jednolite: List[Dict] = field(default_factory=list)  # Lista t.j.
+    nowelizacje: List[Dict] = field(default_factory=list)  # Lista nowelizacji
+    nowelizacje_po_tj: List[Dict] = field(default_factory=list)  # Nowelizacje po tekście jednolitym
+    zrodlo_pdf: bool = False  # Czy źródłem jest PDF
 
 
 @dataclass
@@ -50,6 +67,7 @@ class AktPrawny:
     status: str
     rozdzialy: List[Rozdzial]
     zalaczniki: List[Dict]
+    meta_rozszerzone: Optional[MetadaneRozszerzone] = None
 
 
 def pobierz_metadane(eli: str) -> dict:
@@ -66,6 +84,441 @@ def pobierz_html(eli: str) -> str:
     response = requests.get(url)
     response.raise_for_status()
     return response.text
+
+
+def pobierz_pdf(eli: str, output_path: Path) -> Path:
+    """Pobiera PDF aktu z API."""
+    url = f"{API_BASE}/{eli}/text.pdf"
+    response = requests.get(url)
+    response.raise_for_status()
+    output_path.write_bytes(response.content)
+    return output_path
+
+
+def pobierz_metadane_rozszerzone(metadane: dict) -> MetadaneRozszerzone:
+    """Pobiera rozszerzone metadane z powiązaniami między aktami."""
+    meta = MetadaneRozszerzone()
+    refs = metadane.get('references', {})
+
+    # Sprawdź czy to tekst jednolity - znajdź akt pierwotny
+    tj_dla_aktu = refs.get('Tekst jednolity dla aktu', [])
+    if tj_dla_aktu:
+        akt_pierw_eli = tj_dla_aktu[0].get('id', '')
+        if akt_pierw_eli:
+            try:
+                akt_pierw_meta = pobierz_metadane(akt_pierw_eli)
+                meta.akt_pierwotny = {
+                    'eli': akt_pierw_eli,
+                    'tytul': akt_pierw_meta.get('title', ''),
+                    'data': akt_pierw_meta.get('announcementDate', ''),
+                    'typ': akt_pierw_meta.get('type', '')
+                }
+
+                # Pobierz listę tekstów jednolitych z aktu pierwotnego
+                refs_pierw = akt_pierw_meta.get('references', {})
+                for tj in refs_pierw.get('Inf. o tekście jednolitym', []):
+                    meta.teksty_jednolite.append(tj)
+
+                # Pobierz listę nowelizacji z aktu pierwotnego
+                for nowel in refs_pierw.get('Akty zmieniające', []):
+                    meta.nowelizacje.append(nowel)
+            except Exception as e:
+                print(f"  [WARN] Nie udało się pobrać metadanych aktu pierwotnego: {e}")
+
+    # Nowelizacje po tekście jednolitym (dla aktualnego aktu)
+    for nowel in refs.get('Nowelizacje po tekście jednolitym', []):
+        meta.nowelizacje_po_tj.append(nowel)
+
+    return meta
+
+
+def parsuj_pdf(pdf_path: Path) -> tuple:
+    """Parsuje PDF i zwraca tekst oraz słownik przypisów."""
+    if not PDF_SUPPORT:
+        raise ImportError("Brak biblioteki pdfplumber. Zainstaluj: pip install pdfplumber")
+
+    pelny_tekst = []
+    wszystkie_przypisy = {}
+
+    # Frazy charakterystyczne dla przypisów (odróżnienie od punktów artykułów)
+    frazy_przypis = [
+        'W brzmieniu', 'w brzmieniu', 'Dodany przez', 'dodany przez',
+        'Ze zmianą', 'ze zmianą', 'Uchylony', 'uchylony',
+        'ustawy z dnia', 'ustawy, o której mowa', 'odnośniku',
+        'dyrektywy', 'Niniejsza ustawa', 'rozporządzenia'
+    ]
+
+    with pdfplumber.open(pdf_path) as pdf:
+        for page in pdf.pages:
+            tekst = page.extract_text()
+            if not tekst:
+                continue
+
+            lines = tekst.split('\n')
+            tekst_strony = []
+            i = 0
+
+            while i < len(lines):
+                line = lines[i].strip()
+
+                # Sprawdź czy to przypis (numer + nawias + fraza charakterystyczna)
+                match = re.match(r'^(\d+)\)\s+(.+)', line)
+                if match:
+                    numer = match.group(1)
+                    tresc = match.group(2)
+
+                    # Czy zawiera frazę charakterystyczną dla przypisu?
+                    jest_przypisem = any(fraza in tresc for fraza in frazy_przypis)
+
+                    if jest_przypisem:
+                        # Zbierz wieloliniowy przypis
+                        pelna_tresc = tresc
+                        j = i + 1
+                        while j < len(lines):
+                            next_line = lines[j].strip()
+                            # Koniec przypisu gdy nowa linia zaczyna się od numeru) lub jest pusta
+                            if re.match(r'^\d+\)', next_line) or not next_line:
+                                break
+                            # Kontynuacja przypisu
+                            pelna_tresc += ' ' + next_line
+                            j += 1
+
+                        wszystkie_przypisy[numer] = pelna_tresc.strip()
+                        i = j
+                        continue
+
+                tekst_strony.append(line)
+                i += 1
+
+            pelny_tekst.append('\n'.join(tekst_strony))
+
+    # Połącz tekst
+    tekst_polaczony = '\n'.join(pelny_tekst)
+
+    # Napraw dzielenie wyrazów (myślniki na końcu linii)
+    # "kartogra-\nficzne" -> "kartograficzne"
+    tekst_polaczony = re.sub(r'-\s*\n\s*', '', tekst_polaczony)
+
+    return tekst_polaczony, wszystkie_przypisy
+
+
+def parsuj_numer_artykulu(raw_numer: str) -> tuple:
+    """
+    Parsuje numer artykułu z PDF, wykrywając indeksy górne i przypisy.
+
+    Przykłady:
+    - "15" -> ("15", None, None)  # zwykły artykuł
+    - "151" -> ("15", "1", None)  # Art. 15¹
+    - "1519)" -> ("15", "1", "9")  # Art. 15¹ z przypisem 9
+    - "3510" -> ("35", "10", None)  # Art. 35¹⁰
+    - "100" -> ("100", None, None)  # prawdziwy Art. 100
+
+    Zwraca: (numer_bazowy, indeks_gorny, numer_przypisu)
+    """
+    # Usuń końcowy nawias z przypisem np. "9)" -> wyciągnij "9"
+    przypis = None
+    match_przypis = re.search(r'(\d+)\)\s*$', raw_numer)
+    if match_przypis:
+        przypis = match_przypis.group(1)
+        raw_numer = raw_numer[:match_przypis.start()]
+
+    # Usuń kropkę na końcu
+    raw_numer = raw_numer.rstrip('.')
+
+    # Prawdziwe artykuły 100-129 (w prawie autorskim)
+    if raw_numer.isdigit():
+        num = int(raw_numer)
+        if 100 <= num <= 129:
+            return (raw_numer, None, przypis)
+
+    # Dla liczb 3-cyfrowych: sprawdź czy to base + indeks
+    # np. 151 -> 15 + 1, 191 -> 19 + 1
+    if raw_numer.isdigit() and len(raw_numer) == 3:
+        base = raw_numer[:2]
+        indeks = raw_numer[2]
+        # Sprawdź czy base jest sensowny (1-99)
+        if 1 <= int(base) <= 99:
+            return (base, indeks, przypis)
+
+    # Dla liczb 4-cyfrowych: base (2 cyfry) + indeks (2 cyfry)
+    # np. 3510 -> 35 + 10, 9915 -> 99 + 15
+    if raw_numer.isdigit() and len(raw_numer) == 4:
+        base = raw_numer[:2]
+        indeks = raw_numer[2:]
+        if 1 <= int(base) <= 99:
+            return (base, indeks, przypis)
+
+    # Dla liczb 5-cyfrowych: base (2 cyfry) + indeks (3 cyfry) - mało prawdopodobne
+    # lub base (3 cyfry) + indeks (2 cyfry)
+    if raw_numer.isdigit() and len(raw_numer) == 5:
+        # Sprawdź czy base 100-129 + indeks 2 cyfry
+        base = raw_numer[:3]
+        indeks = raw_numer[3:]
+        if 100 <= int(base) <= 129:
+            return (base, indeks, przypis)
+
+    # Domyślnie: zwróć jako jest
+    return (raw_numer, None, przypis)
+
+
+def formatuj_artykul_html(numer_base: str, indeks: str, przypis: str) -> tuple:
+    """
+    Formatuje artykuł do HTML z indeksem górnym i przypisem.
+
+    Zwraca: (tekst_wyswietlany, html_przypisu)
+    """
+    # Konwertuj indeks na indeks górny Unicode
+    indeksy_gorne = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+                     '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'}
+
+    tekst = f"Art. {numer_base}"
+    if indeks:
+        indeks_unicode = ''.join(indeksy_gorne.get(c, c) for c in indeks)
+        tekst += indeks_unicode
+    tekst += "."
+
+    html_przypis = ""
+    if przypis:
+        html_przypis = f'<sup class="fn-ref"><a href="#fn-{przypis}">[{przypis}]</a></sup>'
+
+    return (tekst, html_przypis)
+
+
+def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = None) -> List[Rozdzial]:
+    """Parsuje strukturę aktu (rozdziały, artykuły) z czystego tekstu PDF."""
+    rozdzialy = []
+    current_rozdzial = None
+    current_paragrafy = []
+    current_oddzialy = []
+    current_oddz = None
+
+    # Konwersja indeksów górnych na Unicode (12¹, 12², etc.)
+    indeksy_gorne = {'1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵',
+                     '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '0': '⁰'}
+
+    # Wydzielenie nagłówków oddziałów na osobne linie (mogą być sklejone z treścią poprzedniego artykułu)
+    # "stosuje się. Oddział 3 2 38)" → "stosuje się.\nOddział 3 2 38)"
+    tekst = re.sub(r'(\.\s*)Oddział\s+(\d)', r'\1\nOddział \2', tekst)
+
+    def zamien_rozdzial(match):
+        base = match.group(1)
+        indeks = match.group(2)
+        indeks_unicode = ''.join(indeksy_gorne.get(c, c) for c in indeks)
+        return f'Rozdział {base}{indeks_unicode}\n'
+
+    # Normalizacja numerów rozdziałów z indeksami (121 → 12¹, 122 → 12²)
+    # Tylko dla 3-cyfrowych numerów gdzie base to 2 cyfry (np. 121, 122, ale nie 101)
+    tekst = re.sub(r'Rozdział\s+(\d{2})([1-9])\s*\n', zamien_rozdzial, tekst)
+
+    # Normalizacja numerów oddziałów z indeksami (31 → 3¹, 61 → 6¹, 62 → 6²)
+    # Obsługuje też przypadki z przypisami: "Oddział 3 2 38)" → "Oddział 3² [38]"
+    def zamien_oddzial(match):
+        base = match.group(1)
+        indeks = match.group(2)
+        przypis = match.group(3) if match.lastindex >= 3 else None
+        indeks_unicode = ''.join(indeksy_gorne.get(c, c) for c in indeks)
+        if przypis:
+            return f'Oddział {base}{indeks_unicode} <sup><a href="#fn-{przypis}" id="ref-{przypis}">[{przypis}]</a></sup>\n'
+        return f'Oddział {base}{indeks_unicode}\n'
+
+    # Dla oddziałów z przypisami i tytułem: "Oddział 3 2 38) Tytuł" lub "Oddział 32 38) Tytuł"
+    def zamien_oddzial_z_tytulem(match):
+        base = match.group(1)
+        indeks = match.group(2)
+        przypis = match.group(3)
+        tytul = match.group(4).strip() if match.lastindex >= 4 and match.group(4) else ''
+        indeks_unicode = ''.join(indeksy_gorne.get(c, c) for c in indeks)
+        ref = f' <sup><a href="#fn-{przypis}" id="ref-{przypis}">[{przypis}]</a></sup>'
+        if tytul:
+            return f'Oddział {base}{indeks_unicode}{ref}\n{tytul}'
+        return f'Oddział {base}{indeks_unicode}{ref}'  # bez \n - regex nie konsumuje newline
+
+    # [ \t]* zamiast \s* aby nie konsumować newline
+    tekst = re.sub(r'Oddział\s+([1-9])\s*([1-9])\s*(\d+)\)[ \t]*([^\n]+)?', zamien_oddzial_z_tytulem, tekst)
+    # Dla 2-cyfrowych numerów oddziałów bez przypisu (31 → 3¹, ale nie 10, 11, 12...)
+    tekst = re.sub(r'Oddział\s+([1-9])([1-9])\s*\n', zamien_oddzial, tekst)
+
+    # Mapowanie Unicode superscripts na zwykłe cyfry (do slug)
+    indeksy_do_cyfr = {'¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5',
+                       '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0'}
+
+    # Wzorce do rozpoznawania struktury (z Unicode superscripts)
+    wzorzec_rozdzial = re.compile(r'^Rozdział\s+(\d+[¹²³⁴⁵⁶⁷⁸⁹⁰a-z]*)\s*$', re.MULTILINE)
+    # Tytuł może zaczynać się od litery lub nawiasu (uchylony)
+    wzorzec_tytul_rozdzialu = re.compile(r'^(\([^)]+\)|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż\s,\-\.]+)$')
+    # Wzorzec oddziału z opcjonalnym linkiem do przypisu
+    wzorzec_oddzial = re.compile(r'^Oddział\s+(\d+[¹²³⁴⁵⁶⁷⁸⁹⁰a-z]*)(\s*<sup>.*?</sup>)?\s*$', re.MULTILINE)
+    wzorzec_tytul_oddzialu = re.compile(r'^(\([^)]+\)|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż\s,\-\.]+)$')
+    # Rozszerzony wzorzec artykułu - łapie też numery z indeksami i przypisami
+    wzorzec_artykul = re.compile(r'^Art\.\s*(\d+(?:\d+)?\.?\d*\)?)\s*(.*)', re.MULTILINE)
+    wzorzec_ustep = re.compile(r'^(\d+[a-z]?)\.\s+(.*)')
+    wzorzec_punkt = re.compile(r'^(\d+[a-z]?)\)\s+(.*)')
+    wzorzec_litera = re.compile(r'^([a-z])\)\s+(.*)')
+    wzorzec_naglowek_du = re.compile(r'^Dziennik Ustaw\s+[–-]\s+\d+\s+[–-]\s+Poz\.\s+\d+', re.MULTILINE)
+
+    # Usuń nagłówki stron (Dziennik Ustaw – X – Poz. Y)
+    tekst = wzorzec_naglowek_du.sub('', tekst)
+
+    linie = tekst.split('\n')
+    i = 0
+
+    def tytul_do_slug(tytul: str) -> str:
+        slug = tytul.lower()
+        slug = slug.replace('oddział', 'oddzial')
+        slug = re.sub(r'[^\w\s-]', '', slug)
+        slug = re.sub(r'\s+', '-', slug.strip())
+        return slug
+
+    def zapisz_rozdzial():
+        nonlocal current_rozdzial, current_paragrafy, current_oddzialy
+        if current_rozdzial:
+            current_rozdzial.paragrafy = current_paragrafy
+            current_rozdzial.oddzialy = current_oddzialy if current_oddzialy else None
+
+            # Znajdź przypisy użyte w tym rozdziale
+            if przypisy_globalne:
+                uzyte_przypisy = {}
+                # Szukaj odnośników do przypisów w treści rozdziału
+                tresc_rozdzialu = '\n'.join(current_paragrafy)
+                for numer in przypisy_globalne.keys():
+                    # Szukaj wzorca [numer] lub fn-numer
+                    if f'[{numer}]' in tresc_rozdzialu or f'fn-{numer}' in tresc_rozdzialu:
+                        uzyte_przypisy[numer] = przypisy_globalne[numer]
+                current_rozdzial.przypisy = uzyte_przypisy if uzyte_przypisy else None
+
+            rozdzialy.append(current_rozdzial)
+            current_paragrafy = []
+            current_oddzialy = []
+
+    while i < len(linie):
+        linia = linie[i].strip()
+
+        # Nowy rozdział
+        match_rozdzial = wzorzec_rozdzial.match(linia)
+        if match_rozdzial:
+            zapisz_rozdzial()
+            numer = match_rozdzial.group(1)
+            # Następna linia to tytuł
+            tytul = ""
+            if i + 1 < len(linie):
+                nastepna = linie[i + 1].strip()
+                if wzorzec_tytul_rozdzialu.match(nastepna):
+                    tytul = nastepna
+                    i += 1
+
+            # Slug bez Unicode (12¹ -> 12-1)
+            numer_slug = numer
+            for uc, digit in indeksy_do_cyfr.items():
+                if uc in numer_slug:
+                    numer_slug = numer_slug.replace(uc, f'-{digit}')
+
+            current_rozdzial = Rozdzial(
+                numer=f"Rozdział {numer}",
+                tytul=tytul,
+                slug=f"rozdzial-{numer_slug}".lower(),
+                paragrafy=[],
+                oddzialy=None,
+                przypisy={}
+            )
+            i += 1
+            continue
+
+        # Nowy oddział
+        match_oddzial = wzorzec_oddzial.match(linia)
+        if match_oddzial and current_rozdzial:
+            numer = match_oddzial.group(1)
+            przypis_html = match_oddzial.group(2) if match_oddzial.lastindex >= 2 and match_oddzial.group(2) else ""
+            tytul = ""
+            if i + 1 < len(linie):
+                nastepna = linie[i + 1].strip()
+                if wzorzec_tytul_oddzialu.match(nastepna):
+                    tytul = nastepna
+                    i += 1
+
+            # Slug bez Unicode (3¹ -> 3-1)
+            numer_slug = numer
+            for uc, digit in indeksy_do_cyfr.items():
+                if uc in numer_slug:
+                    numer_slug = numer_slug.replace(uc, f'-{digit}')
+
+            # Pełny tytuł z numerem i linkiem przypisu
+            oddz_tytul_pelny = f"Oddział {numer}{przypis_html} {tytul}".strip()
+            oddz_slug = tytul_do_slug(f"Oddział {numer} {tytul}".strip())  # slug bez HTML
+            current_oddzialy.append(Oddzial(numer=numer, tytul=tytul, slug=oddz_slug))
+            current_paragrafy.append(f'<h3 id="{oddz_slug}" class="prawo-oddzial">{oddz_tytul_pelny}</h3>')
+            i += 1
+            continue
+
+        # Artykuł
+        match_art = wzorzec_artykul.match(linia)
+        if match_art and current_rozdzial:
+            raw_numer = match_art.group(1)
+            tresc = match_art.group(2).strip()
+
+            # Parsuj numer z indeksami i przypisami
+            numer_base, indeks, przypis = parsuj_numer_artykulu(raw_numer)
+            tekst_art, html_przypis = formatuj_artykul_html(numer_base, indeks, przypis)
+
+            # ID dla kotwicy (bez indeksów Unicode)
+            if indeks:
+                art_id = f"arti-{numer_base}-{indeks}"
+                data_art = f"{numer_base}.{indeks}"
+            else:
+                art_id = f"arti-{numer_base}"
+                data_art = numer_base
+
+            html_art = f'<p id="{art_id}" class="prawo-paragraf prawo-artykul" data-art="{data_art}"><a href="#{art_id}" class="ref-paragraf">{tekst_art}</a>{html_przypis}</p>'
+            current_paragrafy.append(html_art)
+
+            if tresc:
+                current_paragrafy.append(f'<p class="prawo-paragraf-tresc">{tresc}</p>')
+
+            i += 1
+            continue
+
+        # Ustęp
+        match_ust = wzorzec_ustep.match(linia)
+        if match_ust and current_rozdzial and current_paragrafy:
+            numer = match_ust.group(1)
+            tresc = match_ust.group(2).strip()
+            current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}. {tresc}</p>')
+            i += 1
+            continue
+
+        # Punkt
+        match_pkt = wzorzec_punkt.match(linia)
+        if match_pkt and current_rozdzial and current_paragrafy:
+            numer = match_pkt.group(1)
+            tresc = match_pkt.group(2).strip()
+            current_paragrafy.append(f'<p class="prawo-punkt" data-pkt="{numer}">{numer}) {tresc}</p>')
+            i += 1
+            continue
+
+        # Litera
+        match_lit = wzorzec_litera.match(linia)
+        if match_lit and current_rozdzial and current_paragrafy:
+            litera = match_lit.group(1)
+            tresc = match_lit.group(2).strip()
+            current_paragrafy.append(f'<p class="prawo-litera" data-lit="{litera}">{litera}) {tresc}</p>')
+            i += 1
+            continue
+
+        # Kontynuacja poprzedniej treści (linia bez specjalnego wzorca)
+        if linia and current_rozdzial and current_paragrafy:
+            # Dołącz do ostatniego paragrafu jeśli to kontynuacja
+            if not any([match_rozdzial, match_oddzial, match_art, match_ust, match_pkt, match_lit]):
+                # To jest kontynuacja poprzedniej linii
+                ostatni = current_paragrafy[-1]
+                if '</p>' in ostatni:
+                    # Dołącz tekst przed zamknięciem tagu
+                    current_paragrafy[-1] = ostatni.replace('</p>', f' {linia}</p>')
+
+        i += 1
+
+    # Zapisz ostatni rozdział
+    zapisz_rozdzial()
+
+    return rozdzialy
 
 
 def wyczysc_tekst(tekst: str) -> str:
@@ -644,6 +1097,52 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
     # Data weryfikacji
     linie.append(f'      <p><strong>Data ostatniej weryfikacji:</strong> {today}</p>')
 
+    # Rozszerzone metadane - historia aktu (jeśli dostępne)
+    if akt.meta_rozszerzone:
+        meta = akt.meta_rozszerzone
+
+        # Akt pierwotny
+        if meta.akt_pierwotny:
+            ap = meta.akt_pierwotny
+            ap_eli = ap.get('eli', '')
+            ap_parts = ap_eli.split('/')
+            if len(ap_parts) == 3:
+                ap_dziennik = f"Dz.U. {ap_parts[1]} poz. {ap_parts[2]}"
+            else:
+                ap_dziennik = ap_eli
+            linie.append(f'      <p><strong>Akt pierwotny:</strong> {ap_dziennik} – {ap.get("typ", "")} z dnia {ap.get("data", "")}</p>')
+
+        # Teksty jednolite
+        if meta.teksty_jednolite:
+            tj_lista = []
+            for tj in meta.teksty_jednolite[:5]:  # Ostatnie 5
+                tj_eli = tj.get('id', '')
+                tj_parts = tj_eli.split('/')
+                if len(tj_parts) == 3:
+                    tj_lista.append(f"Dz.U. {tj_parts[1]} poz. {tj_parts[2]}")
+            if tj_lista:
+                linie.append(f'      <p><strong>Teksty jednolite:</strong> {", ".join(tj_lista)}</p>')
+
+        # Nowelizacje (liczba)
+        if meta.nowelizacje:
+            linie.append(f'      <p><strong>Liczba nowelizacji:</strong> {len(meta.nowelizacje)}</p>')
+
+        # Nowelizacje po tekście jednolitym
+        if meta.nowelizacje_po_tj:
+            nowel_lista = []
+            for n in meta.nowelizacje_po_tj:
+                n_eli = n.get('id', '')
+                n_parts = n_eli.split('/')
+                if len(n_parts) == 3:
+                    nowel_lista.append(f"Dz.U. {n_parts[1]} poz. {n_parts[2]}")
+            if nowel_lista:
+                linie.append(f'      <p><strong>Zmiany po tekście jednolitym:</strong> {", ".join(nowel_lista)}</p>')
+                linie.append('      <p class="prawo-disclaimer-note" style="color: var(--md-accent-fg-color);"><strong>Uwaga:</strong> Ten tekst jednolity nie uwzględnia powyższych zmian. Sprawdź aktualne brzmienie przepisów.</p>')
+
+        # Źródło (PDF vs HTML)
+        if meta.zrodlo_pdf:
+            linie.append(f'      <p><strong>Źródło treści:</strong> Konwersja z dokumentu PDF</p>')
+
     # Disclaimery
     linie.append('      <p class="prawo-disclaimer-note">Publikowany tekst oraz materiały informacyjne nie zastępują oficjalnego tekstu aktu prawnego ogłoszonego w Dzienniku Ustaw. W przypadku stosowania przepisów należy zweryfikować ich aktualne brzmienie, obowiązywanie oraz przepisy przejściowe w oficjalnym publikatorze.</p>')
     linie.append('      <p class="prawo-disclaimer-note">Komentarz architektoniczny stanowi opracowanie informacyjne i nie jest indywidualną opinią prawną ani ekspertyzą dotyczącą konkretnej inwestycji.</p>')
@@ -726,12 +1225,18 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Konwerter aktów prawnych z API Sejmu do markdown'
+        description='Konwerter aktów prawnych z API Sejmu do markdown',
+        epilog='Przykłady:\n'
+               '  python konwerter_sejm_api.py DU/2022/1679 -o projekt-budowlany\n'
+               '  python konwerter_sejm_api.py DU/2025/24 -o prawo_autorskie --refresh\n',
+        formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument('eli', help='Identyfikator ELI aktu (np. DU/2022/1679)')
+    parser.add_argument('eli', help='Identyfikator ELI aktu (np. DU/2022/1679 lub DU/2025/24)')
     parser.add_argument('--output', '-o', required=True, help='Nazwa katalogu wyjściowego')
     parser.add_argument('--base-dir', '-b', default='../docs/prawo',
                         help='Bazowy katalog (domyślnie: ../docs/prawo)')
+    parser.add_argument('--refresh', '-r', action='store_true',
+                        help='Użyj PDF zamiast HTML (dla aktów bez textHTML)')
     parser.add_argument('--debug', action='store_true', help='Tryb debugowania')
 
     args = parser.parse_args()
@@ -739,16 +1244,71 @@ def main():
     print(f"Pobieranie metadanych: {args.eli}")
     metadane = pobierz_metadane(args.eli)
 
-    print(f"Pobieranie tekstu HTML...")
-    html = pobierz_html(args.eli)
+    # Sprawdź dostępność HTML
+    has_html = metadane.get('textHTML', False)
 
-    if args.debug:
-        debug_path = Path(f"debug_{args.eli.replace('/', '_')}.html")
-        debug_path.write_text(html, encoding='utf-8')
-        print(f"Debug HTML zapisany: {debug_path}")
+    # Pobierz rozszerzone metadane
+    print(f"Pobieranie powiązań między aktami...")
+    meta_rozszerzone = pobierz_metadane_rozszerzone(metadane)
 
-    print(f"Parsowanie aktu...")
-    akt = parsuj_akt(html, metadane)
+    if args.refresh or not has_html:
+        # Tryb PDF
+        if not PDF_SUPPORT:
+            print("[ERROR] Brak biblioteki pdfplumber. Zainstaluj: pip install pdfplumber")
+            return
+
+        print(f"Pobieranie tekstu PDF (brak HTML lub tryb --refresh)...")
+        pdf_path = Path(f"temp_{args.eli.replace('/', '_')}.pdf")
+        pobierz_pdf(args.eli, pdf_path)
+
+        print(f"Ekstrakcja tekstu z PDF...")
+        tekst, przypisy = parsuj_pdf(pdf_path)
+
+        if args.debug:
+            debug_path = Path(f"debug_{args.eli.replace('/', '_')}.txt")
+            debug_path.write_text(tekst, encoding='utf-8')
+            print(f"Debug tekst zapisany: {debug_path}")
+            # Zapisz też przypisy
+            if przypisy:
+                przypisy_path = Path(f"debug_{args.eli.replace('/', '_')}_przypisy.txt")
+                with open(przypisy_path, 'w', encoding='utf-8') as f:
+                    for num, tresc in sorted(przypisy.items(), key=lambda x: int(x[0])):
+                        f.write(f"[{num}] {tresc}\n\n")
+                print(f"Debug przypisy zapisany: {przypisy_path} ({len(przypisy)} przypisów)")
+
+        print(f"Parsowanie struktury z tekstu...")
+        rozdzialy = parsuj_strukture_z_tekstu(tekst, przypisy)
+
+        # Usuń tymczasowy PDF
+        if not args.debug:
+            pdf_path.unlink()
+
+        meta_rozszerzone.zrodlo_pdf = True
+
+        akt = AktPrawny(
+            eli=metadane.get('ELI', ''),
+            tytul=metadane.get('title', ''),
+            typ=metadane.get('type', ''),
+            data_ogloszenia=metadane.get('announcementDate', ''),
+            status=metadane.get('status', ''),
+            rozdzialy=rozdzialy,
+            zalaczniki=[],  # PDF nie obsługuje załączników (na razie)
+            meta_rozszerzone=meta_rozszerzone
+        )
+
+    else:
+        # Tryb HTML (standardowy)
+        print(f"Pobieranie tekstu HTML...")
+        html = pobierz_html(args.eli)
+
+        if args.debug:
+            debug_path = Path(f"debug_{args.eli.replace('/', '_')}.html")
+            debug_path.write_text(html, encoding='utf-8')
+            print(f"Debug HTML zapisany: {debug_path}")
+
+        print(f"Parsowanie aktu...")
+        akt = parsuj_akt(html, metadane)
+        akt.meta_rozszerzone = meta_rozszerzone
 
     print(f"Znaleziono {len(akt.rozdzialy)} rozdziałów, {len(akt.zalaczniki)} załączników")
 
@@ -759,6 +1319,12 @@ def main():
     print(f"\n[OK] Konwersja zakonczona!")
     print(f"  Rozdziały: {len(akt.rozdzialy)}")
     print(f"  Załączniki: {len(akt.zalaczniki)}")
+    if meta_rozszerzone.zrodlo_pdf:
+        print(f"  Źródło: PDF")
+    if meta_rozszerzone.akt_pierwotny:
+        print(f"  Akt pierwotny: {meta_rozszerzone.akt_pierwotny.get('eli', '')}")
+    if meta_rozszerzone.nowelizacje_po_tj:
+        print(f"  [!] Uwaga: {len(meta_rozszerzone.nowelizacje_po_tj)} nowelizacji po tym tekście jednolitym")
 
 
 if __name__ == '__main__':

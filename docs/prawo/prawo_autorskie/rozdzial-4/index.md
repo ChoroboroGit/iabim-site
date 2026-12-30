@@ -49,10 +49,16 @@ title: "Rozdział 4 – Czas trwania autorskich praw majątkowych"
         <a href="../rozdzial-11/">Rozdział 11 – Prawa pokrewne</a>
       </div>
       <div class="toc-rozdzial toc-simple ">
-        <a href="../rozdzial-12/">Rozdział 12 – Organizacje zbiorowego zarządzania prawami autorskimi lub prawami pokrewnymi</a>
+        <a href="../rozdzial-12/">Rozdział 12 – (uchylony)</a>
       </div>
       <div class="toc-rozdzial toc-simple ">
-        <a href="../rozdzial-13/">Rozdział 13 – Fundusz promocji twórczości</a>
+        <a href="../rozdzial-12-1/">Rozdział 12¹ – (uchylony)</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-12-2/">Rozdział 12² – (uchylony)</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-13/">Rozdział 13 – (uchylony)</a>
       </div>
       <div class="toc-rozdzial toc-simple ">
         <a href="../rozdzial-14/">Rozdział 14 – Odpowiedzialność karna</a>
@@ -64,21 +70,21 @@ title: "Rozdział 4 – Czas trwania autorskich praw majątkowych"
   </div>
 
   <article class="prawo-tresc">
-    <p id="arti-arti_36" class="prawo-paragraf prawo-artykul" data-art="arti_36"><a href="#arti-arti_36" class="ref-paragraf">Art. 36.</a></p>
-<p class="prawo-paragraf-tresc">Z zastrzeżeniem wyjątków przewidzianych w ustawie, autorskie prawa majątkowe gasną z upływem lat pięćdziesięciu:</p>
-<p class="prawo-punkt" id="pint-pint_1" data-pkt="pint_1">1) od śmierci twórcy, a do utworów współautorskich - od śmierci współtwórcy, który przeżył pozostałych,</p>
-<p class="prawo-punkt" id="pint-pint_2" data-pkt="pint_2">2) jeżeli twórca nie jest znany - od pierwszej publikacji, a gdy utwór nie został opublikowany - od jego ustalenia, chyba że przed upływem tego terminu nazwisko twórcy zostało za jego zgodą ujawnione,</p>
-<p class="prawo-punkt" id="pint-pint_3" data-pkt="pint_3">3) od pierwszej publikacji, jeżeli z mocy ustawy autorskie prawa majątkowe przysługują innej osobie niż twórca, a gdy utwór nie został opublikowany - od jego ustalenia.</p>
-    <p id="arti-arti_37" class="prawo-paragraf prawo-artykul" data-art="arti_37"><a href="#arti-arti_37" class="ref-paragraf">Art. 37.</a></p>
-<p class="prawo-paragraf-tresc">Jeżeli bieg terminu wygaśnięcia autorskich praw majątkowych rozpoczyna się od publikacji utworu, a utwór opublikowano w częściach, bieg terminu liczy się od publikacji ostatniej części. Jeżeli jednak poszczególne części mają samodzielne znaczenie, bieg terminu rozpoczyna się dla każdej z nich osobno.</p>
-    <p id="arti-arti_38" class="prawo-paragraf prawo-artykul" data-art="arti_38"><a href="#arti-arti_38" class="ref-paragraf">Art. 38.</a></p>
-<p class="prawo-paragraf-tresc">Czas trwania autorskich praw majątkowych do utworu opublikowanego po raz pierwszy w ciągu ostatnich dziesięciu lat trwania jego ochrony ulega przedłużeniu o dziesięć lat.</p>
-    <p id="arti-arti_39" class="prawo-paragraf prawo-artykul" data-art="arti_39"><a href="#arti-arti_39" class="ref-paragraf">Art. 39.</a></p>
-<p class="prawo-paragraf-tresc">Czas trwania autorskich praw majątkowych liczy się w latach pełnych następujących po roku, w którym nastąpiło zdarzenie, od którego zaczyna się bieg terminów określonych w art. 36-38.</p>
-    <p id="arti-arti_40" class="prawo-paragraf prawo-artykul" data-art="arti_40"><a href="#arti-arti_40" class="ref-paragraf">Art. 40.</a></p>
-<p class="prawo-ustep" id="pass-pass_1" data-ust="pass_1">1. Producenci lub wydawcy egzemplarzy utworów literackich, muzycznych, plastycznych, fotograficznych i kartograficznych, których czas ochrony autorskich praw majątkowych upłynął, są obowiązani do przekazywania, na rzecz Funduszu, o którym mowa w art. 111, od 5% do 8% wpływów brutto ze sprzedaży egzemplarzy tych utworów. Dotyczy to wydań publikowanych na terytorium Rzeczypospolitej Polskiej.</p>
-<p class="prawo-ustep" id="pass-pass_2" data-ust="pass_2">2. Przepis ust. 1 stosuje się odpowiednio do egzemplarzy chronionych opracowań utworów, których czas ochrony autorskich praw majątkowych upłynął.</p>
-<p class="prawo-ustep" id="pass-pass_3" data-ust="pass_3">3. Minister Kultury i Sztuki określa, w drodze rozporządzenia, wysokość procentu, o którym mowa w ust. 1.</p>
+    <p id="arti-36" class="prawo-paragraf prawo-artykul" data-art="36"><a href="#arti-36" class="ref-paragraf">Art. 36.</a></p>
+    <p class="prawo-paragraf-tresc">Z zastrzeżeniem wyjątków przewidzianych w ustawie, autorskie prawa majątkowe gasną z upływem lat siedemdziesięciu:</p>
+    <p class="prawo-punkt" data-pkt="1">1) od śmierci twórcy, a do utworów współautorskich – od śmierci współtwórcy, który przeżył pozostałych;</p>
+    <p class="prawo-punkt" data-pkt="2">2) w odniesieniu do utworu, którego twórca nie jest znany – od daty pierwszego rozpowszechnienia, chyba że pseudonim nie pozostawia wątpliwości co do tożsamości autora lub jeżeli autor ujawnił swoją tożsamość;</p>
+    <p class="prawo-punkt" data-pkt="3">3) w odniesieniu do utworu, do którego autorskie prawa majątkowe przysługują z mocy ustawy innej osobie niż twórca – od daty rozpowszechnienia utworu, a gdy utwór nie został rozpowszechniony – od daty jego ustalenia;</p>
+    <p class="prawo-punkt" data-pkt="4">4) w odniesieniu do utworu audiowizualnego – od śmierci najpóźniej zmarłej z wymienionych osób: głównego reżysera, autora scenariusza, autora dialogów, kompozytora muzyki skomponowanej do utworu audiowizualnego;</p>
+    <p class="prawo-punkt" data-pkt="5">5) w odniesieniu do utworu słowno-muzycznego, jeżeli utwór słowny i utwór muzyczny zostały stworzone specjalnie dla danego utworu słowno-muzycznego – od śmierci później zmarłej z wymienionych osób: autora utworu słownego albo kompozytora utworu muzycznego.</p>
+    <p id="arti-37" class="prawo-paragraf prawo-artykul" data-art="37"><a href="#arti-37" class="ref-paragraf">Art. 37.</a></p>
+    <p class="prawo-paragraf-tresc">Jeżeli bieg terminu wygaśnięcia autorskich praw majątkowych rozpoczyna się od rozpowszechnienia utworu, a utwór rozpowszechniono w częściach, odcinkach, fragmentach lub wkładkach, bieg terminu liczy się oddzielnie od daty rozpowszechnienia każdej z wymienionych części.</p>
+    <p id="arti-38" class="prawo-paragraf prawo-artykul" data-art="38"><a href="#arti-38" class="ref-paragraf">Art. 38.</a></p>
+    <p class="prawo-paragraf-tresc">(uchylony)</p>
+    <p id="arti-39" class="prawo-paragraf prawo-artykul" data-art="39"><a href="#arti-39" class="ref-paragraf">Art. 39.</a></p>
+    <p class="prawo-paragraf-tresc">Czas trwania autorskich praw majątkowych liczy się w latach pełnych następujących po roku, w którym nastąpiło zdarzenie, od którego zaczyna się bieg terminów określonych w art. 36 i art. 37.</p>
+    <p id="arti-40" class="prawo-paragraf prawo-artykul" data-art="40"><a href="#arti-40" class="ref-paragraf">Art. 40.</a></p>
+    <p class="prawo-paragraf-tresc">(uchylony)</p>
   </article>
 </div>
 
