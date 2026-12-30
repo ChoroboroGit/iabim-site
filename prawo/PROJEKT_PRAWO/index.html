@@ -356,9 +356,9 @@
 
 
 <h1 id="projekt-sekcja-prawo">Projekt: Sekcja PRAWO</h1>
-<h2 id="status-etap-6-zakonczony">STATUS: ETAP 6 ZAKOŃCZONY ✓</h2>
-<p><strong>Data:</strong> 2026-12-27
-<strong>Ostatni etap:</strong> Prawo budowlane - pełna konwersja (16 rozdziałów, 232 artykuły)</p>
+<h2 id="status-etap-8-zakonczony">STATUS: ETAP 8 ZAKOŃCZONY ✓</h2>
+<p><strong>Data:</strong> 2026-12-30
+<strong>Ostatni etap:</strong> Konwerter PDF/Sejm API + Prawo autorskie (17 rozdziałów)</p>
 <hr />
 <h2 id="wykonane-prace-etap-1-3">Wykonane prace (Etap 1-3)</h2>
 <h3 id="pliki-utworzone">Pliki utworzone:</h3>
@@ -524,6 +524,93 @@
 </tr>
 </tbody>
 </table>
+<h4 id="prawo-autorskie-etap-8">Prawo autorskie (Etap 8):</h4>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Opis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/index.md</code></td>
+<td>Spis treści PA</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-1/</code></td>
+<td>Rozdział 1 – Przedmiot prawa autorskiego</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-2/</code></td>
+<td>Rozdział 2 – Podmiot prawa autorskiego</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-3/</code></td>
+<td>Rozdział 3 – Treść prawa autorskiego</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-4/</code></td>
+<td>Rozdział 4 – Czas trwania autorskich praw majątkowych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-5/</code></td>
+<td>Rozdział 5 – Przejście autorskich praw majątkowych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-6/</code></td>
+<td>Rozdział 6 – Przepisy szczególne dot. utworów audiowizualnych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-7/</code></td>
+<td>Rozdział 7 – Przepisy szczególne dot. programów komputerowych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-8/</code></td>
+<td>Rozdział 8 – Ochrona autorskich praw osobistych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-9/</code></td>
+<td>Rozdział 9 – Ochrona autorskich praw majątkowych</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-10/</code></td>
+<td>Rozdział 10 – Ochrona wizerunku i tajemnicy źródeł</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-11/</code></td>
+<td>Rozdział 11 – Prawa pokrewne</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-12/</code></td>
+<td>Rozdział 12 – (uchylony)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-12-1/</code></td>
+<td>Rozdział 12¹ – (uchylony)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-12-2/</code></td>
+<td>Rozdział 12² – (uchylony)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-13/</code></td>
+<td>Rozdział 13 – (uchylony)</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-14/</code></td>
+<td>Rozdział 14 – Odpowiedzialność karna</td>
+</tr>
+<tr>
+<td><code>docs/prawo/prawo_autorskie/rozdzial-15/</code></td>
+<td>Rozdział 15 – Przepisy przejściowe i końcowe</td>
+</tr>
+<tr>
+<td><code>prawo_input/konwerter_sejm_api.py</code></td>
+<td>Skrypt konwersji PDF/HTML z API Sejmu</td>
+</tr>
+</tbody>
+</table>
 <h4 id="wspolne">Wspólne:</h4>
 <table>
 <thead>
@@ -613,11 +700,27 @@
 <li>[x] Format artykułu: nagłówek "Art. X." + treść poniżej</li>
 <li>[x] Konfiguracja YAML (uniwersalny system)</li>
 </ul>
-<h3 id="etap-7-kolejne-akty-prawne-do-zrobienia">Etap 7: Kolejne akty prawne (DO ZROBIENIA)</h3>
+<h3 id="etap-8-konwerter-pdfsejm-api-zakonczony-2026-12-30">~~Etap 8: Konwerter PDF/Sejm API~~ ✓ ZAKOŃCZONY (2026-12-30)</h3>
+<ul>
+<li>[x] Konwerter <code>konwerter_sejm_api.py</code> z obsługą PDF i HTML z API Sejmu</li>
+<li>[x] Pobieranie metadanych aktu (ELI, powiązania, nowelizacje)</li>
+<li>[x] Ekstrakcja tekstu z PDF (pdfplumber)</li>
+<li>[x] Parsowanie struktury: Rozdział → Oddział → Art. → ustępy/punkty</li>
+<li>[x] Obsługa indeksów górnych w artykułach (Art. 15¹, Art. 99⁶)</li>
+<li>[x] Obsługa indeksów górnych w rozdziałach (Rozdział 12¹, 12²)</li>
+<li>[x] Obsługa indeksów górnych w oddziałach (Oddział 3¹, 3²)</li>
+<li>[x] Obsługa przypisów w oddziałach (Oddział 3² [38])</li>
+<li>[x] Wyciąganie i linkowanie przypisów (per rozdział)</li>
+<li>[x] Rozszerzona metryczka (akt pierwotny, teksty jednolite, nowelizacje)</li>
+<li>[x] Naprawianie dzielenia wyrazów z PDF</li>
+<li>[x] Test: Prawo autorskie DU/2025/24 (17 rozdziałów)</li>
+</ul>
+<h3 id="etap-9-kolejne-akty-prawne-do-zrobienia">Etap 9: Kolejne akty prawne (DO ZROBIENIA)</h3>
 <ul>
 <li>[ ] Rozporządzenie w sprawie ochrony ppoż</li>
 <li>[ ] Rozporządzenie w sprawie BHP</li>
 <li>[ ] Inne rozporządzenia wykonawcze</li>
+<li>[ ] Test konwertera na innych aktach z API Sejmu</li>
 </ul>
 <hr />
 <h2 id="kwestie-do-decyzji-nastepna-sesja">Kwestie do decyzji (następna sesja)</h2>
@@ -679,16 +782,30 @@
 </ul>
 <hr />
 <h2 id="markery-wznowienia-pracy">Markery wznowienia pracy</h2>
-<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 6 - Prawo budowlane
+<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 8 - Konwerter PDF/Sejm API + Prawo autorskie
 STATUS: ZAKOŃCZONY ✓
-DATA: 2026-12-27
-NASTĘPNY KROK: Etap 4 (Wyszukiwarka) lub Etap 7 (Kolejne akty prawne)
+DATA: 2026-12-30
+NASTĘPNY KROK: Etap 9 (Kolejne akty prawne) lub Etap 4 (Wyszukiwarka)
 
 PLIKI DO EDYCJI:
+- prawo_input/konwerter_sejm_api.py (konwerter PDF/HTML z API Sejmu)
 - prawo_input/konwerter_wt.py (konwerter WT)
 - prawo_input/konwerter_pb.py (konwerter PB)
 - prawo_input/config/*.yaml (konfiguracje)
 - docs/prawo/prawo.css (style)
+
+CO DZIAŁA - Konwerter Sejm API:
+- Pobieranie aktów z API Sejmu (HTML lub PDF)
+- Automatyczne metadane: ELI, powiązania, nowelizacje
+- Indeksy górne w artykułach: Art. 15¹, Art. 99⁶, Art. 35¹⁰
+- Indeksy górne w rozdziałach: Rozdział 12¹, 12²
+- Indeksy górne w oddziałach: Oddział 3¹, 3² z przypisami
+- Przypisy linkowane per rozdział
+- Metryczka z historią: akt pierwotny, teksty jednolite, nowelizacje
+- Naprawa dzielenia wyrazów z PDF
+
+UŻYCIE KONWERTERA:
+python prawo_input/konwerter_sejm_api.py DU/2025/24 -o prawo_autorskie --base-dir docs/prawo --refresh
 
 CO DZIAŁA - Warunki Techniczne:
 - 13 podstron (1 na dział) + strona główna
@@ -706,11 +823,17 @@ CO DZIAŁA - Prawo budowlane:
 - Linkowanie artykułów między rozdziałami
 - Format: &quot;Art. X.&quot; jako nagłówek + treść poniżej
 
+CO DZIAŁA - Prawo autorskie:
+- 17 rozdziałów (w tym 12¹, 12²) z API Sejmu
+- Oddziały z indeksami i przypisami (Oddział 3², [38])
+- Artykuły z indeksami (Art. 99¹-99¹¹)
+- Metryczka z historią aktu
+
 DO ZROBIENIA (opcjonalnie):
 - Scroll spy (podświetlanie aktywnego §/Art.)
 - Własna wyszukiwarka
 - Schema.org
-- Kolejne akty prawne
+- Kolejne akty prawne z API Sejmu
 </code></pre></div>
 <hr />
 <h2 id="notatki-techniczne">Notatki techniczne</h2>
@@ -784,6 +907,29 @@ DO ZROBIENIA (opcjonalnie):
 <li><code>generate_rozdzial_page()</code> - generuje stronę rozdziału z TOC</li>
 <li><code>generate_index_page()</code> - generuje stronę główną PB</li>
 </ul>
+<h3 id="funkcje-konwertera-sejm-api-konwerter_sejm_apipy">Funkcje konwertera Sejm API (konwerter_sejm_api.py):</h3>
+<ul>
+<li><code>pobierz_metadane()</code> - pobiera metadane aktu z API Sejmu (ELI)</li>
+<li><code>pobierz_powiazania()</code> - pobiera relacje między aktami (nowelizacje, teksty jednolite)</li>
+<li><code>parsuj_pdf()</code> - ekstrakcja tekstu z PDF + wyciąganie przypisów</li>
+<li><code>parsuj_strukture_z_tekstu()</code> - parsuje Rozdział → Oddział → Art.</li>
+<li><code>parsuj_numer_artykulu()</code> - rozpoznaje indeksy górne (151 → 15¹)</li>
+<li><code>formatuj_artykul_html()</code> - generuje HTML z Unicode superscripts</li>
+<li><code>zamien_oddzial_z_tytulem()</code> - normalizuje oddziały z przypisami (32 38) → 3² [38])</li>
+<li><code>zapisz_akt()</code> - zapisuje strukturę do plików MD</li>
+</ul>
+<h3 id="obsuga-indeksow-gornych-w-pdf">Obsługa indeksów górnych w PDF:</h3>
+<div class="highlight"><pre><span></span><code>Problem: PDF łączy indeksy z numerem (Art. 151 zamiast Art. 15¹)
+Rozwiązanie: Regex + mapowanie na Unicode superscripts
+
+Artykuły 100-129: prawdziwe numery (nie dzielone)
+Artykuły 2-cyfrowe: 151 → 15¹, 996 → 99⁶
+Rozdziały 3-cyfrowe: 121 → 12¹, 122 → 12²
+Oddziały 2-cyfrowe: 31 → 3¹, 32 → 3²
+Oddziały z przypisem: 32 38) → 3² [38]
+
+Unicode superscripts: ⁰¹²³⁴⁵⁶⁷⁸⁹
+</code></pre></div>
 
 
 
