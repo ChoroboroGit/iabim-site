@@ -358,7 +358,13 @@
 <h1 id="projekt-sekcja-prawo">Projekt: Sekcja PRAWO</h1>
 <h2 id="status-etap-8-zakonczony">STATUS: ETAP 8 ZAKOŃCZONY ✓</h2>
 <p><strong>Data:</strong> 2026-12-30
-<strong>Ostatni etap:</strong> Konwerter PDF/Sejm API + Prawo autorskie (17 rozdziałów)</p>
+<strong>Ostatni etap:</strong> Konwerter PDF/Sejm API + poprawki Art. zakresów i liter</p>
+<h3 id="zasada-uzycia-konwertera">Zasada użycia konwertera:</h3>
+<ul>
+<li><strong>Jest HTML</strong> → używaj HTML (domyślnie, lepsze formatowanie)</li>
+<li><strong>Brak HTML</strong> → używaj PDF (automatyczny fallback)</li>
+<li><strong><code>--refresh</code></strong> → wymusza PDF (tylko do testów)</li>
+</ul>
 <hr />
 <h2 id="wykonane-prace-etap-1-3">Wykonane prace (Etap 1-3)</h2>
 <h3 id="pliki-utworzone">Pliki utworzone:</h3>
@@ -713,7 +719,13 @@
 <li>[x] Wyciąganie i linkowanie przypisów (per rozdział)</li>
 <li>[x] Rozszerzona metryczka (akt pierwotny, teksty jednolite, nowelizacje)</li>
 <li>[x] Naprawianie dzielenia wyrazów z PDF</li>
+<li>[x] Obsługa zakresów artykułów (Art. 9-13)</li>
+<li>[x] Obsługa wielu liter w artykułach (Art. 37ea, Art. 37eb)</li>
+<li>[x] Obsługa rozdziałów z literami (Rozdział 5a, 5b)</li>
+<li>[x] Obsługa rozdziałów uchylonych - "(uchylony)" w tytule</li>
+<li>[x] <strong>Linkowanie wewnętrzne do artykułów</strong> (art. 67d ust. 1 pkt 2 → link)</li>
 <li>[x] Test: Prawo autorskie DU/2025/24 (17 rozdziałów)</li>
+<li>[x] Test: Ustawa o planowaniu DU/2024/1130 (12 rozdziałów)</li>
 </ul>
 <h3 id="etap-9-kolejne-akty-prawne-do-zrobienia">Etap 9: Kolejne akty prawne (DO ZROBIENIA)</h3>
 <ul>
@@ -782,30 +794,37 @@
 </ul>
 <hr />
 <h2 id="markery-wznowienia-pracy">Markery wznowienia pracy</h2>
-<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 8 - Konwerter PDF/Sejm API + Prawo autorskie
+<div class="highlight"><pre><span></span><code>OSTATNI ETAP: Etap 8 - Konwerter PDF/Sejm API
 STATUS: ZAKOŃCZONY ✓
 DATA: 2026-12-30
 NASTĘPNY KROK: Etap 9 (Kolejne akty prawne) lub Etap 4 (Wyszukiwarka)
 
 PLIKI DO EDYCJI:
 - prawo_input/konwerter_sejm_api.py (konwerter PDF/HTML z API Sejmu)
+- prawo_input/dodaj_akt.py (interaktywne wyszukiwanie i dodawanie aktów)
 - prawo_input/konwerter_wt.py (konwerter WT)
 - prawo_input/konwerter_pb.py (konwerter PB)
-- prawo_input/config/*.yaml (konfiguracje)
 - docs/prawo/prawo.css (style)
 
 CO DZIAŁA - Konwerter Sejm API:
-- Pobieranie aktów z API Sejmu (HTML lub PDF)
-- Automatyczne metadane: ELI, powiązania, nowelizacje
-- Indeksy górne w artykułach: Art. 15¹, Art. 99⁶, Art. 35¹⁰
-- Indeksy górne w rozdziałach: Rozdział 12¹, 12²
-- Indeksy górne w oddziałach: Oddział 3¹, 3² z przypisami
+- Automatyczny wybór: HTML (lepsze) lub PDF (fallback)
+- Pobieranie aktów z API Sejmu po ELI
+- Metadane: ELI, powiązania, nowelizacje
+- Indeksy górne: Art. 15¹, Art. 99⁶, Rozdział 12¹, Oddział 3²
+- Zakresy artykułów: Art. 9-13
+- Litery w artykułach: Art. 8a, Art. 37ea
 - Przypisy linkowane per rozdział
-- Metryczka z historią: akt pierwotny, teksty jednolite, nowelizacje
-- Naprawa dzielenia wyrazów z PDF
+- Metryczka z historią aktu
 
 UŻYCIE KONWERTERA:
-python prawo_input/konwerter_sejm_api.py DU/2025/24 -o prawo_autorskie --base-dir docs/prawo --refresh
+# Z HTML (domyślnie, zalecane):
+python prawo_input/konwerter_sejm_api.py DU/2024/1130 -o nazwa_folderu --base-dir docs/prawo
+
+# Z PDF (tylko gdy brak HTML):
+python prawo_input/konwerter_sejm_api.py DU/2024/1130 -o nazwa_folderu --base-dir docs/prawo --refresh
+
+# Interaktywne wyszukiwanie:
+python prawo_input/dodaj_akt.py
 
 CO DZIAŁA - Warunki Techniczne:
 - 13 podstron (1 na dział) + strona główna
