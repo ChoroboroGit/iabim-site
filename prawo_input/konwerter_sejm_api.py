@@ -28,6 +28,128 @@ except ImportError:
 API_BASE = "https://api.sejm.gov.pl/eli/acts"
 
 
+def ekstrakcja_krotki_tytul(tytul: str, typ: str = "") -> str:
+    """
+    Ekstrahuje krótki, komunikatywny tytuł z pełnego tytułu aktu prawnego.
+
+    Przykłady:
+    - "Ustawa z dnia 7 lipca 1994 r. - Prawo budowlane" → "Prawo budowlane"
+    - "Ustawa o prawie autorskim i prawach pokrewnych" → "Prawo autorskie i prawa pokrewne"
+    - "Rozporządzenie w sprawie warunków technicznych..." → "Warunki techniczne..."
+    - "Obwieszczenie w sprawie ogłoszenia jednolitego tekstu rozporządzenia
+       w sprawie ogólnych przepisów BHP" → "Ogólne przepisy bezpieczeństwa i higieny pracy"
+    """
+    # Słownik znanych transformacji (dopełniacz → mianownik/forma komunikatywna)
+    ZNANE_TYULY = {
+        'prawie autorskim': 'Prawo autorskie i prawa pokrewne',
+        'planowaniu i zagospodarowaniu przestrzennym': 'Planowanie i zagospodarowanie przestrzenne',
+        'warunków technicznych, jakim powinny odpowiadać budynki': 'Warunki techniczne budynków',
+        'ogólnych przepisów bezpieczeństwa i higieny pracy': 'Ogólne przepisy BHP',
+        'szczegółowego zakresu i formy projektu budowlanego': 'Zakres i forma projektu budowlanego',
+        'ochronie praw lokatorów': 'Ochrona praw lokatorów',
+        'gospodarce nieruchomościami': 'Gospodarka nieruchomościami',
+        'własności lokali': 'Własność lokali',
+        'księgach wieczystych i hipotece': 'Księgi wieczyste i hipoteka',
+        'ochronie zabytków': 'Ochrona zabytków',
+        'drogach publicznych': 'Drogi publiczne',
+        'udostępnianiu informacji o środowisku': 'Udostępnianie informacji o środowisku',
+        'ochronie przyrody': 'Ochrona przyrody',
+        'ochronie środowiska': 'Ochrona środowiska',
+        'prawie ochrony środowiska': 'Prawo ochrony środowiska',
+        'prawie wodnym': 'Prawo wodne',
+        'prawie energetycznym': 'Prawo energetyczne',
+        'prawie geodezyjnym i kartograficznym': 'Prawo geodezyjne i kartograficzne',
+        'odpadach': 'Odpady',
+        'charakterystyce energetycznej budynków': 'Charakterystyka energetyczna budynków',
+        'odnawialnych źródłach energii': 'Odnawialne źródła energii',
+        'efektywności energetycznej': 'Efektywność energetyczna',
+        'wyrobach budowlanych': 'Wyroby budowlane',
+    }
+
+    if not tytul:
+        return "Bez tytułu"
+
+    tytul_roboczy = tytul.strip()
+
+    # 1. Usuń prefiks daty "z dnia X r." lub "z dnia X roku"
+    tytul_roboczy = re.sub(r'z dnia \d{1,2} \w+ \d{4} r\.?\s*', '', tytul_roboczy)
+
+    # 2. Szukaj nazwy własnej po myślniku (np. "- Prawo budowlane", "– Kodeks cywilny")
+    match = re.search(r'[-–]\s*(.+?)(?:\d\)|$)', tytul_roboczy)
+    if match:
+        nazwa = match.group(1).strip()
+        if len(nazwa) > 5 and len(nazwa) < 100:
+            return nazwa.rstrip('.')
+
+    # 3. Dla obwieszczeń o tekście jednolitym - szukaj ustawy/rozporządzenia wewnątrz
+    if 'jednolitego tekstu' in tytul_roboczy.lower():
+        # Szukaj "ustawy o {czym}" lub "ustawy - {nazwa}"
+        match = re.search(r'ustawy\s+[-–]\s*(.+?)(?:\d\)|$)', tytul_roboczy, re.IGNORECASE)
+        if match:
+            return match.group(1).strip().rstrip('.')
+
+        match = re.search(r'ustawy\s+o\s+(.+?)(?:\d\)|$)', tytul_roboczy, re.IGNORECASE)
+        if match:
+            temat = match.group(1).strip()
+            temat = re.sub(r'\s*\(Dz\.?\s*U\..*$', '', temat)
+            # Transformacje znanych tytułów
+            if 'prawie autorskim' in temat.lower():
+                return "Prawo autorskie i prawa pokrewne"
+            if 'planowaniu i zagospodarowaniu' in temat.lower():
+                return "Planowanie i zagospodarowanie przestrzenne"
+            return temat.capitalize().rstrip('.')
+
+        # Szukaj "rozporządzenia w sprawie {czego}"
+        match = re.search(r'rozporządzenia.*?w sprawie\s+(.+?)(?:\d\)|$)', tytul_roboczy, re.IGNORECASE)
+        if match:
+            temat = match.group(1).strip()
+            temat = re.sub(r'\s*\(Dz\.?\s*U\..*$', '', temat)
+            # Sprawdź znane transformacje
+            temat_lower = temat.lower()
+            for klucz, wartosc in ZNANE_TYULY.items():
+                if klucz in temat_lower:
+                    return wartosc
+            return temat.capitalize().rstrip('.')
+
+    # 4. "o {czym}" → wyciągnij i przekształć
+    match = re.match(r'^(?:Ustawa\s+)?o\s+(.+)', tytul_roboczy, re.IGNORECASE)
+    if match:
+        temat = match.group(1).strip()
+        temat = re.sub(r'\s*\(Dz\.?\s*U\..*$', '', temat)
+        temat = re.sub(r'\d\)$', '', temat).strip()
+        if 'prawie autorskim' in temat.lower():
+            return "Prawo autorskie i prawa pokrewne"
+        if 'planowaniu i zagospodarowaniu' in temat.lower():
+            return "Planowanie i zagospodarowanie przestrzenne"
+        return temat.capitalize().rstrip('.')
+
+    # 5. "w sprawie {czego}" → wyciągnij
+    match = re.search(r'w sprawie\s+(.+?)(?:\d\)|$)', tytul_roboczy, re.IGNORECASE)
+    if match:
+        temat = match.group(1).strip()
+        temat = re.sub(r'\s*\(Dz\.?\s*U\..*$', '', temat)
+        # Pomiń "ogłoszenia jednolitego tekstu"
+        if 'ogłoszenia jednolitego' not in temat.lower():
+            # Sprawdź czy mamy znaną transformację
+            temat_lower = temat.lower()
+            for klucz, wartosc in ZNANE_TYULY.items():
+                if klucz in temat_lower:
+                    return wartosc
+            return temat.capitalize().rstrip('.')
+
+    # 6. Fallback - pierwsze 60 znaków
+    return tytul_roboczy[:60].rstrip('.') + ('...' if len(tytul_roboczy) > 60 else '')
+
+
+def _zastosuj_znane_transformacje(temat: str, znane: dict) -> str:
+    """Pomocnicza funkcja do stosowania znanych transformacji tytułów."""
+    temat_lower = temat.lower()
+    for klucz, wartosc in znane.items():
+        if klucz in temat_lower:
+            return wartosc
+    return None
+
+
 @dataclass
 class MetadaneRozszerzone:
     """Rozszerzone metadane aktu z historią zmian."""
@@ -58,6 +180,18 @@ class Rozdzial:
 
 
 @dataclass
+class Dzial:
+    """Reprezentuje dział (branch/division) aktu prawnego."""
+    numer: str           # "III", "IV"
+    tytul: str           # "Pomieszczenia pracy"
+    slug: str            # "dzial-iii"
+    rozdzialy: List[Rozdzial] = None   # Rozdziały wewnątrz (jeśli są)
+    paragrafy: List[str] = None        # Paragrafy bezpośrednie (jeśli brak rozdziałów)
+    oddzialy: List[Oddzial] = None     # Oddziały (jeśli są)
+    przypisy: Dict[str, str] = None
+
+
+@dataclass
 class AktPrawny:
     """Metadane aktu prawnego."""
     eli: str
@@ -67,6 +201,9 @@ class AktPrawny:
     status: str
     rozdzialy: List[Rozdzial]
     zalaczniki: List[Dict]
+    dzialy: List[Dzial] = None  # Główna struktura dla aktów z działami
+    paragrafy_bezposrednie: List[str] = None  # Dla aktów bez rozdziałów (np. krótkie rozporządzenia)
+    przypisy: Dict[str, str] = None  # Przypisy dla aktów z bezpośrednimi paragrafami
     meta_rozszerzone: Optional[MetadaneRozszerzone] = None
 
 
@@ -349,8 +486,8 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
     # Wzorzec oddziału z opcjonalnym linkiem do przypisu
     wzorzec_oddzial = re.compile(r'^Oddział\s+(\d+[¹²³⁴⁵⁶⁷⁸⁹⁰a-z]*)(\s*<sup>.*?</sup>)?\s*$', re.MULTILINE)
     wzorzec_tytul_oddzialu = re.compile(r'^(\([^)]+\)|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż\s,\-\.]+)$')
-    # Rozszerzony wzorzec artykułu - łapie też numery z indeksami i przypisami
-    wzorzec_artykul = re.compile(r'^Art\.\s*(\d+(?:\d+)?\.?\d*\)?)\s*(.*)', re.MULTILINE)
+    # Rozszerzony wzorzec artykułu - łapie też zakresy (9-13), litery (8a, 37ea), indeksy i przypisy
+    wzorzec_artykul = re.compile(r'^Art\.\s*(\d+[a-z]*(?:[–-]\d+[a-z]*)?(?:\d+)?\.?\d*\)?)\s*(.*)', re.MULTILINE)
     wzorzec_ustep = re.compile(r'^(\d+[a-z]?)\.\s+(.*)')
     wzorzec_punkt = re.compile(r'^(\d+[a-z]?)\)\s+(.*)')
     wzorzec_litera = re.compile(r'^([a-z])\)\s+(.*)')
@@ -358,6 +495,19 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
 
     # Usuń nagłówki stron (Dziennik Ustaw – X – Poz. Y)
     tekst = wzorzec_naglowek_du.sub('', tekst)
+
+    # Konwertuj znaczniki przypisów N) na format HTML (tylko dla znanych przypisów)
+    if przypisy_globalne:
+        def zamien_przypis(match):
+            przed = match.group(1)  # znak przed przypisem (., spacja, litera)
+            numer = match.group(2)
+            if numer in przypisy_globalne:
+                return f'{przed}<sup class="fn-ref"><a href="#fn-{numer}">[{numer}]</a></sup>'
+            return match.group(0)  # Nie zmieniaj jeśli to nie jest znany przypis
+
+        # Wzorzec: znak (nie cyfra) + numer + ) - ale nie na początku linii
+        # Łapie: ".26)", " 20)", ")26)" ale nie "126)" ani "1)" na początku
+        tekst = re.sub(r'([.\s\)a-zA-Ząćęłńóśźż])(\d{1,3})\)', zamien_przypis, tekst)
 
     linie = tekst.split('\n')
     i = 0
@@ -612,8 +762,8 @@ def wyciagnij_numer_jednostki(h3_element) -> tuple:
         tekst = wyczysc_tekst(h3_copy.get_text())
 
     # Wyciągnij tylko numer za pomocą regex
-    # Obsługuje: §1, §2a, Art. 1, 1., 1), a), b)
-    match = re.match(r'^(§\s*\d+[a-z]?\.?|Art\.?\s*\d+[a-z]?\.?|\d+[a-z]?[\.\)]|[a-z]\))', tekst)
+    # Obsługuje: §1, §2a, Art. 1, Art. 9-13, Art. 37ea, 1., 1), a), b)
+    match = re.match(r'^(§\s*\d+[a-z]*\.?|Art\.?\s*\d+[a-z]*(?:[–-]\d+[a-z]*)?\.?|\d+[a-z]*[\.\)]|[a-z]\))', tekst)
     if match:
         return match.group(1), przypisy_html
 
@@ -688,7 +838,7 @@ def parsuj_paragraf(unit_div, typ_jednostki: str = "para") -> str:
         elif typ_jednostki == "lett":
             linie.append(f'<p class="prawo-litera" id="{unit_id}" data-lit="{data_id}">{numer}{przypis_html} {tekst}</p>')
 
-    # Podjednostki (ustępy, punkty, litery)
+    # Podjednostki (ustępy, punkty, litery, tabele)
     for sub_unit in inner.find_all('div', class_=re.compile(r'^unit\s'), recursive=False):
         classes = sub_unit.get('class', [])
         if 'unit_pass' in classes:
@@ -701,11 +851,42 @@ def parsuj_paragraf(unit_div, typ_jednostki: str = "para") -> str:
             linie.append(parsuj_paragraf(sub_unit, "para"))
         elif 'unit_arti' in classes:
             linie.append(parsuj_paragraf(sub_unit, "arti"))
+        elif 'unit_none' in classes:
+            # Tabele i inne elementy - zachowaj HTML
+            # Wyciągnij tytuł (h3) jeśli jest
+            h3_tab = sub_unit.find('h3')
+            if h3_tab:
+                tytul_tab = wyczysc_tekst(h3_tab.get_text())
+                # ID dla kotwicy (z id elementu)
+                tab_id = sub_unit.get('id', '')
+                slug_tabeli = f"tabela-{tab_id}" if tab_id else ""
+                if slug_tabeli:
+                    linie.append(f'<p class="prawo-tabela-tytul" id="{slug_tabeli}"><strong>{tytul_tab}</strong></p>')
+                else:
+                    linie.append(f'<p class="prawo-tabela-tytul"><strong>{tytul_tab}</strong></p>')
+            # Znajdź tylko tabele z danymi (border="1"), nie wrappery (border="0")
+            for table in sub_unit.find_all('table', attrs={'border': '1'}, recursive=True):
+                # Wyczyść atrybuty i dodaj klasę prawo-tabela
+                table['class'] = 'prawo-tabela'
+                for attr in ['border', 'cellpadding', 'cellspacing', 'width', 'style']:
+                    if attr in table.attrs:
+                        del table.attrs[attr]
+                # Wyczyść style z komórek
+                for td in table.find_all(['td', 'th']):
+                    for attr in ['style', 'width', 'valign', 'align', 'nowrap']:
+                        if attr in td.attrs:
+                            del td.attrs[attr]
+                for tr in table.find_all('tr'):
+                    for attr in ['style']:
+                        if attr in tr.attrs:
+                            del tr.attrs[attr]
+                # Zawiń w wrapper
+                linie.append(f'<div class="prawo-tabela-wrapper">\n{str(table)}\n</div>')
 
     return '\n'.join(filter(None, linie))
 
 
-def parsuj_rozdzial(chapter_div, numer_rozdzialu: str) -> Rozdzial:
+def parsuj_rozdzial(chapter_div, numer_rozdzialu: str, pelne_id: str = None) -> Rozdzial:
     """Parsuje div rozdziału."""
     # Tytuł rozdziału - szukaj w h3 wewnątrz chapter
     h3 = chapter_div.find('h3')
@@ -720,8 +901,23 @@ def parsuj_rozdzial(chapter_div, numer_rozdzialu: str) -> Rozdzial:
         numer = f"Rozdział {numer_rozdzialu}"
         tytul = tytul_pelny
 
-    # Slug do nazwy pliku
-    slug = f"rozdzial-{numer_rozdzialu}".lower()
+    # Obsługa rozdziałów uchylonych - sprawdź czy jest bezpośredni tekst "(uchylony)"
+    # w unit-inner bez artykułów (np. Rozdział 2a, 4a)
+    if not tytul:
+        unit_inner = chapter_div.find('div', class_='unit-inner')
+        if unit_inner:
+            xtext = unit_inner.find('div', attrs={'data-template': 'xText'}, recursive=False)
+            if xtext:
+                tresc = wyczysc_tekst(xtext.get_text())
+                if tresc and '(uchylon' in tresc.lower():
+                    tytul = tresc  # np. "(uchylony)"
+
+    # Slug do nazwy pliku - użyj pełnego ID jeśli podano (dla unikalności)
+    if pelne_id and '-' in pelne_id:
+        # np. bran_III-chpt_1 -> rozdzial-bran_iii-chpt_1
+        slug = f"rozdzial-{pelne_id}".lower().replace('_', '-')
+    else:
+        slug = f"rozdzial-{numer_rozdzialu}".lower()
 
     # Zbierz przypisy z całego rozdziału
     przypisy = wyciagnij_przypisy(chapter_div)
@@ -794,6 +990,111 @@ def parsuj_rozdzial(chapter_div, numer_rozdzialu: str) -> Rozdzial:
     return Rozdzial(numer=numer, tytul=tytul, slug=slug, paragrafy=paragrafy, oddzialy=oddzialy if oddzialy else None, przypisy=przypisy)
 
 
+def parsuj_dzial(bran_div, numer_dzialu: str) -> Dzial:
+    """Parsuje div działu (unit_bran)."""
+    # Tytuł działu - szukaj w h3
+    h3 = bran_div.find('h3', recursive=False) or bran_div.find('h3')
+    tytul_pelny = wyczysc_tekst(h3.get_text()) if h3 else f"Dział {numer_dzialu}"
+
+    # Wyodrębnij numer i tytuł (np. "Dział III Pomieszczenia pracy")
+    match = re.match(r'(Dział\s+[IVXLCDM]+)\s*[-–]?\s*(.*)', tytul_pelny, re.IGNORECASE)
+    if match:
+        numer = match.group(1)
+        tytul = match.group(2) or ""
+    else:
+        numer = f"Dział {numer_dzialu}"
+        tytul = tytul_pelny
+
+    # Slug do nazwy pliku
+    slug = f"dzial-{numer_dzialu}".lower()
+
+    # Zbierz przypisy z całego działu
+    przypisy = wyciagnij_przypisy(bran_div)
+
+    # Sprawdź czy dział ma rozdziały (unit_chpt) czy bezpośrednie paragrafy
+    rozdzialy = []
+    paragrafy = []
+    oddzialy = []
+
+    # Szukaj rozdziałów - mogą być zagnieżdżone głębiej w strukturze DOM
+    chpt_divs = bran_div.find_all('div', class_=re.compile(r'unit_chpt'))
+
+    if chpt_divs:
+        # Dział ma rozdziały wewnątrz
+        chpt_pattern = re.compile(r'chpt_(\d+[a-z]*)$')
+        for chpt in chpt_divs:
+            chpt_id = chpt.get('id', '')
+            match_chpt = chpt_pattern.search(chpt_id)
+            chpt_numer = match_chpt.group(1) if match_chpt else str(len(rozdzialy) + 1)
+            rozdzial = parsuj_rozdzial(chpt, chpt_numer, chpt_id)
+            rozdzialy.append(rozdzial)
+    else:
+        # Dział ma bezpośrednie paragrafy (bez rozdziałów)
+        def tytul_do_slug(tytul: str) -> str:
+            slug = tytul.lower()
+            slug = slug.replace('oddział', 'oddzial')
+            slug = re.sub(r'[^\w\s-]', '', slug)
+            slug = re.sub(r'\s+', '-', slug.strip())
+            return slug
+
+        for unit in bran_div.find_all('div', class_=re.compile(r'unit_para|unit_arti|unit_schp')):
+            classes = unit.get('class', [])
+
+            # Oddział (subchapter)
+            if 'unit_schp' in classes:
+                h3_oddz = unit.find('h3')
+                if h3_oddz:
+                    oddz_tytul = wyczysc_tekst(h3_oddz.get_text())
+                    oddz_slug = tytul_do_slug(oddz_tytul)
+
+                    match_oddz = re.match(r'Oddział\s+(\d+[a-z]?)\s*(.*)', oddz_tytul, re.IGNORECASE)
+                    if match_oddz:
+                        oddz_numer = match_oddz.group(1)
+                        oddz_nazwa = match_oddz.group(2).strip()
+                    else:
+                        oddz_numer = ""
+                        oddz_nazwa = oddz_tytul
+
+                    oddzialy.append(Oddzial(numer=oddz_numer, tytul=oddz_nazwa, slug=oddz_slug))
+                    paragrafy.append(f'<h3 id="{oddz_slug}" class="prawo-oddzial">{oddz_tytul}</h3>')
+
+                # Artykuły wewnątrz oddziału
+                for sub_unit in unit.find_all('div', class_=re.compile(r'unit_para|unit_arti'), recursive=True):
+                    sub_classes = sub_unit.get('class', [])
+                    if 'unit_arti' in sub_classes:
+                        typ = "arti"
+                    elif 'unit_para' in sub_classes:
+                        typ = "para"
+                    else:
+                        continue
+                    p = parsuj_paragraf(sub_unit, typ)
+                    if p:
+                        paragrafy.append(p)
+
+            # Artykuł/paragraf bezpośredni
+            elif 'unit_arti' in classes or 'unit_para' in classes:
+                parent = unit.find_parent('div', class_='unit_schp')
+                if parent:
+                    continue
+                if 'unit_arti' in classes:
+                    typ = "arti"
+                else:
+                    typ = "para"
+                p = parsuj_paragraf(unit, typ)
+                if p:
+                    paragrafy.append(p)
+
+    return Dzial(
+        numer=numer,
+        tytul=tytul,
+        slug=slug,
+        rozdzialy=rozdzialy if rozdzialy else None,
+        paragrafy=paragrafy if paragrafy else None,
+        oddzialy=oddzialy if oddzialy else None,
+        przypisy=przypisy
+    )
+
+
 def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
     """Parsuje cały akt prawny."""
     soup = BeautifulSoup(html, 'html.parser')
@@ -820,28 +1121,187 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
     if main_content is None:
         main_content = soup
 
-    # Parsuj rozdziały - szukaj div z id="chpt_X" (tylko bezpośrednie, nie zagnieżdżone)
-    chpt_pattern = re.compile(r'^chpt_(\d+)$')
-    for chpt in main_content.find_all('div', id=chpt_pattern):
-        chpt_id = chpt.get('id', '')
-        match = chpt_pattern.match(chpt_id)
-        numer = match.group(1) if match else str(len(rozdzialy) + 1)
-        rozdzial = parsuj_rozdzial(chpt, numer)
-        rozdzialy.append(rozdzial)
+    # Sprawdź czy są działy (unit_bran) - wielopoziomowa struktura
+    dzialy = []
+    bran_divs = main_content.find_all('div', class_=re.compile(r'unit_bran'), recursive=False)
+    # Jeśli nie znaleziono bezpośrednio, szukaj głębiej (np. w unit-inner)
+    if not bran_divs:
+        bran_divs = main_content.find_all('div', class_=re.compile(r'unit_bran'))
+
+    if bran_divs:
+        # Akt ma strukturę z działami
+        bran_pattern = re.compile(r'bran_([IVXLCDM]+)', re.IGNORECASE)
+        for bran in bran_divs:
+            bran_id = bran.get('id', '')
+            match_bran = bran_pattern.search(bran_id)
+            numer_dzialu = match_bran.group(1) if match_bran else str(len(dzialy) + 1)
+            dzial = parsuj_dzial(bran, numer_dzialu)
+            dzialy.append(dzial)
+
+    # Parsuj rozdziały bezpośrednio (jeśli brak działów)
+    # Obsługuje zarówno id="chpt_1" jak i id="bran_III-chpt_1"
+    if not dzialy:
+        chpt_pattern = re.compile(r'chpt_(\d+[a-z]*)$')
+        for chpt in main_content.find_all('div', class_=re.compile(r'unit_chpt')):
+            chpt_id = chpt.get('id', '')
+            match = chpt_pattern.search(chpt_id)
+            numer = match.group(1) if match else str(len(rozdzialy) + 1)
+            rozdzial = parsuj_rozdzial(chpt, numer, chpt_id)
+            rozdzialy.append(rozdzial)
+
+    # Jeśli brak działów i rozdziałów - szukaj bezpośrednich paragrafów/artykułów
+    # Dla takich aktów tworzymy rozdziały = None, a paragrafy przechowujemy w specjalny sposób
+    paragrafy_bezposrednie = []
+    if not dzialy and not rozdzialy:
+        for para in main_content.find_all('div', class_=re.compile(r'unit_para|unit_arti')):
+            # Sprawdź czy nie jest wewnątrz załącznika
+            parent_section = para.find_parent('section')
+            if parent_section and parent_section.get('id', '').startswith('part_'):
+                section_id = parent_section.get('id', '')
+                # Pomiń załączniki (part_3 i wyżej)
+                if re.match(r'part_[3-9]|part_\d{2,}', section_id):
+                    continue
+
+            typ = "arti" if 'unit_arti' in para.get('class', []) else "para"
+            p = parsuj_paragraf(para, typ)
+            if p:
+                paragrafy_bezposrednie.append(p)
 
     # Parsuj załączniki (nr 1, 2, itd.)
     for part in soup.find_all('section', id=re.compile(r'^part_[3-9]|part_\d{2,}')):
         h2 = part.find('h2')
         if h2:
-            tytul = wyczysc_tekst(h2.get_text())
-            if 'Załącznik nr' in tytul:
-                # Pobierz treść załącznika
-                tresc = html_do_markdown(part)
+            # Wyciągnij tytuł z przypisami (jak dla jednostek)
+            tytul_raw = wyczysc_tekst(h2.get_text())
+            if 'Załącznik nr' in tytul_raw:
+                # Wyciągnij przypisy z h2 i rozdziel na: numer vs tytuł
+                przypisy_numeru_html = []
+                przypisy_tytulu_html = []
+                for gloss in h2.find_all('a', class_='gloss-link'):
+                    sup = gloss.find('sup')
+                    inner = gloss.find('span', class_='pro-gloss-inner')
+                    if sup:
+                        numer_raw = wyczysc_tekst(sup.get_text())
+                        match = re.match(r'(\d+)\)?', numer_raw)
+                        if match:
+                            numer_przypisu = match.group(1)
+                            przypis_html = f'<sup class="fn-ref"><a href="#fn-{numer_przypisu}">[{numer_przypisu}]</a></sup>'
+                            # Sprawdź treść przypisu - czy dotyczy numeru czy tytułu
+                            tresc_przypisu = wyczysc_tekst(inner.get_text()) if inner else ""
+                            # Przypis dotyczy numeru gdy: Oznaczenie, numeracja, lub Dodany (cały załącznik)
+                            if 'Oznaczenie' in tresc_przypisu or 'numerac' in tresc_przypisu.lower() or 'Dodany przez' in tresc_przypisu:
+                                przypisy_numeru_html.append(przypis_html)
+                            else:
+                                przypisy_tytulu_html.append(przypis_html)
+
+                # Wyciągnij czysty tytuł (bez tekstu przypisów)
+                from bs4 import BeautifulSoup as BS
+                h2_copy = BS(str(h2), 'html.parser')
+                for gloss in h2_copy.find_all('a', class_='gloss-link'):
+                    gloss.decompose()
+                tytul = wyczysc_tekst(h2_copy.get_text())
+                # Pobierz treść załącznika - parsuj strukturę z klasami CSS
+                tresc_linie = []
+                rozdzialy_wewnetrzne = []  # Lista rozdziałów wewnątrz załącznika
+                tabele_wewnetrzne = []  # Lista tabel wewnątrz załącznika
+
+                # Szukaj tabel w załączniku (unit_none z tytułem "Tabela")
+                for unit_none in part.find_all('div', class_=re.compile(r'unit_none')):
+                    h3_tab = unit_none.find('h3')
+                    if h3_tab:
+                        tytul_tab = wyczysc_tekst(h3_tab.get_text())
+                        if 'Tabela' in tytul_tab:
+                            # Wyciągnij numer tabeli z ID lub tytułu
+                            tab_id = unit_none.get('id', '')
+                            slug_tabeli = f"tabela-{tab_id}" if tab_id else f"tabela-{len(tabele_wewnetrzne)+1}"
+                            tabele_wewnetrzne.append({
+                                'slug': slug_tabeli,
+                                'tytul': tytul_tab
+                            })
+
+                # Szukaj rozdziałów w załączniku
+                for chpt in part.find_all('div', class_=re.compile(r'unit_chpt')):
+                    # Tytuł rozdziału (bez tekstu przypisów)
+                    h3 = chpt.find('h3')
+                    if h3:
+                        # Wyciągnij przypisy z h3
+                        przypisy_rozdzialu_html = []
+                        for gloss in h3.find_all('a', class_='gloss-link'):
+                            sup = gloss.find('sup')
+                            if sup:
+                                numer_raw = wyczysc_tekst(sup.get_text())
+                                match_num = re.match(r'(\d+)\)?', numer_raw)
+                                if match_num:
+                                    numer_przypisu = match_num.group(1)
+                                    przypisy_rozdzialu_html.append(f'<sup class="fn-ref"><a href="#fn-{numer_przypisu}">[{numer_przypisu}]</a></sup>')
+
+                        # Wyciągnij czysty tytuł (bez tekstu przypisów)
+                        from bs4 import BeautifulSoup as BS
+                        h3_copy = BS(str(h3), 'html.parser')
+                        for gloss in h3_copy.find_all('a', class_='gloss-link'):
+                            gloss.decompose()
+                        tytul_rozdzialu = wyczysc_tekst(h3_copy.get_text())
+
+                        # ID dla kotwicy
+                        chpt_id = chpt.get('id', '')
+                        slug_rozdzialu = f"rozdzial-{chpt_id}" if chpt_id else f"rozdzial-{len(rozdzialy_wewnetrzne)+1}"
+
+                        # Zapisz do listy rozdziałów wewnętrznych (bez przypisów w TOC)
+                        rozdzialy_wewnetrzne.append({
+                            'slug': slug_rozdzialu,
+                            'tytul': tytul_rozdzialu
+                        })
+
+                        # W treści dodaj tytuł z przypisami
+                        przypis_html = ''.join(przypisy_rozdzialu_html)
+                        tresc_linie.append(f'<h3 class="prawo-rozdzial-tytul" id="{slug_rozdzialu}">{tytul_rozdzialu}{przypis_html}</h3>')
+
+                    # Paragrafy w rozdziale (w unit-inner)
+                    inner = chpt.find('div', class_='unit-inner')
+                    if inner:
+                        for para in inner.find_all('div', class_=re.compile(r'unit_para|unit_arti'), recursive=False):
+                            typ = "arti" if 'unit_arti' in para.get('class', []) else "para"
+                            tresc_linie.append(parsuj_paragraf(para, typ))
+
+                # Jeśli nie ma rozdziałów, szukaj paragrafów bezpośrednio
+                if not tresc_linie:
+                    for para in part.find_all('div', class_=re.compile(r'unit_para|unit_arti')):
+                        typ = "arti" if 'unit_arti' in para.get('class', []) else "para"
+                        tresc_linie.append(parsuj_paragraf(para, typ))
+
+                tresc = '\n'.join(filter(None, tresc_linie))
+
+                # Wyciągnij numer i podtytuł osobno
+                # Format: "Załącznik nr 3 - Wymagania dla pomieszczeń..."
+                match_tytul = re.match(r'(Załącznik\s+nr\s+\d+)\s*[-–—]\s*(.*)', tytul)
+                if match_tytul:
+                    numer_zal = match_tytul.group(1)
+                    podtytul_zal = match_tytul.group(2).strip()
+                else:
+                    numer_zal = tytul
+                    podtytul_zal = ""
+
+                # Wyciągnij wszystkie przypisy z załącznika
+                przypisy_zal = wyciagnij_przypisy(part)
+
                 zalaczniki.append({
                     'tytul': tytul,
+                    'numer': numer_zal,
+                    'podtytul': podtytul_zal,
+                    'przypisy_numeru_html': ''.join(przypisy_numeru_html),
+                    'przypisy_tytulu_html': ''.join(przypisy_tytulu_html),
+                    'przypisy': przypisy_zal,
+                    'rozdzialy': rozdzialy_wewnetrzne,
+                    'tabele': tabele_wewnetrzne,
                     'tresc': tresc,
                     'id': part.get('id', '')
                 })
+
+    # Wyciągnij przypisy dla aktów z bezpośrednimi paragrafami
+    # Pobieramy z całego soup (nie tylko main_content), żeby złapać też przypisy z tytułu
+    przypisy_bezposrednie = None
+    if paragrafy_bezposrednie:
+        przypisy_bezposrednie = wyciagnij_przypisy(soup)
 
     return AktPrawny(
         eli=metadane.get('ELI', ''),
@@ -850,43 +1310,202 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
         data_ogloszenia=metadane.get('announcementDate', ''),
         status=metadane.get('status', ''),
         rozdzialy=rozdzialy,
-        zalaczniki=zalaczniki
+        zalaczniki=zalaczniki,
+        dzialy=dzialy if dzialy else None,
+        paragrafy_bezposrednie=paragrafy_bezposrednie if paragrafy_bezposrednie else None,
+        przypisy=przypisy_bezposrednie if przypisy_bezposrednie else None
     )
 
 
+def zbuduj_mape_artykulow(akt) -> Dict[str, tuple]:
+    """Buduje mapę numer_artykulu -> (slug_rozdzialu, pełne_id).
+
+    Skanuje wszystkie rozdziały i wyciąga numery artykułów z paragrafów.
+    Obsługuje formaty: Art. 1, Art. 1a, Art. 9-13, Art. 67d
+    """
+    mapa = {}
+
+    # Wzorzec wyciągający ID artykułu z HTML paragrafu
+    # Format: data-art="arti_67a" lub data-art="67a"
+    wzorzec_art = re.compile(r'data-art="(arti_)?(\d+[a-z]*(?:[–-]\d+[a-z]*)?)"')
+
+    for rozdzial in akt.rozdzialy:
+        for paragraf in rozdzial.paragrafy:
+            for match in wzorzec_art.finditer(paragraf):
+                prefix = match.group(1) or ""  # "arti_" lub ""
+                numer = match.group(2)  # "67a", "1", "9-13"
+                # Zapisz: numer -> (slug, pełne_id)
+                pelne_id = f"arti-{prefix}{numer}"
+                if numer not in mapa:
+                    mapa[numer] = (rozdzial.slug, pelne_id)
+
+    return mapa
+
+
+def linkuj_artykuly(tekst: str, mapa_artykulow: Dict[str, tuple], aktualny_slug: str) -> str:
+    """Zamienia odwołania do artykułów na linki wewnętrzne.
+
+    Obsługuje odwołania typu:
+    - art. 67d, art. 67d ust. 1, art. 67d ust. 1 pkt 2 lit. a
+    - Art. 1, Art. 1a, Art. 9–13 ust. 2
+    Link prowadzi do artykułu (całe odwołanie jako tekst linku).
+    """
+    # Wzorzec: "art." + numer + opcjonalne ust./pkt/lit.
+    # Łapie: art. 67d ust. 1 pkt 2 lit. a, Art. 15, art. 9-13 ust. 2
+    wzorzec = re.compile(
+        r'(art\.?\s*)(\d+[a-z]*(?:[–-]\d+[a-z]*)?)'
+        r'((?:\s+ust\.?\s*\d+[a-z]?)?)'
+        r'((?:\s+pkt\s*\d+[a-z]?)?)'
+        r'((?:\s+lit\.?\s*[a-z])?)',
+        re.IGNORECASE
+    )
+
+    def zamien(match):
+        prefix = match.group(1)  # "art. " lub "Art. "
+        numer = match.group(2)   # "67d", "1a", "9-13"
+        ust = match.group(3) or ""  # " ust. 1" lub ""
+        pkt = match.group(4) or ""  # " pkt 2" lub ""
+        lit = match.group(5) or ""  # " lit. a" lub ""
+
+        # Pełne odwołanie do wyświetlenia
+        pelne_odwolanie = f"{numer}{ust}{pkt}{lit}"
+
+        # Sprawdź czy mamy ten artykuł w mapie
+        if numer in mapa_artykulow:
+            slug, pelne_id = mapa_artykulow[numer]
+            # Jeśli to ten sam rozdział - link do kotwicy
+            if slug == aktualny_slug:
+                return f'{prefix}<a href="#{pelne_id}" class="prawo-ref-art">{pelne_odwolanie}</a>'
+            else:
+                # Link do innego rozdziału
+                return f'{prefix}<a href="../{slug}/#{pelne_id}" class="prawo-ref-art">{pelne_odwolanie}</a>'
+        return match.group(0)  # Nie zmieniaj jeśli nie znaleziono
+
+    return wzorzec.sub(zamien, tekst)
+
+
 def generuj_toc(wszystkie_elementy: List, aktualny_slug: str) -> str:
-    """Generuje HTML spisu treści (rozdziały + załączniki) z oddziałami."""
+    """Generuje HTML spisu treści (działy/rozdziały + załączniki) z oddziałami/rozdziałami wewnętrznymi."""
     linie = ['<div class="toc-lista">']
 
+    # Sprawdź głębokość aktualnego sluga (np. dzial-iii/rozdzial-1)
+    aktualny_parts = aktualny_slug.split('/') if aktualny_slug else []
+    aktualny_dzial_slug = aktualny_parts[0] if aktualny_parts else ""
+    aktualny_rozdzial_slug = aktualny_parts[1] if len(aktualny_parts) > 1 else ""
+
     for el in wszystkie_elementy:
-        # Obsługa rozdziałów (Rozdzial) i załączników (dict)
-        if hasattr(el, 'slug'):
+        # Obsługa działów (Dzial), rozdziałów (Rozdzial) i załączników (dict)
+        if isinstance(el, Dzial):
+            # Dział
+            slug = el.slug
+            tytul = f"{el.numer} – {el.tytul}"
+            is_current_dzial = slug == aktualny_dzial_slug
+            is_exact_current = slug == aktualny_slug
+
+            if el.rozdzialy:
+                # Dział z rozdziałami - rozwijany
+                is_open = "open" if is_current_dzial else ""
+                current_cls = "toc-current" if is_exact_current else ""
+                linie.append(f'      <details class="toc-dzial {current_cls}" {is_open}>')
+
+                # Oblicz względną ścieżkę
+                if aktualny_rozdzial_slug:
+                    # Jesteśmy w rozdziale - wróć o 2 poziomy
+                    href = f"../../{slug}/" if not is_exact_current else "#"
+                else:
+                    href = f"../{slug}/" if not is_exact_current else "#"
+
+                linie.append(f'        <summary><a href="{href}">{tytul}</a></summary>')
+                linie.append('        <div class="toc-rozdzialy">')
+                for r in el.rozdzialy:
+                    r_is_current = aktualny_rozdzial_slug == r.slug and is_current_dzial
+                    r_current_cls = "toc-current" if r_is_current else ""
+                    if aktualny_rozdzial_slug:
+                        r_href = f"../../{slug}/{r.slug}/" if not r_is_current else "#"
+                    else:
+                        r_href = f"../{slug}/{r.slug}/" if not r_is_current else "#"
+                    linie.append(f'          <div class="toc-rozdzial toc-simple {r_current_cls}">')
+                    linie.append(f'            <a href="{r_href}">{r.numer} – {r.tytul}</a>')
+                    linie.append('          </div>')
+                linie.append('        </div>')
+                linie.append('      </details>')
+            else:
+                # Dział bez rozdziałów - prosty link lub z oddziałami
+                is_current = slug == aktualny_slug
+                # Względna ścieżka zależy od głębokości
+                if aktualny_rozdzial_slug:
+                    href = "#" if is_current else f"../../{slug}/"
+                else:
+                    href = "#" if is_current else f"../{slug}/"
+                oddzialy = getattr(el, 'oddzialy', None)
+
+                if is_current and oddzialy:
+                    linie.append(f'      <details class="toc-dzial toc-current" open>')
+                    linie.append(f'        <summary><a href="#">{tytul}</a></summary>')
+                    linie.append('        <ul>')
+                    for oddz in oddzialy:
+                        oddz_tytul = f"Oddział {oddz.numer} – {oddz.tytul}" if oddz.numer else oddz.tytul
+                        linie.append(f'          <li class="toc-rozdzial"><a href="#{oddz.slug}">{oddz_tytul}</a></li>')
+                    linie.append('        </ul>')
+                    linie.append('      </details>')
+                else:
+                    current = "toc-current" if is_current else ""
+                    linie.append(f'      <div class="toc-rozdzial toc-simple {current}">')
+                    linie.append(f'        <a href="{href}">{tytul}</a>')
+                    linie.append('      </div>')
+
+        elif hasattr(el, 'slug'):
+            # Rozdział (obiekt Rozdzial) - bez działów
             slug = el.slug
             tytul = f"{el.numer} – {el.tytul}"
             oddzialy = getattr(el, 'oddzialy', None)
+            is_current = slug == aktualny_slug
+            href = "#" if is_current else f"../{slug}/"
+
+            if is_current and oddzialy:
+                linie.append(f'      <details class="toc-dzial toc-current" open>')
+                linie.append(f'        <summary><a href="#">{tytul}</a></summary>')
+                linie.append('        <ul>')
+                for oddz in oddzialy:
+                    oddz_tytul = f"Oddział {oddz.numer} – {oddz.tytul}" if oddz.numer else oddz.tytul
+                    linie.append(f'          <li class="toc-rozdzial"><a href="#{oddz.slug}">{oddz_tytul}</a></li>')
+                linie.append('        </ul>')
+                linie.append('      </details>')
+            else:
+                current = "toc-current" if is_current else ""
+                linie.append(f'      <div class="toc-rozdzial toc-simple {current}">')
+                linie.append(f'        <a href="{href}">{tytul}</a>')
+                linie.append('      </div>')
         else:
+            # Załącznik (dict)
             slug = el.get('slug', '')
-            tytul = el.get('tytul', '')
-            oddzialy = None
+            numer = el.get('numer', '')
+            podtytul = el.get('tytul', '')
+            tytul = f"{numer}<br><small>{podtytul}</small>" if podtytul else numer
+            rozdzialy_wewn = el.get('rozdzialy', [])
+            tabele_wewn = el.get('tabele', [])
+            is_current = slug == aktualny_slug
+            # Względna ścieżka zależy od głębokości
+            if aktualny_rozdzial_slug:
+                href = "#" if is_current else f"../../{slug}/"
+            else:
+                href = "#" if is_current else f"../{slug}/"
 
-        is_current = slug == aktualny_slug
-        href = "#" if is_current else f"../{slug}/"
-
-        # Jeśli to aktualny rozdział i ma oddziały - użyj <details>
-        if is_current and oddzialy:
-            linie.append(f'      <details class="toc-dzial toc-current" open>')
-            linie.append(f'        <summary><a href="#">{tytul}</a></summary>')
-            linie.append('        <ul>')
-            for oddz in oddzialy:
-                oddz_tytul = f"Oddział {oddz.numer} – {oddz.tytul}" if oddz.numer else oddz.tytul
-                linie.append(f'          <li class="toc-rozdzial"><a href="#{oddz.slug}">{oddz_tytul}</a></li>')
-            linie.append('        </ul>')
-            linie.append('      </details>')
-        else:
-            current = "toc-current" if is_current else ""
-            linie.append(f'      <div class="toc-rozdzial toc-simple {current}">')
-            linie.append(f'        <a href="{href}">{tytul}</a>')
-            linie.append('      </div>')
+            if is_current and (rozdzialy_wewn or tabele_wewn):
+                linie.append(f'      <details class="toc-dzial toc-current" open>')
+                linie.append(f'        <summary><a href="#">{tytul}</a></summary>')
+                linie.append('        <ul>')
+                for rozdz in rozdzialy_wewn:
+                    linie.append(f'          <li class="toc-rozdzial"><a href="#{rozdz["slug"]}">{rozdz["tytul"]}</a></li>')
+                for tab in tabele_wewn:
+                    linie.append(f'          <li class="toc-rozdzial toc-tabela"><a href="#{tab["slug"]}">{tab["tytul"]}</a></li>')
+                linie.append('        </ul>')
+                linie.append('      </details>')
+            else:
+                current = "toc-current" if is_current else ""
+                linie.append(f'      <div class="toc-rozdzial toc-simple {current}">')
+                linie.append(f'        <a href="{href}">{tytul}</a>')
+                linie.append('      </div>')
 
     linie.append('    </div>')
     return '\n'.join(linie)
@@ -1004,6 +1623,142 @@ def generuj_markdown_rozdzialu(akt: AktPrawny, rozdzial: Rozdzial, idx: int, wsz
     return '\n'.join(linie)
 
 
+def generuj_markdown_dzialu(akt: AktPrawny, dzial: Dzial, idx: int, wszystkie_elementy: List) -> str:
+    """Generuje plik markdown dla działu (z rozdziałami lub bezpośrednimi paragrafami)."""
+    tytul_pelny = f"{dzial.numer} – {dzial.tytul}" if dzial.tytul else dzial.numer
+
+    linie = [
+        '---',
+        'hide:',
+        '  - navigation',
+        'search:',
+        '  boost: 2',
+        f'title: "{tytul_pelny}"',
+        '---',
+        '',
+        '<a href="../" class="prawo-powrot">← Powrót do spisu</a>',
+        '',
+        f'# {dzial.numer}',
+    ]
+
+    if dzial.tytul:
+        linie.append(f'## {dzial.tytul}')
+
+    linie.extend([
+        '',
+        '<div class="prawo-dokument">',
+        '  <div class="prawo-toc" id="prawo-toc">',
+        '    <h4>Spis treści</h4>',
+        generuj_toc(wszystkie_elementy, dzial.slug),
+        '  </div>',
+        '',
+        '  <article class="prawo-tresc">',
+    ])
+
+    # Treść działu - rozdziały lub paragrafy
+    if dzial.rozdzialy:
+        # Dział z rozdziałami - wyświetl listę rozdziałów
+        linie.append('    <div class="prawo-rozdzialy-lista">')
+        for r in dzial.rozdzialy:
+            tytul_link = f"{r.numer} – {r.tytul}" if r.tytul else r.numer
+            linie.append(f'      <div class="prawo-rozdzial-link">')
+            linie.append(f'        <a href="{r.slug}/">{tytul_link}</a>')
+            linie.append(f'      </div>')
+        linie.append('    </div>')
+    elif dzial.paragrafy:
+        # Dział z bezpośrednimi paragrafami
+        for p in dzial.paragrafy:
+            linie.append(f'    {p}')
+
+    # Sekcja przypisów (jeśli są)
+    if dzial.przypisy:
+        linie.append(generuj_sekcje_przypisow(dzial.przypisy))
+
+    linie.extend([
+        '  </article>',
+        '</div>',
+        '',
+        generuj_nawigacje(wszystkie_elementy, idx),
+    ])
+
+    return '\n'.join(linie)
+
+
+def generuj_markdown_rozdzialu_w_dziale(akt: AktPrawny, dzial: Dzial, rozdzial: Rozdzial, idx: int, wszystkie_elementy: List) -> str:
+    """Generuje plik markdown dla rozdziału wewnątrz działu."""
+    tytul_pelny = f"{rozdzial.numer} – {rozdzial.tytul}" if rozdzial.tytul else rozdzial.numer
+
+    linie = [
+        '---',
+        'hide:',
+        '  - navigation',
+        'search:',
+        '  boost: 2',
+        f'title: "{tytul_pelny}"',
+        '---',
+        '',
+        '<a href="../../" class="prawo-powrot">← Powrót do spisu</a>',
+        '',
+        f'# {rozdzial.numer}',
+    ]
+
+    if rozdzial.tytul:
+        linie.append(f'## {rozdzial.tytul}')
+
+    linie.extend([
+        '',
+        '<div class="prawo-dokument">',
+        '  <div class="prawo-toc" id="prawo-toc">',
+        '    <h4>Spis treści</h4>',
+        generuj_toc(wszystkie_elementy, f"{dzial.slug}/{rozdzial.slug}"),
+        '  </div>',
+        '',
+        '  <article class="prawo-tresc">',
+    ])
+
+    # Treść rozdziału
+    for p in rozdzial.paragrafy:
+        linie.append(f'    {p}')
+
+    # Sekcja przypisów (jeśli są)
+    if rozdzial.przypisy:
+        linie.append(generuj_sekcje_przypisow(rozdzial.przypisy))
+
+    linie.extend([
+        '  </article>',
+        '</div>',
+        '',
+        # Nawigacja wewnątrz działu - prev/next to inne rozdziały w tym dziale
+        generuj_nawigacje_rozdzialu_w_dziale(dzial, idx),
+    ])
+
+    return '\n'.join(linie)
+
+
+def generuj_nawigacje_rozdzialu_w_dziale(dzial: Dzial, idx: int) -> str:
+    """Generuje nawigację prev/next dla rozdziału wewnątrz działu."""
+    linie = ['<div class="prawo-nav-buttons">']
+
+    # Poprzedni
+    if idx > 0:
+        prev_r = dzial.rozdzialy[idx - 1]
+        linie.append(f'  <a href="../{prev_r.slug}/" class="prawo-nav-prev">← {prev_r.numer}</a>')
+    else:
+        # Pierwszy rozdział - wróć do działu
+        linie.append(f'  <a href="../" class="prawo-nav-prev">← {dzial.numer}</a>')
+
+    # Następny
+    if idx < len(dzial.rozdzialy) - 1:
+        next_r = dzial.rozdzialy[idx + 1]
+        linie.append(f'  <a href="../{next_r.slug}/" class="prawo-nav-next">{next_r.numer} →</a>')
+    else:
+        # Ostatni rozdział - wróć do głównego spisu
+        linie.append(f'  <a href="../../" class="prawo-nav-next">Spis treści →</a>')
+
+    linie.append('</div>')
+    return '\n'.join(linie)
+
+
 def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
     """Generuje plik index.md dla aktu (format HTML zgodny z CSS)."""
     # Wyodrębnij krótki tytuł
@@ -1017,8 +1772,19 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
     else:
         dziennik = akt.eli
 
-    # Liczba rozdziałów/artykułów
-    liczba_rozdzialow = len(akt.rozdzialy)
+    # Liczba działów/rozdziałów/paragrafów
+    if akt.dzialy:
+        liczba_jednostek = len(akt.dzialy)
+        jednostka_tekst = "Działów"
+    elif akt.rozdzialy:
+        liczba_jednostek = len(akt.rozdzialy)
+        jednostka_tekst = "Rozdziałów"
+    elif akt.paragrafy_bezposrednie:
+        liczba_jednostek = len(akt.paragrafy_bezposrednie)
+        jednostka_tekst = "Paragrafów"
+    else:
+        liczba_jednostek = 1
+        jednostka_tekst = "Rozdziałów"
 
     linie = [
         '---',
@@ -1037,11 +1803,42 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
         '    <div class="toc-lista">',
     ]
 
-    # Rozdziały jako divy
-    for r in akt.rozdzialy:
-        linie.append(f'      <div class="toc-rozdzial toc-simple">')
-        linie.append(f'        <a href="{r.slug}/">{r.numer} – {r.tytul}</a>')
-        linie.append(f'      </div>')
+    # Działy (jeśli są) - rozwijane z rozdziałami
+    if akt.dzialy:
+        for d in akt.dzialy:
+            if d.rozdzialy:
+                # Dział z rozdziałami - rozwijany
+                linie.append(f'      <details class="toc-dzial">')
+                linie.append(f'        <summary><a href="{d.slug}/">{d.numer} – {d.tytul}</a></summary>')
+                linie.append(f'        <div class="toc-rozdzialy">')
+                for r in d.rozdzialy:
+                    linie.append(f'          <div class="toc-rozdzial toc-simple">')
+                    linie.append(f'            <a href="{d.slug}/{r.slug}/">{r.numer} – {r.tytul}</a>')
+                    linie.append(f'          </div>')
+                linie.append(f'        </div>')
+                linie.append(f'      </details>')
+            else:
+                # Dział bez rozdziałów - prosty link
+                linie.append(f'      <div class="toc-rozdzial toc-simple">')
+                linie.append(f'        <a href="{d.slug}/">{d.numer} – {d.tytul}</a>')
+                linie.append(f'      </div>')
+    elif akt.rozdzialy:
+        # Rozdziały jako divy (bez działów)
+        for r in akt.rozdzialy:
+            tytul_link = f"{r.numer} – {r.tytul}" if r.tytul else r.numer
+            linie.append(f'      <div class="toc-rozdzial toc-simple">')
+            linie.append(f'        <a href="{r.slug}/">{tytul_link}</a>')
+            linie.append(f'      </div>')
+    elif akt.paragrafy_bezposrednie:
+        # Paragrafy bezpośrednio (akt bez rozdziałów ani działów)
+        for p in akt.paragrafy_bezposrednie:
+            # Wyciągnij numer paragrafu z HTML
+            match = re.search(r'§\s*(\d+)', p)
+            if match:
+                nr = match.group(1)
+                linie.append(f'      <div class="toc-rozdzial toc-simple">')
+                linie.append(f'        <a href="#para-para_{nr}">§ {nr}</a>')
+                linie.append(f'      </div>')
 
     # Załączniki
     if akt.zalaczniki:
@@ -1059,9 +1856,24 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
         f'    <p class="prawo-meta">',
         f'    {akt.typ} z dnia {akt.data_ogloszenia}<br>',
         f'    <strong>{dziennik}</strong><br>',
-        f'    <em>{liczba_rozdzialow} Rozdziałów</em>',
+        f'    <em>{liczba_jednostek} {jednostka_tekst}</em>',
         f'    </p>',
     ])
+
+    # Treść paragrafów bezpośrednich (jeśli są)
+    if akt.paragrafy_bezposrednie:
+        linie.append('')
+        for p in akt.paragrafy_bezposrednie:
+            linie.append(f'    {p}')
+        # Przypisy dla aktów z bezpośrednimi paragrafami
+        if hasattr(akt, 'przypisy') and akt.przypisy:
+            linie.append('')
+            linie.append('    <hr class="prawo-przypisy-hr">')
+            linie.append('    <div class="prawo-przypisy">')
+            linie.append('      <p class="prawo-przypisy-tytul">Przypisy</p>')
+            for numer in sorted(akt.przypisy.keys(), key=lambda x: int(x) if x.isdigit() else 0):
+                linie.append(f'      <p class="prawo-przypis" id="fn-{numer}"><sup>[{numer}]</sup> {akt.przypisy[numer]}</p>')
+            linie.append('    </div>')
 
     # Generuj link ISAP z ELI (DU/2022/1679 -> WDU20220001679)
     if len(eli_parts) == 3:
@@ -1158,13 +1970,53 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
     """Zapisuje akt do struktury katalogów."""
     katalog_wyjsciowy.mkdir(parents=True, exist_ok=True)
 
-    # Utwórz wspólną listę elementów (rozdziały + załączniki) dla nawigacji
-    wszystkie_elementy = list(akt.rozdzialy)
+    # Zbuduj mapę artykułów dla linkowania wewnętrznego
+    mapa_artykulow = zbuduj_mape_artykulow(akt)
+    if mapa_artykulow:
+        print(f"  Mapa artykułów: {len(mapa_artykulow)} artykułów")
+
+    # Przetwórz paragrafy przez linkowanie wewnętrzne
+    if akt.dzialy:
+        for dzial in akt.dzialy:
+            if dzial.paragrafy:
+                dzial.paragrafy = [
+                    linkuj_artykuly(p, mapa_artykulow, dzial.slug)
+                    for p in dzial.paragrafy
+                ]
+            if dzial.rozdzialy:
+                for rozdzial in dzial.rozdzialy:
+                    rozdzial.paragrafy = [
+                        linkuj_artykuly(p, mapa_artykulow, f"{dzial.slug}/{rozdzial.slug}")
+                        for p in rozdzial.paragrafy
+                    ]
+    elif akt.rozdzialy:
+        for rozdzial in akt.rozdzialy:
+            rozdzial.paragrafy = [
+                linkuj_artykuly(p, mapa_artykulow, rozdzial.slug)
+                for p in rozdzial.paragrafy
+            ]
+
+    # Przetwórz paragrafy bezpośrednie przez linkowanie (bez zmiany ścieżek, bo wszystko na jednej stronie)
+    if akt.paragrafy_bezposrednie:
+        akt.paragrafy_bezposrednie = [
+            linkuj_artykuly(p, mapa_artykulow, "")  # Pusty slug = ta sama strona
+            for p in akt.paragrafy_bezposrednie
+        ]
+
+    # Utwórz wspólną listę elementów dla nawigacji
+    wszystkie_elementy = []
+    if akt.dzialy:
+        wszystkie_elementy = list(akt.dzialy)
+    else:
+        wszystkie_elementy = list(akt.rozdzialy)
+
     for i, z in enumerate(akt.zalaczniki, 1):
         wszystkie_elementy.append({
             'slug': f'zalacznik-{i}',
-            'tytul': f"Załącznik nr {i}",
-            'numer': f'Załącznik nr {i}'
+            'tytul': z.get('podtytul', ''),
+            'numer': z.get('numer', f'Załącznik nr {i}'),
+            'rozdzialy': z.get('rozdzialy', []),
+            'tabele': z.get('tabele', [])
         })
 
     # Index
@@ -1172,14 +2024,38 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
     index_path.write_text(generuj_index(akt, katalog_wyjsciowy.name), encoding='utf-8')
     print(f"[OK] Zapisano: {index_path}")
 
-    # Rozdziały
-    for i, rozdzial in enumerate(akt.rozdzialy):
-        rozdzial_dir = katalog_wyjsciowy / rozdzial.slug
-        rozdzial_dir.mkdir(exist_ok=True)
+    # Działy (jeśli są)
+    if akt.dzialy:
+        for i, dzial in enumerate(akt.dzialy):
+            dzial_dir = katalog_wyjsciowy / dzial.slug
+            dzial_dir.mkdir(exist_ok=True)
 
-        md_path = rozdzial_dir / 'index.md'
-        md_path.write_text(generuj_markdown_rozdzialu(akt, rozdzial, i, wszystkie_elementy), encoding='utf-8')
-        print(f"[OK] Zapisano: {md_path}")
+            # Index działu
+            md_path = dzial_dir / 'index.md'
+            md_path.write_text(generuj_markdown_dzialu(akt, dzial, i, wszystkie_elementy), encoding='utf-8')
+            print(f"[OK] Zapisano: {md_path}")
+
+            # Rozdziały wewnątrz działu
+            if dzial.rozdzialy:
+                for j, rozdzial in enumerate(dzial.rozdzialy):
+                    rozdzial_dir = dzial_dir / rozdzial.slug
+                    rozdzial_dir.mkdir(exist_ok=True)
+
+                    # Generuj markdown rozdziału z uwzględnieniem ścieżki względnej
+                    rozdzial_md_path = rozdzial_dir / 'index.md'
+                    # Użyj generuj_markdown_rozdzialu z odpowiednią ścieżką powrotu
+                    rozdzial_content = generuj_markdown_rozdzialu_w_dziale(akt, dzial, rozdzial, j, wszystkie_elementy)
+                    rozdzial_md_path.write_text(rozdzial_content, encoding='utf-8')
+                    print(f"[OK] Zapisano: {rozdzial_md_path}")
+    else:
+        # Rozdziały (bez działów)
+        for i, rozdzial in enumerate(akt.rozdzialy):
+            rozdzial_dir = katalog_wyjsciowy / rozdzial.slug
+            rozdzial_dir.mkdir(exist_ok=True)
+
+            md_path = rozdzial_dir / 'index.md'
+            md_path.write_text(generuj_markdown_rozdzialu(akt, rozdzial, i, wszystkie_elementy), encoding='utf-8')
+            print(f"[OK] Zapisano: {md_path}")
 
     # Załączniki
     for i, z in enumerate(akt.zalaczniki, 1):
@@ -1187,7 +2063,25 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
         zal_dir.mkdir(exist_ok=True)
 
         zal_slug = f'zalacznik-{i}'
-        zal_idx = len(akt.rozdzialy) + i - 1  # Indeks w pełnej liście
+        # Indeks w pełnej liście - zależy od struktury
+        if akt.dzialy:
+            zal_idx = len(akt.dzialy) + i - 1
+        else:
+            zal_idx = len(akt.rozdzialy) + i - 1
+
+        # Numer z przypisem + podtytuł z przypisem
+        przypisy_numeru = z.get("przypisy_numeru_html", "")
+        podtytul = z.get("podtytul", "")
+        przypisy_tytulu = z.get("przypisy_tytulu_html", "")
+
+        # Sekcja przypisów
+        przypisy_zal = z.get("przypisy", {})
+        sekcja_przypisow = ""
+        if przypisy_zal:
+            sekcja_przypisow = '\n<div class="prawo-przypisy">\n'
+            for numer in sorted(przypisy_zal.keys(), key=lambda x: int(x)):
+                sekcja_przypisow += f'  <p class="prawo-przypis" id="fn-{numer}"><sup>[{numer}]</sup> {przypisy_zal[numer]}</p>\n'
+            sekcja_przypisow += '</div>'
 
         zal_content = [
             '---',
@@ -1200,8 +2094,8 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
             '',
             '<a href="../" class="prawo-powrot">← Powrót do spisu</a>',
             '',
-            f'# Załącznik nr {i}',
-            f'## {z["tytul"].replace(f"Załącznik nr {i}", "").strip(" -")}' if z["tytul"] else '',
+            f'# Załącznik nr {i}{przypisy_numeru}',
+            f'## {podtytul}{przypisy_tytulu}' if podtytul else '',
             '',
             '<div class="prawo-dokument">',
             '  <div class="prawo-toc" id="prawo-toc">',
@@ -1210,8 +2104,8 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
             '  </div>',
             '',
             '  <article class="prawo-tresc">',
-            f'    <p class="prawo-tekst"><em>Ze względu na złożoność formatowania (tabele, schematy) treść załącznika dostępna jest w oficjalnym dokumencie PDF.</em></p>',
-            f'    <p class="prawo-tekst"><strong><a href="https://api.sejm.gov.pl/eli/acts/{akt.eli}/text.pdf" target="_blank" rel="noopener">Pobierz pełny tekst aktu (PDF) →</a></strong></p>',
+            z["tresc"] if z.get("tresc") and z["tresc"].strip() else f'    <p class="prawo-tekst"><em>Ze względu na złożoność formatowania (tabele, schematy) treść załącznika dostępna jest w oficjalnym dokumencie PDF.</em></p>\n    <p class="prawo-tekst"><strong><a href="https://api.sejm.gov.pl/eli/acts/{akt.eli}/text.pdf" target="_blank" rel="noopener">Pobierz pełny tekst aktu (PDF) →</a></strong></p>',
+            sekcja_przypisow,
             '  </article>',
             '</div>',
             '',
@@ -1223,23 +2117,188 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
         print(f"[OK] Zapisano: {zal_path}")
 
 
+def generuj_kafelki_index(base_dir: Path):
+    """
+    Generuje kafelki dla docs/prawo/index.md na podstawie istniejących aktów.
+    Skanuje katalogi, pobiera metadane z API i generuje HTML kafelków.
+    """
+    # Konfiguracja aktów - ELI dla każdego katalogu
+    # Można rozszerzyć o plik config.yaml w przyszłości
+    AKTY_CONFIG = {
+        'prawo-budowlane': 'DU/2026/524',
+        'warunki-techniczne': 'DU/2019/1065',
+        'projekt-budowlany': 'DU/2022/1679',
+        'prawo_autorskie': 'DU/2025/24',
+        'o_planowaniu_zagospodarowaniu_przestrzennym': 'DU/2024/1130',
+        'bezpieczenstwo_higiena_pracy': 'DU/2003/1650',
+    }
+
+    kafelki = []
+
+    for katalog, eli in AKTY_CONFIG.items():
+        katalog_path = base_dir / katalog
+        if not katalog_path.exists():
+            print(f"[SKIP] Brak katalogu: {katalog}")
+            continue
+
+        print(f"[INFO] Pobieram metadane: {eli}")
+        try:
+            meta = pobierz_metadane(eli)
+        except Exception as e:
+            print(f"[ERROR] Nie można pobrać {eli}: {e}")
+            continue
+
+        tytul_pelny = meta.get('title', '')
+        typ = meta.get('type', '')
+        data = meta.get('announcementDate', '')
+        eli_str = meta.get('ELI', eli)
+
+        # Ekstrakcja krótkiego tytułu
+        tytul_krotki = ekstrakcja_krotki_tytul(tytul_pelny, typ)
+
+        # Formatuj Dz.U.
+        eli_parts = eli_str.split('/')
+        if len(eli_parts) == 3:
+            dziennik = f"Dz.U. {eli_parts[1]} poz. {eli_parts[2]}"
+        else:
+            dziennik = eli_str
+
+        # Policz jednostki strukturalne
+        zakres = policz_jednostki(katalog_path)
+
+        # Określ typ wyświetlany
+        typ_display = typ
+        if 'Obwieszczenie' in typ:
+            # Sprawdź czy to tekst jednolity ustawy czy rozporządzenia
+            if 'ustawy' in tytul_pelny.lower():
+                typ_display = 'Ustawa'
+            elif 'rozporządzenia' in tytul_pelny.lower():
+                typ_display = 'Rozporządzenie'
+
+        kafelek = f'''<a href="{katalog}/" class="prawo-kafelek">
+  <div class="kafelek-typ">{typ_display}</div>
+  <h3>{tytul_krotki}</h3>
+  <div class="kafelek-meta">
+    <span class="kafelek-dziennik">{dziennik}</span>
+    <span class="kafelek-data">t.j. {data}</span>
+  </div>
+  <div class="kafelek-zakres">{zakres}</div>
+</a>'''
+        kafelki.append(kafelek)
+        print(f"[OK] {katalog}: {tytul_krotki}")
+
+    return '\n\n'.join(kafelki)
+
+
+def policz_jednostki(katalog: Path) -> str:
+    """Liczy jednostki strukturalne w katalogu aktu."""
+    rozdzialy = 0
+    dzialy = 0
+    artykuly = 0
+    paragrafy = 0
+    zalaczniki = 0
+
+    for item in katalog.iterdir():
+        if item.is_dir():
+            nazwa = item.name
+            if nazwa.startswith('rozdzial-'):
+                rozdzialy += 1
+            elif nazwa.startswith('dzial-'):
+                dzialy += 1
+            elif nazwa.startswith('zalacznik-'):
+                zalaczniki += 1
+
+    # Policz artykuły/paragrafy z plików
+    for md_file in katalog.rglob('*.md'):
+        try:
+            content = md_file.read_text(encoding='utf-8')
+            artykuly += len(re.findall(r'class="prawo-artykul"', content))
+            paragrafy += len(re.findall(r'class="prawo-paragraf"', content))
+        except:
+            pass
+
+    # Zbuduj opis
+    parts = []
+    if artykuly > 0:
+        parts.append(f"Art. 1–{artykuly}")
+    if paragrafy > 0:
+        parts.append(f"§ 1–{paragrafy}")
+    if dzialy > 0:
+        parts.append(f"{dzialy} Działów")
+    if rozdzialy > 0:
+        parts.append(f"{rozdzialy} Rozdziałów")
+    if zalaczniki > 0:
+        parts.append(f"{zalaczniki} Załącznik{'ów' if zalaczniki > 1 else ''}")
+
+    return ' · '.join(parts) if parts else "—"
+
+
+def aktualizuj_index_prawo(base_dir: Path):
+    """Aktualizuje plik docs/prawo/index.md z nowymi kafelkami."""
+    index_path = base_dir / 'index.md'
+
+    if not index_path.exists():
+        print(f"[ERROR] Brak pliku: {index_path}")
+        return False
+
+    # Wczytaj istniejący plik
+    content = index_path.read_text(encoding='utf-8')
+
+    # Generuj nowe kafelki
+    print("\n=== Generowanie kafelków ===")
+    kafelki_html = generuj_kafelki_index(base_dir)
+
+    # Znajdź i zamień sekcję kafelków
+    # Szukamy: <div class="prawo-kafelki"> ... </div> przed <div class="prawo-zastrzezenia">
+    pattern = r'(<div class="prawo-kafelki">)(.*?)(</div>\s*<div class="prawo-zastrzezenia">)'
+
+    def replacement(match):
+        return f'{match.group(1)}\n\n{kafelki_html}\n{match.group(3)}'
+
+    new_content, count = re.subn(pattern, replacement, content, flags=re.DOTALL)
+
+    if count == 0:
+        print("[ERROR] Nie znaleziono sekcji kafelków w index.md")
+        return False
+
+    # Zapisz zaktualizowany plik
+    index_path.write_text(new_content, encoding='utf-8')
+    print(f"\n[OK] Zaktualizowano: {index_path}")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Konwerter aktów prawnych z API Sejmu do markdown',
         epilog='Przykłady:\n'
                '  python konwerter_sejm_api.py DU/2022/1679 -o projekt-budowlany\n'
-               '  python konwerter_sejm_api.py DU/2025/24 -o prawo_autorskie --refresh\n',
+               '  python konwerter_sejm_api.py DU/2025/24 -o prawo_autorskie --refresh\n'
+               '  python konwerter_sejm_api.py --gen-index   # Generuj kafelki w index.md\n',
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument('eli', help='Identyfikator ELI aktu (np. DU/2022/1679 lub DU/2025/24)')
-    parser.add_argument('--output', '-o', required=True, help='Nazwa katalogu wyjściowego')
+    parser.add_argument('eli', nargs='?', help='Identyfikator ELI aktu (np. DU/2022/1679)')
+    parser.add_argument('--output', '-o', help='Nazwa katalogu wyjściowego')
     parser.add_argument('--base-dir', '-b', default='../docs/prawo',
                         help='Bazowy katalog (domyślnie: ../docs/prawo)')
     parser.add_argument('--refresh', '-r', action='store_true',
                         help='Użyj PDF zamiast HTML (dla aktów bez textHTML)')
     parser.add_argument('--debug', action='store_true', help='Tryb debugowania')
+    parser.add_argument('--gen-index', action='store_true',
+                        help='Generuj kafelki w docs/prawo/index.md')
 
     args = parser.parse_args()
+
+    # Tryb generowania index.md
+    if args.gen_index:
+        base_dir = Path(args.base_dir)
+        aktualizuj_index_prawo(base_dir)
+        return
+
+    # Walidacja dla trybu konwersji
+    if not args.eli:
+        parser.error("Podaj ELI aktu lub użyj --gen-index")
+    if not args.output:
+        parser.error("Podaj --output dla konwersji aktu")
 
     print(f"Pobieranie metadanych: {args.eli}")
     metadane = pobierz_metadane(args.eli)

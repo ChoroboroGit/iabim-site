@@ -16,19 +16,19 @@ Zbiór aktualnych przepisów technicznych i prawnych dla branży budowlanej.
   <h3>Prawo budowlane</h3>
   <div class="kafelek-meta">
     <span class="kafelek-dziennik">Dz.U. 2026 poz. 524</span>
-    <span class="kafelek-data">t.j. 27.03.2026</span>
+    <span class="kafelek-data">t.j. 2026-03-27</span>
   </div>
-  <div class="kafelek-zakres">Art. 1–108 · 16 Rozdziałów</div>
+  <div class="kafelek-zakres">Art. 1–216</div>
 </a>
 
 <a href="warunki-techniczne/" class="prawo-kafelek">
   <div class="kafelek-typ">Rozporządzenie</div>
-  <h3>Warunki Techniczne</h3>
+  <h3>Warunki techniczne budynków</h3>
   <div class="kafelek-meta">
-    <span class="kafelek-dziennik">Dz.U. 2026 poz. 2016</span>
-    <span class="kafelek-data">z dnia 20.11.2026</span>
+    <span class="kafelek-dziennik">Dz.U. 2019 poz. 1065</span>
+    <span class="kafelek-data">t.j. 2019-04-08</span>
   </div>
-  <div class="kafelek-zakres">§ 1–395 · 13 Działów</div>
+  <div class="kafelek-zakres">§ 1–394</div>
 </a>
 
 <a href="projekt-budowlany/" class="prawo-kafelek">
@@ -36,21 +36,50 @@ Zbiór aktualnych przepisów technicznych i prawnych dla branży budowlanej.
   <h3>Zakres i forma projektu budowlanego</h3>
   <div class="kafelek-meta">
     <span class="kafelek-dziennik">Dz.U. 2022 poz. 1679</span>
-    <span class="kafelek-data">t.j. 12.07.2022</span>
+    <span class="kafelek-data">t.j. 2022-07-12</span>
   </div>
-  <div class="kafelek-zakres">§ 1–26 · 5 Rozdziałów · 2 Załączniki</div>
+  <div class="kafelek-zakres">§ 1–29 · 5 Rozdziałów · 2 Załączników</div>
 </a>
 
 <a href="prawo_autorskie/" class="prawo-kafelek">
   <div class="kafelek-typ">Ustawa</div>
   <h3>Prawo autorskie i prawa pokrewne</h3>
   <div class="kafelek-meta">
-    <span class="kafelek-dziennik">Dz.U. 1994 poz. 83</span>
-    <span class="kafelek-data">t.j. 04.02.1994</span>
+    <span class="kafelek-dziennik">Dz.U. 2025 poz. 24</span>
+    <span class="kafelek-data">t.j. 2024-12-06</span>
   </div>
-  <div class="kafelek-zakres">Art. 1–130 · 15 Rozdziałów</div>
+  <div class="kafelek-zakres">24 Rozdziałów</div>
 </a>
 
+<a href="o_planowaniu_zagospodarowaniu_przestrzennym/" class="prawo-kafelek">
+  <div class="kafelek-typ">Ustawa</div>
+  <h3>Planowanie i zagospodarowanie przestrzenne</h3>
+  <div class="kafelek-meta">
+    <span class="kafelek-dziennik">Dz.U. 2024 poz. 1130</span>
+    <span class="kafelek-data">t.j. 2024-06-21</span>
+  </div>
+  <div class="kafelek-zakres">12 Rozdziałów</div>
+</a>
+
+<a href="bezpieczenstwo_higiena_pracy/" class="prawo-kafelek">
+  <div class="kafelek-typ">Rozporządzenie</div>
+  <h3>Ogólne przepisy BHP</h3>
+  <div class="kafelek-meta">
+    <span class="kafelek-dziennik">Dz.U. 2003 poz. 1650</span>
+    <span class="kafelek-data">t.j. 2003-08-28</span>
+  </div>
+  <div class="kafelek-zakres">§ 1–196 · 6 Działów · 3 Załączników</div>
+</a>
+
+<a href="ustalania-geotechnicznych-warunkow/" class="prawo-kafelek">
+  <div class="kafelek-typ">Rozporządzenie</div>
+  <h3>Geotechniczne warunki posadawiania</h3>
+  <div class="kafelek-meta">
+    <span class="kafelek-dziennik">Dz.U. 2012 poz. 463</span>
+    <span class="kafelek-data">2012-04-25</span>
+  </div>
+  <div class="kafelek-zakres">§ 1–12</div>
+</a>
 </div>
 
 <div class="prawo-zastrzezenia">
@@ -83,7 +112,7 @@ Zbiór aktualnych przepisów technicznych i prawnych dla branży budowlanej.
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 1fr; /* wszystkie wiersze tej samej wysokości */
-  gap: 1.25rem;
+  gap: 0.6rem;
 }
 
 .prawo-kafelek {
@@ -127,7 +156,7 @@ Zbiór aktualnych przepisów technicznych i prawnych dla branży budowlanej.
 
 .prawo-kafelek h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   line-height: 1.3;
   flex-grow: 1;
 }
