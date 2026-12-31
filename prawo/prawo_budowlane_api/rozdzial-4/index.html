@@ -1,0 +1,1107 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="BIM Documentation for Industry – Revit • IFC • ISO 19650 • Automation (Python/pyRevit)">
+      
+      
+        <meta name="author" content="IABIM">
+      
+      
+        <link rel="canonical" href="https://iabim.eu/prawo/prawo_budowlane_api/rozdzial-4/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowlanych - IABIM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../prawo.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J7FDJWV784"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J7FDJWV784",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J7FDJWV784",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rozdzia-4" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="IABIM" class="md-header__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IABIM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowlanych
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="red"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="IABIM" class="md-nav__button md-logo" aria-label="IABIM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15h-2v2h2m0-6h-2v2h2m2 6h-8v-2h2v-2h-2v-2h2v-2h-2V9h8M10 7H8V5h2m0 6H8V9h2m0 6H8v-2h2m0 6H8v-2h2M6 7H4V5h2m0 6H4V9h2m0 6H4v-2h2m0 6H4v-2h2m6-10V3H2v18h20V7z"/></svg>
+
+    </a>
+    IABIM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Prawo
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wiedza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Centrum wiedzy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#oferta" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Oferta
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Portfolio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/#onas" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    O nas
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<p><a href="../" class="prawo-powrot">← Powrót do spisu</a></p>
+<h1 id="rozdzia-4">Rozdział 4</h1>
+<h2 id="postepowanie-poprzedzajace-rozpoczecie-robot-budowlanych">Postępowanie poprzedzające rozpoczęcie robót budowlanych</h2>
+<div class="prawo-dokument">
+  <div class="prawo-toc" id="prawo-toc">
+    <h4>Spis treści</h4>
+<div class="toc-lista">
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-1/">Rozdział 1 – Przepisy ogólne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-2/">Rozdział 2 – Samodzielne funkcje techniczne w budownictwie</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-3/">Rozdział 3 – Prawa i obowiązki uczestników procesu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple toc-current">
+        <a href="#">Rozdział 4 – Postępowanie poprzedzające rozpoczęcie robót budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-5/">Rozdział 5 – Rozpoczęcie i prowadzenie robót budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-5a/">Rozdział 5a – Dziennik budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-5b/">Rozdział 5b – Postępowanie w sprawie rozpoczęcia i prowadzenia robót budowlanych z naruszeniem ustawy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-5c/">Rozdział 5c – Zakończenie budowy</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-5d/">Rozdział 5d – Książka obiektu budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-6/">Rozdział 6 – Utrzymanie obiektów budowlanych</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-7/">Rozdział 7 – Katastrofa budowlana</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-7a/">Rozdział 7a – </a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-8/">Rozdział 8 – Organy administracji architektoniczno-budowlanej i nadzoru budowlanego</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-9/">Rozdział 9 – Przepisy karne</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-10/">Rozdział 10 – Odpowiedzialność zawodowa w budownictwie</a>
+      </div>
+      <div class="toc-rozdzial toc-simple ">
+        <a href="../rozdzial-11/">Rozdział 11 – Przepisy przejściowe i końcowe</a>
+      </div>
+    </div>
+  </div>
+
+  <article class="prawo-tresc">
+    <p id="arti-28" class="prawo-paragraf prawo-artykul" data-art="28"><a href="#arti-28" class="ref-paragraf">Art. <a href="#arti-28" class="prawo-ref-art">28</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Roboty budowlane można rozpocząć jedynie na podstawie decyzji o pozwoleniu na budowę, z zastrzeżeniem art. 29–31.</p>
+    <p class="prawo-ustep" data-ust="1a">1a. Decyzję o pozwoleniu na budowę wydaje organ administracji architektoniczno-budowlanej.</p>
+    <p class="prawo-ustep" data-ust="2">2. Stronami w postępowaniu w sprawie pozwolenia na budowę są: inwestor oraz właściciele, użytkownicy wieczyści lub zarządcy nieruchomości znajdujących się w obszarze oddziaływania obiektu.</p>
+    <p class="prawo-ustep" data-ust="3">3. Przepisu art. <a href="#arti-31" class="prawo-ref-art">31</a> Kodeksu postępowania administracyjnego nie stosuje się w postępowaniu w sprawie pozwolenia na budowę.</p>
+    <p class="prawo-ustep" data-ust="3a">3a. Do postępowania w sprawie pozwolenia na budowę, poprzedzonego decyzją o środowiskowych uwarunkowaniach, stosuje się przepisy art. 86g i art. 86h ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko (Dz. U. z 2024 r. poz. 1112, 1881 i 1940 oraz z 2025 r. poz. 1535).</p>
+    <p class="prawo-ustep" data-ust="4">4. Przepisów ust. 2 i 3 nie stosuje się w postępowaniu w sprawie pozwolenia na budowę wymagającym udziału społeczeństwa zgodnie z przepisami ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko.</p>
+    <p id="arti-29" class="prawo-paragraf prawo-artykul" data-art="29"><a href="#arti-29" class="ref-paragraf">Art. <a href="#arti-29" class="prawo-ref-art">29</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Nie wymaga decyzji o pozwoleniu na budowę, natomiast wymaga zgłoszenia, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30</a>, budowa:</p>
+    <p class="prawo-punkt" data-pkt="1">1) wolno stojących budynków mieszkalnych jednorodzinnych, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane;</p>
+    <p class="prawo-punkt" data-pkt="1a">1a) wolno stojących, niewięcej niż dwukondygnacyjnych budynków mieszkalnych jednorodzinnych o powierzchni zabudowy do 70 m2, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane, a budowa jest prowadzona w celu zaspokojenia własnych potrzeb mieszkaniowych inwestora;</p>
+    <p class="prawo-punkt" data-pkt="1b">1b) <sup class="fn-ref"><a href="#fn-15">[15]</a></sup> wolno stojących, niewięcej niż dwukondygnacyjnych budynków użyteczności publicznej o powierzchni użytkowej niewiększej niż 200 m2, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane;</p>
+    <p class="prawo-punkt" data-pkt="2">2) sieci:</p>
+    <p class="prawo-litera" data-lit="a">a) elektroenergetycznych obejmujących napięcie znamionowe niewyższe niż 15 kV,</p>
+    <p class="prawo-litera" data-lit="b">b) wodociągowych,</p>
+    <p class="prawo-litera" data-lit="c">c) kanalizacyjnych,</p>
+    <p class="prawo-litera" data-lit="d">d) cieplnych,</p>
+    <p class="prawo-litera" data-lit="e">e) gazowych o ciśnieniu roboczym niewyższym niż 0,5 MPa,</p>
+    <p class="prawo-litera" data-lit="f">f) wodorowych o ciśnieniu roboczym niewyższym niż 0,5 MPa;</p>
+    <p class="prawo-punkt" data-pkt="2a">2a) <sup class="fn-ref"><a href="#fn-16">[16]</a></sup> wolno stojących przydomowych budowli ochronnych o powierzchni użytkowej do 35 m2 przeznaczonych do ochrony użytkowników budynku mieszkalnego jednorodzinnego wraz z instalacjami i przyłączami niezbędnymi do ich użytkowania, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane;</p>
+    <p class="prawo-punkt" data-pkt="3">3) wolno stojących parterowych budynków stacji transformatorowych i kontenerowych stacji transformatorowych o powierzchni zabudowy do 35 m2;</p>
+    <p class="prawo-punkt" data-pkt="3a">3a) <sup class="fn-ref"><a href="#fn-17">[17]</a></sup> wolno stojących kontenerów telekomunikacyjnych o powierzchni zabudowy do 35 m2 wraz z instalacjami i przyłączami elektroenergetycznymi i telekomunikacyjnymi oraz związanymi z nimi sieciami;</p>
+    <p class="prawo-punkt" data-pkt="3b">3b) <sup class="fn-ref"><a href="#fn-17">[17]</a></sup> kontenerów telekomunikacyjnych o wysokości do 3 m i powierzchni zabudowy do 35 m2 wraz z instalacjami i przyłączami elektroenergetycznymi i telekomunikacyjnymi oraz związanymi z nimi sieciami;</p>
+    <p class="prawo-punkt" data-pkt="3c">3c) <sup class="fn-ref"><a href="#fn-17">[17]</a></sup> wolno stojących magazynów energii elektrycznej o pojemności nominalnej większej niż 300 kWh i niewiększej niż 2000 kWh;</p>
+    <p class="prawo-punkt" data-pkt="4">4) obiektów budowlanych, niewymienionych w pkt 2, 3 i 5–30 oraz w ust. 2, usytuowanych na terenach zamkniętych, ustalonych decyzją Ministra Obrony Narodowej lub ministra właściwego do spraw wewnętrznych, z wyłączeniem budynków mieszkalnych, zamieszkania zbiorowego oraz użyteczności publicznej;</p>
+    <p class="prawo-punkt" data-pkt="5">5) oczyszczalni ścieków o wydajności do 7,50 m3 na dobę;</p>
+    <p class="prawo-punkt" data-pkt="6">6) zbiorników bezodpływowych na nieczystości ciekłe o pojemności do 10 m3;</p>
+    <p class="prawo-punkt" data-pkt="7">7) tymczasowych obiektów budowlanych niepołączonych trwale z gruntem i przewidzianych do rozbiórki lub przeniesienia w inne miejsce – w terminie określonym w zgłoszeniu, ale niepóźniej niż przed upływem 180 dni od dnia rozpoczęcia budowy określonego w zgłoszeniu;</p>
+    <p class="prawo-punkt" data-pkt="8">8) pomostów o długości całkowitej do 25 m i wysokości, liczonej od korony pomostu do dna akwenu, do 2,50 m;</p>
+    <p class="prawo-punkt" data-pkt="9">9) instalacji zbiornikowych na gaz płynny z pojedynczym zbiornikiem o pojemności do 7 m3, przeznaczonych do zasilania instalacji gazowych w budynkach mieszkalnych jednorodzinnych;</p>
+    <p class="prawo-punkt" data-pkt="10">10) kanalizacji kablowej;</p>
+    <p class="prawo-punkt" data-pkt="11">11) zjazdów z dróg krajowych i wojewódzkich oraz zatok parkingowych na tych drogach;</p>
+    <p class="prawo-punkt" data-pkt="12">12) obiektów budowlanych służących bezpośrednio do wykonywania działalności regulowanej ustawą z dnia 9 czerwca 2011 r. – Prawo geologiczne i górnicze (Dz. U. z 2026 r. poz. 69) w zakresie poszukiwania i rozpoznawania złóż węglowodorów;</p>
+    <p class="prawo-punkt" data-pkt="13">13) obiektów budowlanych piętrzących wodę i upustowych o wysokości piętrzenia poniżej 1 m poza śródlądowymi drogami wodnymi oraz poza obszarem parków narodowych, rezerwatów przyrody i parków krajobrazowych oraz ich otulin;</p>
+    <p class="prawo-punkt" data-pkt="14">14) wolno stojących:</p>
+    <p class="prawo-litera" data-lit="a">a) parterowych budynków gospodarczych,</p>
+    <p class="prawo-litera" data-lit="b">b) garaży,</p>
+    <p class="prawo-litera" data-lit="c">c) wiat – o powierzchni zabudowy do 35 m2, przy czym łączna liczba tych obiektów na działce nie może przekraczać dwóch na każde 500 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="15">15) przydomowych:</p>
+    <p class="prawo-litera" data-lit="a">a) ganków,</p>
+    <p class="prawo-litera" data-lit="b">b) oranżerii (ogrodów zimowych) – o powierzchni zabudowy do 35 m2, przy czym łączna liczba tych obiektów na działce nie może przekraczać dwóch na każde 500 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="16">16) wolno stojących parterowych budynków rekreacji indywidualnej, o powierzchni zabudowy: 18)</p>
+    <p class="prawo-litera" data-lit="a">a) do 35 m2,</p>
+    <p class="prawo-litera" data-lit="b">b) powyżej 35 m2, ale niewięcej niż 70 m2, przy rozpiętości elementów konstrukcyjnych do 6 m i wysięgu wsporników do 2 m – przy czym liczba tych budynków na działce nie może być większa niż jeden na każde 500 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="17">17) parterowych budynków o powierzchni zabudowy do 35 m2, służących jako zaplecze do bieżącego utrzymania linii kolejowych, położonych na terenach stanowiących własność Skarbu Państwa, sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="18">18) gospodarczych obiektów budowlanych o powierzchni zabudowy do 35 m2, przy rozpiętości konstrukcji niewiększej niż 4,80 m, oraz stawów i zbiorników wodnych o powierzchni nieprzekraczającej 500 m2 i głębokości nieprzekraczającej 2 m od naturalnej powierzchni terenu, przeznaczonych wyłącznie na cele gospodarki leśnej i położonych na gruntach leśnych Skarbu Państwa, sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="19">19) stanowisk postojowych dla samochodów osobowych do 10 stanowisk włącznie, sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="20">20) <sup class="fn-ref"><a href="#fn-19">[19]</a></sup> boisk szkolnych oraz boisk, kortów tenisowych i bieżni służących do uprawiania sportu lub rekreacji;</p>
+    <p class="prawo-punkt" data-pkt="21">21) ogrodzeń o wysokości powyżej 2,20 m;</p>
+    <p class="prawo-punkt" data-pkt="22">22) <sup class="fn-ref"><a href="#fn-20">[20]</a></sup> przydomowych tarasów naziemnych o powierzchni zabudowy większej niż 35 m2:</p>
+    <p class="prawo-litera" data-lit="a">a) niezadaszonych,</p>
+    <p class="prawo-litera" data-lit="b">b) zadaszonych, o powierzchni dachu niewiększej niż 50 m2;</p>
+    <p class="prawo-punkt" data-pkt="23">23) przyłączy:</p>
+    <p class="prawo-litera" data-lit="a">a) elektroenergetycznych,</p>
+    <p class="prawo-litera" data-lit="b">b) wodociągowych,</p>
+    <p class="prawo-litera" data-lit="c">c) kanalizacyjnych,</p>
+    <p class="prawo-litera" data-lit="d">d) gazowych,</p>
+    <p class="prawo-litera" data-lit="e">e) cieplnych,</p>
+    <p class="prawo-litera" data-lit="f">f) telekomunikacyjnych,</p>
+    <p class="prawo-litera" data-lit="g">g) wodorowych – z zastrzeżeniem art. <a href="#arti-29a" class="prawo-ref-art">29a</a>;</p>
+    <p class="prawo-punkt" data-pkt="25">25) <sup class="fn-ref"><a href="#fn-21">[21]</a></sup> stacji ładowania w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 27</a> ustawy z dnia 11 stycznia 2018 r. o elektromobilności i paliwach alternatywnych (Dz. U. z 2024 r. poz. 1289, 1853 i 1881), z wyłączeniem infrastruktury ładowania drogowego transportu publicznego w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 3</a> tej ustawy, z uwzględnieniem art. <a href="#arti-29a" class="prawo-ref-art">29a</a>;</p>
+    <p class="prawo-punkt" data-pkt="26">26) niecek dezynfekcyjnych, w tym niecek dezynfekcyjnych z zadaszeniem;</p>
+    <p class="prawo-punkt" data-pkt="27">27) podbudowy słupowej dla telekomunikacyjnych linii kablowych oraz linii elektroenergetycznych;</p>
+    <p class="prawo-punkt" data-pkt="28">28) obiektów małej architektury w miejscach publicznych;</p>
+    <p class="prawo-punkt" data-pkt="29">29) obiektów gospodarczych związanych z produkcją rolną i uzupełniających zabudowę zagrodową w ramach istniejącej działki siedliskowej:</p>
+    <p class="prawo-litera" data-lit="a">a) płyt do składowania obornika,</p>
+    <p class="prawo-litera" data-lit="b">b) szczelnych zbiorników na gnojówkę lub gnojowicę,</p>
+    <p class="prawo-litera" data-lit="c">c) naziemnych silosów na materiały sypkie, o pojemności do 250 m3 i wysokości niewiększej niż 15 m,</p>
+    <p class="prawo-litera" data-lit="d">d) silosów na kiszonkę, e)<sup class="fn-ref"><a href="#fn-22">[22]</a></sup> bezodpływowych zbiorników na wody opadowe lub roztopowe o pojemności większej niż 5 m3 i niewiększej niż 30 m3;</p>
+    <p class="prawo-punkt" data-pkt="30">30) stacji regazyfikacji LNG o pojemności zbiornika magazynowania gazu do 10 m3;</p>
+    <p class="prawo-punkt" data-pkt="30a">30a) stacji regazyfikacji LNG o pojemności zbiornika magazynowania gazu równej lub przekraczającej 10 m3, stanowiących tymczasowe obiekty budowlane niepołączone trwale z gruntem i przewidziane do rozbiórki lub przeniesienia w inne miejsce – w terminie określonym w zgłoszeniu, ale niepóźniej niż przed upływem 2 lat od dnia rozpoczęcia budowy określonego w zgłoszeniu;</p>
+    <p class="prawo-punkt" data-pkt="31">31) stawów i zbiorników wodnych o powierzchni przekraczającej 1000 m2 i nieprzekraczającej 5000 m2 oraz głębokości nieprzekraczającej 3 m, położonych w całości na gruntach rolnych;</p>
+    <p class="prawo-punkt" data-pkt="32">32) jednokondygnacyjnych budynków gospodarczych i wiat o prostej konstrukcji, związanych z produkcją rolną, o powierzchni zabudowy do 300 m2, przy rozpiętości konstrukcji niewiększej niż 7 m i wysokości niewiększej niż 7 m, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane;</p>
+    <p class="prawo-punkt" data-pkt="33">33) obiektów budowlanych służących przechowywaniu zboża o maksymalnej pojemności 5000 t, usytuowanych w całości w granicach administracyjnych portów morskich o podstawowym znaczeniu dla gospodarki narodowej, w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 3</a> ustawy z dnia 20 grudnia 1996 r. o portach i przystaniach morskich (Dz. U. z 2023 r. poz. 1796 oraz z 2026 r. poz. 176);</p>
+    <p class="prawo-punkt" data-pkt="34">34) instalacji do wytwarzania wodoru w procesie elektrolizy wraz z infrastrukturą towarzyszącą o łącznej mocy nieprzekraczającej 10 MW;</p>
+    <p class="prawo-punkt" data-pkt="35">35) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> kolumbariów na terenie cmentarza o powierzchni zabudowy niewiększej niż 15 m2 i wysokości niewiększej niż 3 m;</p>
+    <p class="prawo-punkt" data-pkt="36">36) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> przepustów o długości niewiększej niż 20 m oraz przekroju wewnętrznym niemniejszym niż 0,85 m2 i niewiększym niż 3 m2;</p>
+    <p class="prawo-punkt" data-pkt="37">37) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> wylotów do cieków naturalnych;</p>
+    <p class="prawo-punkt" data-pkt="38">38) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> bezodpływowych zbiorników na wody opadowe lub roztopowe o łącznej pojemności większej niż 5 m3 i niewiększej niż 15 m3;</p>
+    <p class="prawo-punkt" data-pkt="39">39) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> wież lub masztów Kolejowego Systemu Ruchomej Łączności Radiowej (RMR) służących realizacji zadań zarządcy infrastruktury kolejowej, o których mowa w art. <a href="../rozdzial-1/#arti-5" class="prawo-ref-art">5</a> ustawy z dnia 28 marca 2003 r. o transporcie kolejowym (Dz. U. z 2025 r. poz. 1234 oraz z 2026 r. poz. 41), realizowanych na obszarze kolejowym w rozumieniu art. <a href="../rozdzial-1/#arti-4" class="prawo-ref-art">4 pkt 8</a> tej ustawy;</p>
+    <p class="prawo-punkt" data-pkt="40">40) <sup class="fn-ref"><a href="#fn-23">[23]</a></sup> wolno stojących magazynów energii elektrycznej o pojemności nominalnej większej niż 30 kWh i niewiększej niż 300 kWh.</p>
+    <p class="prawo-ustep" data-ust="2">2. Nie wymaga decyzji o pozwoleniu na budowę oraz zgłoszenia, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30</a>, budowa:</p>
+    <p class="prawo-punkt" data-pkt="1">1) obiektów gospodarczych związanych z produkcją rolną i uzupełniających zabudowę zagrodową w ramach istniejącej działki siedliskowej:</p>
+    <p class="prawo-litera" data-lit="a">a) parterowych budynków gospodarczych o powierzchni zabudowy do 35 m2, przy rozpiętości konstrukcji niewiększej niż 4,80 m,</p>
+    <p class="prawo-litera" data-lit="b">b) suszarni kontenerowych o powierzchni zabudowy do 21 m2, c)<sup class="fn-ref"><a href="#fn-24">[24]</a></sup> bezodpływowych zbiorników na wody opadowe lub roztopowe o pojemności niewiększej niż 5 m3;</p>
+    <p class="prawo-punkt" data-pkt="2">2) wiat o powierzchni zabudowy do 50 m2, sytuowanych na działce, na której znajduje się budynek mieszkalny, lub przeznaczonej pod budownictwo mieszkaniowe, przy czym łączna liczba tych wiat na działce nie może przekraczać dwóch na każde 1000 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="3">3) wolno stojących altan o powierzchni zabudowy do 35 m2, przy czym łączna liczba tych obiektów na działce nie może przekraczać dwóch na każde 500 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="4">4) altan działkowych i obiektów gospodarczych, o których mowa w ustawie z dnia 13 grudnia 2013 r. o rodzinnych ogrodach działkowych (Dz. U. z 2021 r. poz. 1073);</p>
+    <p class="prawo-punkt" data-pkt="5">5) wiat przystankowych i peronowych;</p>
+    <p class="prawo-punkt" data-pkt="6">6) parterowych budynków o powierzchni zabudowy do 35 m2, służących jako zaplecze do bieżącego utrzymania linii kolejowych, położonych na terenach stanowiących własność Skarbu Państwa, z wyjątkiem budynków sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="7">7) stanowisk postojowych dla samochodów osobowych do 10 stanowisk włącznie, z wyjątkiem sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="8">8) gospodarczych obiektów budowlanych o powierzchni zabudowy do 35 m2, przy rozpiętości konstrukcji niewiększej niż 4,80 m, oraz stawów i zbiorników wodnych o powierzchni nieprzekraczającej 500 m2 i głębokości nieprzekraczającej 2 m od naturalnej powierzchni terenu przeznaczonych wyłącznie na cele gospodarki leśnej i położonych na gruntach leśnych Skarbu Państwa, z wyjątkiem sytuowanych na obszarze Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="9">9) wolno stojących kabin telefonicznych, szaf i słupków telekomunikacyjnych;</p>
+    <p class="prawo-punkt" data-pkt="10">10) parkometrów z własnym zasilaniem;</p>
+    <p class="prawo-punkt" data-pkt="11">11) zjazdów z dróg powiatowych i gminnych oraz zatok parkingowych na tych drogach;</p>
+    <p class="prawo-punkt" data-pkt="12">12) przepustów o przekroju wewnętrznym do 0,85 m2;</p>
+    <p class="prawo-punkt" data-pkt="13">13) <sup class="fn-ref"><a href="#fn-25">[25]</a></sup> basenów i oczek wodnych o powierzchni niewiększej niż 50 m2 przy budynkach mieszkalnych jednorodzinnych oraz przy budynkach rekreacji indywidualnej;</p>
+    <p class="prawo-punkt" data-pkt="14">14) obiektów budowlanych będących urządzeniami melioracji wodnych;</p>
+    <p class="prawo-punkt" data-pkt="15">15) opasek brzegowych oraz innych sztucznych, powierzchniowych lub liniowych umocnień brzegów rzek i potoków górskich oraz brzegu morskiego, brzegu morskich wód wewnętrznych, niestanowiących konstrukcji oporowych;</p>
+    <p class="prawo-punkt" data-pkt="16">16) pochylni przeznaczonych dla osób niepełnosprawnych;</p>
+    <p class="prawo-punkt" data-pkt="17">17) telekomunikacyjnych linii kablowych;</p>
+    <p class="prawo-punkt" data-pkt="17a">17a) sieci elektroenergetycznych obejmujących napięcie znamionowe niewyższe niż 1 kV na istniejącej podbudowie słupowej;</p>
+    <p class="prawo-punkt" data-pkt="18">18) urządzeń pomiarowych, wraz z ogrodzeniami i drogami wewnętrznymi, Państwowego Gospodarstwa Wodnego Wody Polskie, państwowej służby hydrologiczno-meteorologicznej i państwowej służby geologicznej: a)<sup class="fn-ref"><a href="#fn-26">[26]</a></sup> stacji i posterunków: wodowskazowych, meteorologicznych, opadowych oraz wód podziemnych, b)<sup class="fn-ref"><a href="#fn-26">[26]</a></sup> stacji i punktów: obserwacyjnych stanów wód podziemnych oraz monitoringu jakości wód powierzchniowych i podziemnych,</p>
+    <p class="prawo-litera" data-lit="c">c) piezometrów obserwacyjnych i obudowanych źródeł;</p>
+    <p class="prawo-punkt" data-pkt="18a">18a) urządzeń pomiarowych wielkości przepływu wód i jakości wód w zakresie przewodności elektrolitycznej właściwej i temperatury umożliwiających szacowanie sumarycznego stężenia chlorków i siarczanów;</p>
+    <p class="prawo-punkt" data-pkt="18b">18b) <sup class="fn-ref"><a href="#fn-27">[27]</a></sup> obiektów kontenerowych lub urządzeń pomiarowych będących punktem pomiarowym państwowego monitoringu środowiska wraz z ogrodzeniem o wysokości nieprzekraczającej 2,20 m;</p>
+    <p class="prawo-punkt" data-pkt="19">19) obiektów małej architektury, z wyjątkiem obiektów małej architektury w miejscach publicznych;</p>
+    <p class="prawo-punkt" data-pkt="20">20) ogrodzeń o wysokości nieprzekraczającej 2,20 m;</p>
+    <p class="prawo-punkt" data-pkt="21">21) obiektów przeznaczonych do czasowego użytkowania w trakcie realizacji robót budowlanych, położonych na terenie budowy, oraz ustawianie barakowozów używanych przy wykonywaniu robót budowlanych, badaniach geologicznych i pomiarach geodezyjnych;</p>
+    <p class="prawo-punkt" data-pkt="22">22) tymczasowych obiektów budowlanych stanowiących wyłącznie eksponaty wystawowe, niepełniących jakichkolwiek funkcji użytkowych, usytuowanych na terenach przeznaczonych na ten cel;</p>
+    <p class="prawo-punkt" data-pkt="23">23) znaków geodezyjnych, a także obiektów triangulacyjnych, poza obszarem parków narodowych i rezerwatów przyrody;</p>
+    <p class="prawo-punkt" data-pkt="24">24) <sup class="fn-ref"><a href="#fn-28">[28]</a></sup> poligonowych obiektów budowlanych, stanowisk obronnych, przepraw, budowli ziemnych, budowli fortyfikacyjnych i ochronnych, wraz z instalacjami i przyłączami oraz związanymi z nimi sieciami, lokalizowanych na terenach zamkniętych, z wyłączeniem terenów zamkniętych, przez które przebiegają linie kolejowe;</p>
+    <p class="prawo-punkt" data-pkt="25">25) obudowy ujęć wód podziemnych;</p>
+    <p class="prawo-punkt" data-pkt="27">27) urządzeń sytuowanych w pasie drogowym dróg publicznych, wraz z fundamentami, konstrukcjami wsporczymi oraz przynależnymi elementami wyposażenia:</p>
+    <p class="prawo-litera" data-lit="a">a) służących do zarządzania drogami, w tym do wdrażania inteligentnych systemów transportowych,</p>
+    <p class="prawo-litera" data-lit="b">b) służących do zarządzania ruchem drogowym, w tym urządzeń bezpieczeństwa ruchu drogowego,</p>
+    <p class="prawo-litera" data-lit="c">c) o których mowa w art. 13o ust. 1 i art. 20g ust. 1 ustawy z dnia 21 marca 1985 r. o drogach publicznych;</p>
+    <p class="prawo-punkt" data-pkt="28">28) bankomatów, biletomatów, wpłatomatów, automatów sprzedających, automatów przechowujących przesyłki lub automatów służących do wykonywania innego rodzaju usług o wysokości do 3 m włącznie;</p>
+    <p class="prawo-punkt" data-pkt="29">29) <sup class="fn-ref"><a href="#fn-29">[29]</a></sup> hangarów, garaży, magazynów i hal o powierzchni nieprzekraczającej 600 m2, obiektów kontenerowych, płaszczyzn postojowych wraz z instalacjami i przyłączami oraz związanymi z nimi sieciami, lokalizowanych na terenach zamkniętych, z wyłączeniem terenów zamkniętych, przez które przebiegają linie kolejowe;</p>
+    <p class="prawo-punkt" data-pkt="30">30) naziemnych zbiorników będących obiektami budowlanymi, służących do przechowywania paliw płynnych klasy III, na potrzeby własne użytkownika, o pojemności do 5 m3;</p>
+    <p class="prawo-punkt" data-pkt="31">31) <sup class="fn-ref"><a href="#fn-30">[30]</a></sup> przydomowych tarasów naziemnych o powierzchni zabudowy niewiększej niż 35 m2:</p>
+    <p class="prawo-litera" data-lit="a">a) niezadaszonych,</p>
+    <p class="prawo-litera" data-lit="b">b) zadaszonych, o powierzchni dachu niewiększej niż 35 m2;</p>
+    <p class="prawo-punkt" data-pkt="32">32) stawów i zbiorników wodnych o powierzchni nieprzekraczającej 1000 m2 i głębokości nieprzekraczającej 3 m, położonych w całości na gruntach rolnych;</p>
+    <p class="prawo-punkt" data-pkt="33">33) jednokondygnacyjnych budynków gospodarczych i wiat o prostej konstrukcji, związanych z produkcją rolną, o powierzchni zabudowy do 150 m2, przy rozpiętości konstrukcji niewiększej niż 6 m i wysokości niewiększej niż 7 m, których obszar oddziaływania mieści się w całości na działce lub działkach, na których zostały zaprojektowane;</p>
+    <p class="prawo-punkt" data-pkt="34">34) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> szatni, zadaszeń lub trybun służących celom sportowym i rekreacyjnym przy obiektach, o których mowa w ust. 1 pkt 20, o powierzchni zabudowy niewiększej niż 25 m2 i wysokości niewiększej niż 3 m, przy czym łączna liczba wszystkich tych obiektów budowlanych na działce nie może przekraczać 5 na każde 10 000 m2 powierzchni działki;</p>
+    <p class="prawo-punkt" data-pkt="35">35) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> położonych na terenie rodzinnych ogrodów działkowych:</p>
+    <p class="prawo-litera" data-lit="a">a) basenów o powierzchni niewiększej niż 15 m2,</p>
+    <p class="prawo-litera" data-lit="b">b) oczek wodnych o powierzchni niewiększej niż 10 m2 i głębokości niewiększej niż 1 m;</p>
+    <p class="prawo-punkt" data-pkt="36">36) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> bezodpływowych zbiorników na wody opadowe lub roztopowe o łącznej pojemności niewiększej niż 5 m3;</p>
+    <p class="prawo-punkt" data-pkt="37">37) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> wolno stojących masztów o wysokości niewiększej niż 7 m:</p>
+    <p class="prawo-litera" data-lit="a">a) flagowych,</p>
+    <p class="prawo-litera" data-lit="b">b) bezodciągowych przeznaczonych do instalowania na nich urządzeń radiokomunikacyjnych, urządzeń monitoringu lub urządzeń informacji pasażerskiej – z wyjątkiem masztów sytuowanych na obszarze objętym planem generalnym lotniska użytku publicznego;</p>
+    <p class="prawo-punkt" data-pkt="38">38) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> konstrukcji oporowych o wysokości niewiększej niż 0,80 m;</p>
+    <p class="prawo-punkt" data-pkt="39">39) <sup class="fn-ref"><a href="#fn-31">[31]</a></sup> wolno stojących magazynów energii elektrycznej o pojemności nominalnej niewiększej niż 30 kWh.</p>
+    <p class="prawo-ustep" data-ust="3">3. Nie wymaga decyzji o pozwoleniu na budowę, natomiast wymaga zgłoszenia, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30</a>, wykonywanie robót budowlanych polegających na:</p>
+    <p class="prawo-punkt" data-pkt="1">1) przebudowie:</p>
+    <p class="prawo-litera" data-lit="a">a) przegród zewnętrznych oraz elementów konstrukcyjnych budynków mieszkalnych jednorodzinnych, o ile nie prowadzi ona do zwiększenia obszaru oddziaływania obiektu poza działkę, na której budynek jest usytuowany, aa)<sup class="fn-ref"><a href="#fn-32">[32]</a></sup> przegród zewnętrznych oraz elementów konstrukcyjnych budowli ochronnych, o których mowa w ust. 1 pkt 2a, o ile nie prowadzi ona do zwiększenia obszaru oddziaływania obiektu poza działkę lub działki, na których obiekt jest usytuowany, b)<sup class="fn-ref"><a href="#fn-33">[33]</a></sup> obiektów, o których mowa w ust. 1 pkt 2, 3–3b, 9, 11–13, 22 lit. b, 30 i 35–38,</p>
+    <p class="prawo-litera" data-lit="c">c) sieci gazowych, sieci wodorowych oraz sieci elektroenergetycznych innych niż wymienione w ust. 1 pkt 2 lit. a, e i f;</p>
+    <p class="prawo-litera" data-lit="d">d) dróg, torów kolejowych i urządzeń z nimi związanych, torów tramwajowych i urządzeń z nimi związanych,</p>
+    <p class="prawo-litera" data-lit="e">e) polegającej na dociepleniu budynków o wysokości powyżej 12 m i niewyższych niż 25 m,</p>
+    <p class="prawo-litera" data-lit="f">f) instalacji odnawialnego źródła energii w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 13</a> ustawy z dnia 20 lutego 2015 r. o odnawialnych źródłach energii (Dz. U. z 2026 r. poz. 68), zwanej dalej „instalacją odnawialnego źródła energii”, o łącznej mocy zainstalowanej elektrycznej niewiększej niż 1 MW wykorzystującej hydroenergię do wytwarzania energii elektrycznej;</p>
+    <p class="prawo-punkt" data-pkt="2">2) remoncie:</p>
+    <p class="prawo-litera" data-lit="a">a) budowli, których budowa wymaga uzyskania decyzji o pozwoleniu na budowę,</p>
+    <p class="prawo-litera" data-lit="b">b) budynków, których budowa wymaga uzyskania decyzji o pozwoleniu na budowę – w zakresie przegród zewnętrznych albo elementów konstrukcyjnych;</p>
+    <p class="prawo-punkt" data-pkt="3">3) instalowaniu: a)<sup class="fn-ref"><a href="#fn-34">[34]</a></sup> na obiektach budowlanych stanowiących całość techniczno-użytkową albo niestanowiących takiej całości urządzeń technicznych lub ich elementów, w tym instalacji radiokomunikacyjnych, przez które należy rozumieć niestanowiące budowli urządzenia techniczne, takie jak stacje bazowe telefonii komórkowej, stacje telewizyjne, stacje radiofoniczne, urządzenia łączności radiowej, radionawigacyjnej i radiolokacyjnej, w których skład wchodzą urządzenia radiowe, zasilające i inny osprzęt oraz antenowe konstrukcje wsporcze, o wysokości większej niż 3 m i niewiększej niż 12 m,</p>
+    <p class="prawo-litera" data-lit="b">b) krat na budynkach mieszkalnych wielorodzinnych, użyteczności publicznej i zamieszkania zbiorowego,</p>
+    <p class="prawo-litera" data-lit="c">c) tablic i urządzeń reklamowych, z wyjątkiem reklam świetlnych i podświetlanych usytuowanych poza obszarem zabudowanym w rozumieniu przepisów o ruchu drogowym,</p>
+    <p class="prawo-litera" data-lit="d">d) wewnątrz i na zewnątrz użytkowanego budynku instalacji gazowych, e)<sup class="fn-ref"><a href="#fn-35">[35]</a></sup> instalacji odnawialnego źródła energii o rocznej wydajności biogazu rolniczego do 200 000 m3 oraz mikroinstalacji do wytwarzania energii elektrycznej z biogazu rolniczego, o których mowa w art. <a href="../rozdzial-3/#arti-19" class="prawo-ref-art">19 ust. 1</a> ustawy z dnia 20 lutego 2015 r. o odnawialnych źródłach energii,</p>
+    <p class="prawo-litera" data-lit="f">f) urządzeń do oczyszczania wodoru o przepustowości niewiększej niż 250 kg wodoru na dobę, g)<sup class="fn-ref"><a href="#fn-36">[36]</a></sup> na obiekcie budowlanym urządzeń technicznych wraz z masztami służących do wytwarzania energii elektrycznej z energii wiatru o mocy niewiększej niż moc mikroinstalacji w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 19</a> ustawy z dnia 20 lutego 2015 r. o odnawialnych źródłach energii oraz o łącznej wysokości większej niż 3 m i niewiększej niż 12 m, z wyjątkiem obiektów sytuowanych na obszarze objętym planem generalnym lotniska użytku publicznego, h)<sup class="fn-ref"><a href="#fn-36">[36]</a></sup> magazynów energii elektrycznej o pojemności nominalnej większej niż 30 kWh i niewiększej niż 300 kWh.</p>
+    <p class="prawo-ustep" data-ust="4">4. Nie wymaga decyzji o pozwoleniu na budowę oraz zgłoszenia, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30</a>, wykonywanie robót budowlanych polegających na:</p>
+    <p class="prawo-punkt" data-pkt="1">1) przebudowie:</p>
+    <p class="prawo-litera" data-lit="a">a) budynków, których budowa wymaga uzyskania decyzji o pozwoleniu na budowę, oraz budynków mieszkalnych jednorodzinnych, z wyłączeniem przebudowy przegród zewnętrznych oraz elementów konstrukcyjnych, aa)<sup class="fn-ref"><a href="#fn-37">[37]</a></sup> budowli ochronnych, o których mowa w ust. 1 pkt 2a, z wyłączeniem przebudowy przegród zewnętrznych oraz elementów konstrukcyjnych, b)<sup class="fn-ref"><a href="#fn-38">[38]</a></sup> obiektów, o których mowa w ust. 1 pkt 4–8, 10, 14–29 i 39 oraz w ust. 2,</p>
+    <p class="prawo-litera" data-lit="c">c) polegającej na dociepleniu budynków o wysokości nieprzekraczającej 12 m,</p>
+    <p class="prawo-litera" data-lit="d">d) urządzeń budowlanych;</p>
+    <p class="prawo-punkt" data-pkt="2">2) remoncie:</p>
+    <p class="prawo-litera" data-lit="a">a) obiektów budowlanych, z wyłączeniem remontu: – budowli, których budowa wymaga decyzji o pozwoleniu na budowę, – budynków, których budowa wymaga decyzji o pozwoleniu na budowę – w zakresie przegród zewnętrznych albo elementów konstrukcyjnych,</p>
+    <p class="prawo-litera" data-lit="b">b) urządzeń budowlanych;</p>
+    <p class="prawo-punkt" data-pkt="3">3) instalowaniu: a)<sup class="fn-ref"><a href="#fn-39">[39]</a></sup> na obiektach budowlanych stanowiących całość techniczno-użytkową albo niestanowiących takiej całości urządzeń technicznych lub ich elementów, w tym instalacji radiokomunikacyjnych, przez które należy rozumieć niestanowiące budowli urządzenia techniczne, takie jak stacje bazowe telefonii komórkowej, stacje telewizyjne, stacje radiofoniczne, urządzenia łączności radiowej, radionawigacyjnej i radiolokacyjnej, w których skład wchodzą urządzenia radiowe, zasilające i inny osprzęt oraz antenowa konstrukcja wsporcza, o wysokości niewiększej niż 3 m,</p>
+    <p class="prawo-litera" data-lit="b">b) krat na obiektach budowlanych, z wyłączeniem instalowania krat na budynkach mieszkalnych wielorodzinnych, użyteczności publicznej i zamieszkania zbiorowego, c)<sup class="fn-ref"><a href="#fn-40">[40]</a></sup> pomp ciepła, wolno stojących kolektorów słonecznych, urządzeń fotowoltaicznych o mocy zainstalowanej elektrycznej niewiększej niż 150 kW, magazynów energii elektrycznej o pojemności nominalnej niewiększej niż 30 kWh, z zastrzeżeniem że do urządzeń fotowoltaicznych o mocy zainstalowanej elektrycznej większej niż 6,5 kW stosuje się obowiązek uzgodnienia z rzeczoznawcą do spraw zabezpieczeń przeciwpożarowych pod względem zgodności z wymaganiami ochrony przeciwpożarowej, zwany dalej „uzgodnieniem pod względem ochrony przeciwpożarowej”, projektu tych urządzeń oraz zawiadomienia organów Państwowej Straży Pożarnej o zakończeniu instalowania tych urządzeń i rozpoczęciu ich użytkowania, wraz z zawiadomieniem przekazuje się tym organom plan urządzenia fotowoltaicznego dla ekip ratowniczych,</p>
+    <p class="prawo-litera" data-lit="d">d) wewnątrz i na zewnątrz użytkowanego budynku instalacji, z wyłączeniem instalacji gazowych,</p>
+    <p class="prawo-litera" data-lit="e">e) punktów dostępu bezprzewodowego o bliskim zasięgu, o których mowa w art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 ust. 1 pkt 11</a> ustawy z dnia 7 maja 2010 r. o wspieraniu rozwoju usług i sieci telekomunikacyjnych (Dz. U. z 2025 r. poz. 311 i 1019 oraz z 2026 r. poz. 203), f)<sup class="fn-ref"><a href="#fn-41">[41]</a></sup> na obiekcie budowlanym urządzeń technicznych wraz z masztami służących do wytwarzania energii elektrycznej z energii wiatru o mocy niewiększej niż moc mikroinstalacji w rozumieniu art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 19</a> ustawy z dnia 20 lutego 2015 r. o odnawialnych źródłach energii oraz o łącznej wysokości niewiększej niż 3 m, z wyjątkiem obiektów sytuowanych na obszarze objętym planem generalnym lotniska użytku publicznego, g)<sup class="fn-ref"><a href="#fn-41">[41]</a></sup> dodatkowych kabli w użytkowanych sieciach i kanałach technologicznych w rozumieniu art. <a href="../rozdzial-1/#arti-4" class="prawo-ref-art">4 pkt 15a</a> ustawy z dnia 21 marca 1985 r. o drogach publicznych, w pasie drogowym;</p>
+    <p class="prawo-punkt" data-pkt="4">4) <sup class="fn-ref"><a href="#fn-42">[42]</a></sup> utwardzaniu powierzchni gruntu na działkach budowlanych oraz terenach zamkniętych.</p>
+    <p class="prawo-ustep" data-ust="5">5. Inwestor zamiast dokonania zgłoszenia dotyczącego budowy, o której mowa w ust. 1, lub robót budowlanych, o których mowa w ust. 3, może wystąpić z wnioskiem o wydanie decyzji o pozwoleniu na budowę.</p>
+    <p class="prawo-ustep" data-ust="5a">5a. Jeżeli wykonywanie robót budowlanych, o których mowa w ust. 1‒4, wymaga uzyskania zgody na odstępstwo od przepisów techniczno-budowlanych, o której mowa w art. <a href="../rozdzial-1/#arti-9" class="prawo-ref-art">9</a>, inwestor występuje z wnioskiem o wydanie decyzji o pozwoleniu na budowę.</p>
+    <p class="prawo-ustep" data-ust="6">6. Decyzji o pozwoleniu na budowę wymagają przedsięwzięcia, które wymagają przeprowadzenia oceny oddziaływania na środowisko, oraz przedsięwzięcia wymagające przeprowadzenia oceny oddziaływania na obszar Natura 2000, zgodnie z art. <a href="../rozdzial-5c/#arti-59" class="prawo-ref-art">59</a> ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko, z wyłączeniem przedsięwzięć, o których mowa w ust. 1 pkt 17–19.</p>
+    <p class="prawo-ustep" data-ust="7">7. Roboty budowlane, o których mowa w ust. 1–4, wykonywane:</p>
+    <p class="prawo-punkt" data-pkt="1">1) przy obiekcie budowlanym wpisanym do rejestru zabytków – wymagają decyzji o pozwoleniu na budowę,</p>
+    <p class="prawo-punkt" data-pkt="2">2) na obszarze wpisanym do rejestru zabytków – wymagają dokonania zgłoszenia – przy czym do wniosku o decyzję o pozwoleniu na budowę oraz zgłoszenia należy dołączyć pozwolenie właściwego wojewódzkiego konserwatora zabytków wydane na podstawie przepisów o ochronie zabytków i opiece nad zabytkami.<sup class="fn-ref"><a href="#fn-43">[43]</a></sup> – przy czym do wniosku o decyzję o pozwoleniu na budowę oraz zgłoszenia należy dołączyć pozwolenie właściwego wojewódzkiego konserwatora zabytków wydane na podstawie przepisów o ochronie zabytków i opiece nad zabytkami albo zaświadczenie wojewódzkiego konserwatora zabytków o dokonaniu zgłoszenia na podstawie przepisów o ochronie zabytków i opiece nad zabytkami, wobec którego wojewódzki konserwator zabytków nie wniósł sprzeciwu.<sup class="fn-ref"><a href="#fn-44">[44]</a></sup></p>
+    <p class="prawo-ustep" data-ust="8">8. Przepisów ust. 6 i 7 nie stosuje się do przedsięwzięć, o których mowa w ust. 1 pkt 7, polegających na budowie i przebudowie przenośnych wolno stojących masztów antenowych, w przypadku, gdy inwestorem jest przedsiębiorca telekomunikacyjny lub podmiot, o którym mowa w art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 87</a> ustawy z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej (Dz. U. poz. 1221, z 2025 r. poz. 637 i 820 oraz z 2026 r. poz. 252).</p>
+    <p id="arti-29a" class="prawo-paragraf prawo-artykul" data-art="29a"><a href="#arti-29a" class="ref-paragraf">Art. <a href="#arti-29a" class="prawo-ref-art">29a</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Budowa przyłączy, o których mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 23</a>, lub stacji ładowania, o których mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 25</a>, wymaga sporządzenia planu sytuacyjnego na kopii aktualnej mapy zasadniczej lub mapy jednostkowej przyjętej do państwowego zasobu geodezyjnego i kartograficznego.</p>
+    <p class="prawo-ustep" data-ust="2">2. Do budowy, o której mowa w ust. 1, stosuje się przepisy prawa energetycznego albo o zbiorowym zaopatrzeniu w wodę i zbiorowym odprowadzaniu ścieków.</p>
+    <p class="prawo-ustep" data-ust="3">3. Przepisów ust. 1 i 2 nie stosuje się, jeżeli inwestor dokonał zgłoszenia, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30</a>.</p>
+    <p id="arti-30" class="prawo-paragraf prawo-artykul" data-art="30"><a href="#arti-30" class="ref-paragraf">Art. <a href="#arti-30" class="prawo-ref-art">30</a>.</a></p>
+    <p class="prawo-paragraf-tresc">1. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="1a">1a. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="1b">1b. Zgłoszenia budowy lub wykonywania innych robót budowlanych dokonuje się organowi administracji architektoniczno-budowlanej.</p>
+    <p class="prawo-ustep" data-ust="2">2. W zgłoszeniu należy określić rodzaj, zakres, miejsce i sposób wykonywania robót budowlanych oraz termin ich rozpoczęcia.</p>
+    <p class="prawo-ustep" data-ust="2a">2a. Do zgłoszenia należy dołączyć:</p>
+    <p class="prawo-punkt" data-pkt="1">1) oświadczenie, o którym mowa w art. <a href="#arti-32" class="prawo-ref-art">32 ust. 4 pkt 2</a>;</p>
+    <p class="prawo-punkt" data-pkt="1a">1a) <sup class="fn-ref"><a href="#fn-45">[45]</a></sup> decyzję o warunkach zabudowy i zagospodarowania terenu, jeżeli jest ona wymagana zgodnie z przepisami o planowaniu i zagospodarowaniu przestrzennym;</p>
+    <p class="prawo-punkt" data-pkt="2">2) odpowiednie szkice lub rysunki – w zależności od potrzeb;</p>
+    <p class="prawo-punkt" data-pkt="3">3) <sup class="fn-ref"><a href="#fn-46">[46]</a></sup> opinie, uzgodnienia, pozwolenia i inne dokumenty, których obowiązek dołączenia wynika z przepisów odrębnych ustaw, w szczególności decyzję o środowiskowych uwarunkowaniach zgodnie z art. <a href="../rozdzial-6/#arti-72" class="prawo-ref-art">72 ust. 3</a> ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko, lub kopie tych opinii, uzgodnień, pozwoleń i innych dokumentów;</p>
+    <p class="prawo-punkt" data-pkt="3a">3a) dokumentację techniczną zawierającą rozwiązania zapewniające nośność i stateczność konstrukcji, bezpieczeństwo ludzi i mienia oraz bezpieczeństwo pożarowe, której zakres i treść powinna być dostosowana do specyfiki i charakteru obiektu oraz stopnia skomplikowania robót budowlanych, wykonaną przez projektanta posiadającego odpowiednie uprawnienia budowlane – w przypadku budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 32</a> i 33;</p>
+    <p class="prawo-punkt" data-pkt="3b">3b) <sup class="fn-ref"><a href="#fn-47">[47]</a></sup> projekt architektoniczno-budowlany wykonany przez projektanta posiadającego odpowiednie uprawnienia budowlane – w przypadku instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. g</a>;</p>
+    <p class="prawo-punkt" data-pkt="3c">3c) <sup class="fn-ref"><a href="#fn-47">[47]</a></sup> dokumentację techniczną, o której mowa w pkt 3a, uzgodnioną pod względem ochrony przeciwpożarowej – w przypadku instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. h</a>;</p>
+    <p class="prawo-punkt" data-pkt="4">4) projekt zagospodarowania działki lub terenu wraz z opisem technicznym instalacji, wykonany przez projektanta posiadającego odpowiednie uprawnienia budowlane w przypadku:</p>
+    <p class="prawo-litera" data-lit="a">a) budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 9</a>, 23, 30 i 30a, oraz</p>
+    <p class="prawo-litera" data-lit="b">b) instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. e</a>;</p>
+    <p class="prawo-punkt" data-pkt="5">5) <sup class="fn-ref"><a href="#fn-48">[48]</a></sup> projekt zagospodarowania działki lub terenu, wykonany przez projektanta posiadającego wymagane uprawnienia budowlane, w przypadku budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 27</a>, 28 i 40;</p>
+    <p class="prawo-punkt" data-pkt="6">6) w przypadku budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1a</a> – oświadczenie inwestora, że planowana budowa jest prowadzona w celu zaspokojenia własnych potrzeb mieszkaniowych, złożone pod rygorem odpowiedzialności karnej za złożenie fałszywego oświadczenia wynikającej z art. 233 § 6 ustawy z dnia 6 czerwca 1997 r. – Kodeks karny (Dz. U. z 2025 r. poz. 383, 1818 i 1872); składający oświadczenie jest obowiązany do zawarcia w nim klauzuli o następującej treści: „Jestem świadomy(-ma) odpowiedzialności karnej za złożenie fałszywego oświadczenia.”; klauzula ta zastępuje pouczenie organu o odpowiedzialności karnej za składanie fałszywych oświadczeń;</p>
+    <p class="prawo-punkt" data-pkt="7">7) oświadczenie inwestora, że:</p>
+    <p class="prawo-litera" data-lit="a">a) przyjmuje odpowiedzialność za kierowanie budową w przypadku nieustanowienia kierownika budowy,</p>
+    <p class="prawo-litera" data-lit="b">b) dokumentacja dołączona do zgłoszenia jest kompletna – w przypadku budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1a</a>.</p>
+    <p class="prawo-ustep" data-ust="3">3. <sup class="fn-ref"><a href="#fn-49">[49]</a></sup> Projekt zagospodarowania działki lub terenu, w przypadku budowy instalacji gazowej, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 9</a>, 30 i 30a, budowy magazynu energii elektrycznej, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 40</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. e</a>, uzgadnia się pod względem ochrony przeciwpożarowej. W przypadku budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 40</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. e</a> i h, stosuje się ponadto obowiązek zawiadomienia organów Państwowej Straży Pożarnej o zakończeniu instalowania instalacji odnawialnego źródła energii o rocznej wydajności biogazu rolniczego do 200 000 m3 oraz mikroinstalacji do wytwarzania energii elektrycznej z biogazu rolniczego lub magazynu energii elektrycznej i rozpoczęciu ich użytkowania, wraz z zawiadomieniem przekazuje się tym organom plan przedstawiający lokalizację w obiekcie magazynu energii elektrycznej wraz z rozwiązaniami i danymi istotnymi dla bezpieczeństwa ekip ratowniczych.</p>
+    <p class="prawo-ustep" data-ust="3a">3a. Uzgodnienie, o którym mowa w ust. 3, albo jego kopię, dołącza się do projektu zagospodarowania działki lub terenu.</p>
+    <p class="prawo-ustep" data-ust="4">4. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="4a">4a. W zgłoszeniu przebudowy, o której mowa w art. 24ga ust. 6 ustawy z dnia 21 marca 1985 r. o drogach publicznych, drogi lub jej odcinka, o których mowa w art. 24ga ust. 1 pkt 1 i 2 tej ustawy, należy ponadto przedstawić:</p>
+    <p class="prawo-punkt" data-pkt="2">2) oświadczenie zarządcy drogi, że nie ubiega się i nie będzie się ubiegał o dofinansowanie zamierzenia budowlanego z budżetu Unii Europejskiej.</p>
+    <p class="prawo-ustep" data-ust="4b">4b. Do zgłoszenia budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1</a>–4, należy dołączyć dokumenty, o których mowa w art. 33 ust. 2 pkt 1–4. Organ administracji architektoniczno-budowlanej po otrzymaniu zgłoszenia dokonuje jego sprawdzenia w zakresie, o którym mowa w art. <a href="#arti-35" class="prawo-ref-art">35 ust. 1</a>. 4bb.<sup class="fn-ref"><a href="#fn-50">[50]</a></sup> Projekt zagospodarowania działki lub terenu oraz projekt architektoniczno-budowlany, w przypadku budowy magazynu energii elektrycznej, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 3c</a>, uzgadnia się pod względem ochrony przeciwpożarowej. W takim przypadku stosuje się także obowiązek zawiadomienia organów Państwowej Straży Pożarnej o zakończeniu budowy magazynu energii elektrycznej i rozpoczęciu jego użytkowania, przy którym przekazuje się plan przedstawiający lokalizację magazynu energii elektrycznej wraz z rozwiązaniami i danymi istotnymi dla bezpieczeństwa ekip ratowniczych.</p>
+    <p class="prawo-ustep" data-ust="4c">4c. Do zgłoszenia przebudowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 1 lit. a</a> i aa, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. d</a>, należy dołączyć dokumenty, o których mowa w art. 33 ust. 2 pkt 1, 2 i 4.<sup class="fn-ref"><a href="#fn-51">[51]</a></sup> Organ administracji architektoniczno-budowlanej po otrzymaniu zgłoszenia dokonuje jego sprawdzenia w zakresie, o którym mowa w art. <a href="#arti-35" class="prawo-ref-art">35 ust. 1</a>.</p>
+    <p class="prawo-ustep" data-ust="4d">4d. Zgłoszenia budowy lub wykonywania innych robót budowlanych dokonuje się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="4e">4e. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza zgłoszenia budowy lub wykonywania innych robót budowlanych, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="4f">4f. Formularz zgłoszenia, o którym mowa w ust. 4d, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="5">5. Zgłoszenia należy dokonać przed terminem zamierzonego rozpoczęcia robót budowlanych. Organ administracji architektoniczno-budowlanej, w terminie 21 dni od dnia doręczenia zgłoszenia, może, w drodze decyzji, wnieść sprzeciw. Do wykonywania robót budowlanych można przystąpić, jeżeli organ administracji architektoniczno-budowlanej nie wniósł sprzeciwu w tym terminie.</p>
+    <p class="prawo-ustep" data-ust="5a">5a. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="5aa">5aa. Organ administracji architektoniczno-budowlanej może z urzędu, przed upływem terminu, o którym mowa w ust. 5, wydać zaświadczenie o braku podstaw do wniesienia sprzeciwu. Wydanie zaświadczenia wyłącza możliwość wniesienia sprzeciwu, o którym mowa w ust. 6 i 7, oraz uprawnia inwestora do rozpoczęcia robót budowlanych. Przepis ust. 5e stosuje się odpowiednio.</p>
+    <p class="prawo-ustep" data-ust="5b">5b. W przypadku nierozpoczęcia wykonywania robót budowlanych przed upływem 3 lat od określonego w zgłoszeniu terminu ich rozpoczęcia, rozpoczęcie tych robót może nastąpić po dokonaniu ponownego zgłoszenia.</p>
+    <p class="prawo-ustep" data-ust="5c">5c. W razie konieczności uzupełnienia zgłoszenia organ administracji architektoniczno-budowlanej nakłada na zgłaszającego, w drodze postanowienia, obowiązek uzupełnienia, w określonym terminie, brakujących dokumentów, a w przypadku ich nieuzupełnienia – wnosi sprzeciw w drodze decyzji.</p>
+    <p class="prawo-ustep" data-ust="5d">5d. Nałożenie obowiązku, o którym mowa w ust. 5c, przerywa bieg terminu, o którym mowa w ust. 5.</p>
+    <p class="prawo-ustep" data-ust="5e">5e. W przypadku gdy organ administracji architektoniczno-budowlanej nie wniósł sprzeciwu, projekt zagospodarowania działki lub terenu oraz projekt architektoniczno-budowlany dotyczący budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1</a>–4, oraz przebudowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 1 lit. a</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. d</a>, podlegają ostemplowaniu. Organ administracji architektoniczno-budowlanej dokonuje ostemplowania niezwłocznie po upływie terminu na wniesienie sprzeciwu.</p>
+    <p class="prawo-ustep" data-ust="5f">5f. Do wykonywania robót budowlanych polegających na budowie lub przebudowie przenośnych wolno stojących masztów antenowych w przypadku, gdy inwestorem jest podmiot, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 8</a>, można przystąpić w terminie 3 dni roboczych następujących po dniu doręczenia organowi administracji architektoniczno-budowlanej zgłoszenia, o którym mowa w ust. 1b.</p>
+    <p class="prawo-ustep" data-ust="5g">5g. Organ administracji architektoniczno-budowlanej może wnieść sprzeciw do zgłoszenia, o którym mowa w ust. 5f, w terminie 14 dni od dnia doręczenia zgłoszenia wyłącznie w przypadku, gdy wykonanie robót budowlanych lub obiektu objętego zgłoszeniem może spowodować zagrożenie bezpieczeństwa ludzi lub mienia.</p>
+    <p class="prawo-ustep" data-ust="5h">5h. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="5i">5i. Przepisy ust. 5f i 5g oraz art. <a href="#arti-29" class="prawo-ref-art">29 ust. 8</a> stosuje się podczas stanu zagrożenia epidemicznego, stanu epidemii albo stanu klęski żywiołowej.</p>
+    <p class="prawo-ustep" data-ust="5j">5j. Do zgłoszenia budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1a</a>, przepisów ust. 4b zdanie drugie, ust. 5 zdanie drugie i trzecie, ust. 5aa, 5c, 5d i 6–7 nie stosuje się.</p>
+    <p class="prawo-ustep" data-ust="5k">5k. Do budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1a</a>, można przystąpić po doręczeniu zgłoszenia organowi administracji architektoniczno-budowlanej.</p>
+    <p class="prawo-ustep" data-ust="6">6. Organ administracji architektoniczno-budowlanej wnosi sprzeciw, jeżeli:</p>
+    <p class="prawo-punkt" data-pkt="1">1) zgłoszenie dotyczy budowy lub wykonywania robót budowlanych objętych obowiązkiem uzyskania decyzji o pozwoleniu na budowę;</p>
+    <p class="prawo-punkt" data-pkt="2">2) budowa lub wykonywanie robót budowlanych objętych zgłoszeniem narusza ustalenia miejscowego planu zagospodarowania przestrzennego, decyzji o warunkach zabudowy, inne akty prawa miejscowego lub inne przepisy;</p>
+    <p class="prawo-punkt" data-pkt="3">3) zgłoszenie dotyczy budowy tymczasowego obiektu budowlanego, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 7</a>, w miejscu, w którym taki obiekt istnieje;</p>
+    <p class="prawo-punkt" data-pkt="4">4) roboty budowlane zostały rozpoczęte z naruszeniem ust. 5.</p>
+    <p class="prawo-ustep" data-ust="6a">6a. Za dzień wniesienia sprzeciwu uznaje się dzień nadania decyzji w placówce pocztowej operatora pocztowego, o którym mowa w art. <a href="../rozdzial-1/#arti-3" class="prawo-ref-art">3 pkt 12</a> ustawy z dnia 23 listopada 2012 r. – Prawo pocztowe, albo, w przypadku doręczenia na adres do doręczeń elektronicznych, o którym mowa w art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 1</a> ustawy z dnia 18 listopada 2020 r. o doręczeniach elektronicznych, dzień wystawienia dowodu wysłania, o którym mowa w art. <a href="#arti-40" class="prawo-ref-art">40</a> tej ustawy, albo, w przypadku skorzystania z publicznej usługi hybrydowej, o której mowa w art. <a href="../rozdzial-1/#arti-2" class="prawo-ref-art">2 pkt 7</a> tej ustawy, dzień odebrania dokumentu elektronicznego przez operatora wyznaczonego.</p>
+    <p class="prawo-ustep" data-ust="7">7. Organ administracji architektoniczno-budowlanej może nałożyć, w drodze decyzji, o której mowa w ust. 5, obowiązek uzyskania pozwolenia na wykonanie określonego obiektu lub robót budowlanych objętych obowiązkiem zgłoszenia, jeżeli ich realizacja może naruszać ustalenia miejscowego planu zagospodarowania przestrzennego, decyzji o warunkach zabudowy lub spowodować:</p>
+    <p class="prawo-punkt" data-pkt="1">1) zagrożenie bezpieczeństwa ludzi lub mienia;</p>
+    <p class="prawo-punkt" data-pkt="2">2) pogorszenie stanu środowiska lub stanu zachowania zabytków;</p>
+    <p class="prawo-punkt" data-pkt="3">3) pogorszenie warunków zdrowotno-sanitarnych;</p>
+    <p class="prawo-punkt" data-pkt="4">4) wprowadzenie, utrwalenie, zwiększenie ograniczeń lub uciążliwości dla terenów sąsiednich.</p>
+    <p id="arti-30a" class="prawo-paragraf prawo-artykul" data-art="30a"><a href="#arti-30a" class="ref-paragraf">Art. <a href="#arti-30a" class="prawo-ref-art">30a</a>.</a></p>
+    <p class="prawo-paragraf-tresc"><sup class="fn-ref"><a href="#fn-52">[52]</a></sup> W przypadku zgłoszenia budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1</a>–2 i 3–3b, przebudowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 1 lit. a</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. d</a>, z wyłączeniem obiektów budowlanych usytuowanych na terenach zamkniętych, ustalonych decyzją Ministra Obrony Narodowej, organ administracji architektoniczno-budowlanej zamieszcza, na okres niekrótszy niż 30 dni i niedłuższy niż 60 dni, w Biuletynie Informacji Publicznej na stronie podmiotowej obsługującego go urzędu w terminie 3 dni od dnia:</p>
+    <p class="prawo-punkt" data-pkt="1">1) doręczenia zgłoszenia – informację o dokonaniu zgłoszenia, zawierającą imię i nazwisko albo nazwę inwestora oraz adres i opis projektowanego obiektu;</p>
+    <p class="prawo-punkt" data-pkt="2">2) wniesienia sprzeciwu – informację o dacie jego wniesienia;</p>
+    <p class="prawo-punkt" data-pkt="3">3) upływu terminu, o którym mowa w art. <a href="#arti-30" class="prawo-ref-art">30 ust. 5</a> – informację o braku wniesienia sprzeciwu.</p>
+    <p id="arti-30b" class="prawo-paragraf prawo-artykul" data-art="30b"><a href="#arti-30b" class="ref-paragraf">Art. <a href="#arti-30b" class="prawo-ref-art">30b</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Rozbiórkę można rozpocząć po uzyskaniu decyzji o pozwoleniu na rozbiórkę.</p>
+    <p class="prawo-ustep" data-ust="2">2. Decyzję o pozwoleniu na rozbiórkę wydaje na wniosek organ administracji architektoniczno-budowlanej.</p>
+    <p class="prawo-ustep" data-ust="3">3. Do wniosku o pozwolenie na rozbiórkę dołącza się:</p>
+    <p class="prawo-punkt" data-pkt="1">1) zgodę właściciela obiektu budowlanego lub jej kopię;</p>
+    <p class="prawo-punkt" data-pkt="2">2) szkic usytuowania obiektu budowlanego;</p>
+    <p class="prawo-punkt" data-pkt="3">3) opis zakresu i sposobu prowadzenia robót rozbiórkowych;</p>
+    <p class="prawo-punkt" data-pkt="4">4) opis sposobu zapewnienia bezpieczeństwa ludzi i mienia;</p>
+    <p class="prawo-punkt" data-pkt="5">5) pozwolenia, uzgodnienia, opinie i inne dokumenty, których obowiązek dołączenia wynika z przepisów odrębnych ustaw, lub kopie tych pozwoleń, uzgodnień, opinii i innych dokumentów – nie dotyczy to uzgodnień i opinii uzyskiwanych w ramach oceny oddziaływania przedsięwzięcia na środowisko albo oceny oddziaływania przedsięwzięcia na obszar Natura 2000;</p>
+    <p class="prawo-punkt" data-pkt="6">6) projekt rozbiórki lub jego kopię – w zależności od potrzeb.</p>
+    <p class="prawo-ustep" data-ust="4">4. Wniosek o pozwolenie na rozbiórkę składa się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="5">5. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza wniosku o pozwolenie na rozbiórkę, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="6">6. Formularz wniosku, o którym mowa w ust. 4, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p id="arti-31" class="prawo-paragraf prawo-artykul" data-art="31"><a href="#arti-31" class="ref-paragraf">Art. <a href="#arti-31" class="prawo-ref-art">31</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Nie wymaga decyzji o pozwoleniu na rozbiórkę, ale wymaga zgłoszenia:</p>
+    <p class="prawo-punkt" data-pkt="1">1) rozbiórka budynków i budowli o wysokości poniżej 8 m, jeżeli ich odległość od granicy działki jest niemniejsza niż połowa wysokości;</p>
+    <p class="prawo-punkt" data-pkt="2">2) rozbiórka napowietrznej linii energetycznej o napięciu znamionowym wyższym niż 1 kV i niższym niż 110 kV.</p>
+    <p class="prawo-ustep" data-ust="1a">1a. Nie wymaga decyzji o pozwoleniu na rozbiórkę oraz zgłoszenia rozbiórka:</p>
+    <p class="prawo-punkt" data-pkt="1">1) obiektów i urządzeń budowlanych, na budowę których nie jest wymagane pozwolenie na budowę;</p>
+    <p class="prawo-punkt" data-pkt="2">2) budynków i budowli zlokalizowanych na terenach zamkniętych ustalonych decyzją Ministra Obrony Narodowej.</p>
+    <p class="prawo-ustep" data-ust="1b">1b. Przepisów ust. 1 i ust. 1a pkt 2 nie stosuje się do rozbiórki obiektów budowlanych i urządzeń budowlanych:</p>
+    <p class="prawo-punkt" data-pkt="1">1) wpisanych do rejestru zabytków lub</p>
+    <p class="prawo-punkt" data-pkt="2">2) objętych ochroną konserwatorską.</p>
+    <p class="prawo-ustep" data-ust="1c">1c. Zgłoszenia rozbiórki, o której mowa w ust. 1, dokonuje się organowi administracji architektoniczno-budowlanej.</p>
+    <p class="prawo-ustep" data-ust="1d">1d. Zgłoszenia rozbiórki, o której mowa w ust. 1, dokonuje się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="1e">1e. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza zgłoszenia rozbiórki, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="1f">1f. Formularz zgłoszenia rozbiórki, o której mowa w ust. 1, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="2">2. W zgłoszeniu rozbiórki, o której mowa w ust. 1, należy określić zakres, miejsce i sposób wykonywania rozbiórki. Przepisy art. <a href="#arti-30" class="prawo-ref-art">30 ust. 5</a>, 5aa, 5c, 5d i 6a oraz art. <a href="#arti-30b" class="prawo-ref-art">30b ust. 3 pkt 1</a> stosuje się odpowiednio.</p>
+    <p class="prawo-ustep" data-ust="2a">2a. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="3">3. Organ administracji architektoniczno-budowlanej może nałożyć obowiązek uzyskania decyzji o pozwoleniu na rozbiórkę obiektów, o których mowa w ust. 1, jeżeli rozbiórka tych obiektów:</p>
+    <p class="prawo-punkt" data-pkt="1">1) może wpłynąć na pogorszenie stosunków wodnych, warunków sanitarnych oraz stanu środowiska lub</p>
+    <p class="prawo-punkt" data-pkt="2">2) wymaga zachowania warunków, od których spełnienia może być uzależnione prowadzenie robót związanych z rozbiórką.</p>
+    <p class="prawo-ustep" data-ust="4">4. Organ administracji architektoniczno-budowlanej może żądać, ze względu na bezpieczeństwo ludzi lub mienia, przedstawienia danych o obiekcie budowlanym lub dotyczących prowadzenia robót rozbiórkowych.</p>
+    <p class="prawo-ustep" data-ust="5">5. (uchylony)</p>
+    <p id="arti-31a" class="prawo-paragraf prawo-artykul" data-art="31a"><a href="#arti-31a" class="ref-paragraf">Art. <a href="#arti-31a" class="prawo-ref-art">31a</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Roboty zabezpieczające i rozbiórkowe można rozpocząć przed uzyskaniem decyzji o pozwoleniu na rozbiórkę lub przed dokonaniem zgłoszenia, o którym mowa w art. <a href="#arti-31" class="prawo-ref-art">31 ust. 1</a>, jeżeli mają one na celu usunięcie bezpośredniego zagrożenia bezpieczeństwa ludzi lub mienia.</p>
+    <p class="prawo-ustep" data-ust="2">2. Rozpoczęcie robót, o których mowa w ust. 1, nie zwalnia od obowiązku bezzwłocznego uzyskania decyzji o pozwoleniu na rozbiórkę lub dokonania zgłoszenia.</p>
+    <p id="arti-32" class="prawo-paragraf prawo-artykul" data-art="32"><a href="#arti-32" class="ref-paragraf">Art. <a href="#arti-32" class="prawo-ref-art">32</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Decyzja o pozwoleniu na budowę lub rozbiórkę obiektu budowlanego może być wydana po uprzednim:</p>
+    <p class="prawo-punkt" data-pkt="1">1) przeprowadzeniu oceny oddziaływania przedsięwzięcia na środowisko albo oceny oddziaływania przedsięwzięcia na obszar Natura 2000, jeżeli jest ona wymagana przepisami ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko;</p>
+    <p class="prawo-punkt" data-pkt="2">2) uzyskaniu przez inwestora, wymaganych przepisami szczególnymi, pozwoleń, uzgodnień lub opinii innych organów;</p>
+    <p class="prawo-punkt" data-pkt="3">3) wyrażeniu zgody przez ministra właściwego do spraw energii – w przypadku budowy lub rozbiórki linii przesyłowej elektroenergetycznej, a także linii elektroenergetycznej dochodzącej do granicy Rzeczypospolitej Polskiej;</p>
+    <p class="prawo-punkt" data-pkt="4">4) wyrażeniu zgody przez ministra właściwego do spraw gospodarki surowcami energetycznymi – w przypadku budowy lub rozbiórki gazociągu przesyłowego albo rurociągu dalekosiężnego ropy naftowej lub produktów naftowych, a także gazociągu albo rurociągu ropy naftowej lub produktów naftowych dochodzących do granicy Rzeczypospolitej Polskiej.</p>
+    <p class="prawo-ustep" data-ust="1a">1a. Minister właściwy do spraw energii wyraża zgodę, o której mowa w ust. 1 pkt 3, jeżeli budowa lub rozbiórka linii przesyłowej elektroenergetycznej, a także linii elektroenergetycznej dochodzącej do granicy Rzeczypospolitej Polskiej, nie stanowi zagrożenia dla bezpieczeństwa energetycznego Rzeczypospolitej Polskiej, po uzyskaniu opinii Szefa Agencji Bezpieczeństwa Wewnętrznego oraz Szefa Agencji Wywiadu. Wyrażenie zgody następuje w terminie 60 dni od dnia złożenia wniosku. Niezajęcie przez organ stanowiska w tym terminie uznaje się za wyrażenie zgody.</p>
+    <p class="prawo-ustep" data-ust="1aa">1aa. Minister właściwy do spraw gospodarki surowcami energetycznymi wyraża zgodę, o której mowa w ust. 1 pkt 4, jeżeli budowa lub rozbiórka gazociągu przesyłowego albo rurociągu dalekosiężnego ropy naftowej lub produktów naftowych, a także gazociągu albo rurociągu ropy naftowej lub produktów naftowych dochodzących do granicy Rzeczypospolitej Polskiej, nie stanowi zagrożenia dla bezpieczeństwa paliwowego Rzeczypospolitej Polskiej, po uzyskaniu opinii Szefa Agencji Bezpieczeństwa Wewnętrznego oraz Szefa Agencji Wywiadu. Wyrażenie zgody następuje w terminie 60 dni od dnia złożenia wniosku. Niezajęcie przez organ stanowiska w tym terminie uznaje się za wyrażenie zgody.</p>
+    <p class="prawo-ustep" data-ust="1b">1b. Szef Agencji Bezpieczeństwa Wewnętrznego oraz Szef Agencji Wywiadu, w zakresie swoich właściwości, wydają pozytywne opinie, jeżeli budowa lub rozbiórka gazociągu przesyłowego, linii przesyłowej elektroenergetycznej albo rurociągu dalekosiężnego ropy naftowej lub produktów naftowych, a także gazociągu, linii elektroenergetycznej albo rurociągu ropy naftowej lub produktów naftowych dochodzących do granicy Rzeczypospolitej Polskiej, nie stanowi zagrożenia dla bezpieczeństwa energetycznego Rzeczypospolitej Polskiej.</p>
+    <p class="prawo-ustep" data-ust="1c">1c. Organy, o których mowa w ust. 1b, przedstawiają ministrowi właściwemu do spraw energii oraz ministrowi właściwemu do spraw gospodarki surowcami energetycznymi opinie, o których mowa w ust. 1a i 1aa, w terminie 30 dni od dnia otrzymania wystąpienia o ich opinie.</p>
+    <p class="prawo-ustep" data-ust="1ca">1ca. Opinie, o których mowa w ust. 1a i 1aa, nie wymagają formy postanowienia i nie podlegają zaskarżeniu.</p>
+    <p class="prawo-ustep" data-ust="1d">1d. Organy, o których mowa w ust. 1b, mogą odstąpić od uzasadnienia opinii ze względu na interes bezpieczeństwa państwa lub porządek publiczny.</p>
+    <p class="prawo-ustep" data-ust="2">2. Uzgodnienie, wyrażenie zgody lub opinii, o których mowa w ust. 1 pkt 2, powinny nastąpić w terminie 14 dni od dnia przedstawienia proponowanych rozwiązań. Niezajęcie przez organ stanowiska w tym terminie uznaje się jako brak zastrzeżeń do przedstawionych rozwiązań.</p>
+    <p class="prawo-ustep" data-ust="3">3. Przepis ust. 2 nie dotyczy przypadków, w których stanowisko powinno być wyrażone w drodze decyzji, oraz uzgodnienia i opiniowania przeprowadzanego w ramach oceny oddziaływania przedsięwzięcia na środowisko albo oceny oddziaływania przedsięwzięcia na obszar Natura 2000.</p>
+    <p class="prawo-ustep" data-ust="4">4. Pozwolenie na budowę może być wydane wyłącznie temu, kto:</p>
+    <p class="prawo-punkt" data-pkt="1">1) złożył wniosek w tej sprawie w okresie ważności decyzji o warunkach zabudowy i zagospodarowania terenu, jeżeli jest ona wymagana zgodnie z przepisami o planowaniu i zagospodarowaniu przestrzennym;</p>
+    <p class="prawo-punkt" data-pkt="1a">1a) złożył wniosek w tej sprawie w okresie ważności pozwoleń, o których mowa w art. <a href="../rozdzial-3/#arti-23" class="prawo-ref-art">23 ust. 1</a> i art. <a href="../rozdzial-3/#arti-26" class="prawo-ref-art">26 ust. 1</a>, oraz decyzji, o której mowa w art. <a href="../rozdzial-3/#arti-27" class="prawo-ref-art">27 ust. 1</a> ustawy z dnia 21 marca 1991 r. o obszarach morskich Rzeczypospolitej Polskiej i administracji morskiej (Dz. U. z 2024 r. poz. 1125, z 2025 r. poz. 409, 1535 i 1668 oraz z 2026 r. poz. 252), jeżeli są one wymagane;</p>
+    <p class="prawo-punkt" data-pkt="2">2) złożył oświadczenie, pod rygorem odpowiedzialności karnej, o posiadanym prawie do dysponowania nieruchomością na cele budowlane;</p>
+    <p class="prawo-punkt" data-pkt="3">3) <sup class="fn-ref"><a href="#fn-53">[53]</a></sup> przedłożył decyzję Prezesa Urzędu Regulacji Energetyki o wyznaczeniu go operatorem systemu przesyłowego elektroenergetycznego lub gazowego lub operatorem systemu połączonego na terytorium Rzeczypospolitej Polskiej, jeżeli pozwolenie na budowę ma być wydane dla obiektu liniowego będącego siecią przesyłową elektroenergetyczną lub siecią przesyłową gazową, o których mowa w ustawie z dnia 10 kwietnia 1997 r. – Prawo energetyczne, lub dla obiektu liniowego będącego połączeniem z system elektroenergetycznym albo gazowym innego państwa.</p>
+    <p class="prawo-ustep" data-ust="4a">4a. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="4b">4b. Jeżeli podstawę prawa do dysponowania nieruchomością na cele budowlane stanowi użytkowanie wieczyste, niezgodność zamierzenia budowlanego z celem użytkowania wieczystego nie może stanowić podstawy do wydania decyzji o odmowie zatwierdzenia projektu budowlanego i udzielenia pozwolenia na budowę.</p>
+    <p class="prawo-ustep" data-ust="5">5. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzory:</p>
+    <p class="prawo-punkt" data-pkt="2">2) oświadczenia o posiadanym prawie do dysponowania nieruchomością na cele budowlane.</p>
+    <p class="prawo-punkt" data-pkt="1">1) projekt zagospodarowania działki lub terenu oraz projekt architektoniczno-budowlany w postaci:</p>
+    <p class="prawo-litera" data-lit="a">a) papierowej – w 3 egzemplarzach albo</p>
+    <p class="prawo-litera" data-lit="b">b) elektronicznej – wraz z opiniami, uzgodnieniami, pozwoleniami i innymi dokumentami, których obowiązek dołączenia wynika z przepisów odrębnych ustaw, lub kopiami tych opinii, uzgodnień, pozwoleń i innych dokumentów;</p>
+    <p class="prawo-punkt" data-pkt="2">2) oświadczenie o posiadanym prawie do dysponowania nieruchomością na cele budowlane;</p>
+    <p class="prawo-punkt" data-pkt="3">3) decyzję o warunkach zabudowy i zagospodarowania terenu, jeżeli jest ona wymagana zgodnie z przepisami o planowaniu i zagospodarowaniu przestrzennym;</p>
+    <p class="prawo-punkt" data-pkt="3a">3a) pozwolenia, o których mowa w art. <a href="../rozdzial-3/#arti-23" class="prawo-ref-art">23 ust. 1</a> i art. <a href="../rozdzial-3/#arti-26" class="prawo-ref-art">26 ust. 1</a>, oraz decyzję, o której mowa w art. <a href="../rozdzial-3/#arti-27" class="prawo-ref-art">27 ust. 1</a> ustawy z dnia 21 marca 1991 r. o obszarach morskich Rzeczypospolitej Polskiej i administracji morskiej, jeżeli są one wymagane;</p>
+    <p class="prawo-punkt" data-pkt="4">4) w przypadku obiektów zakładów górniczych oraz obiektów usytuowanych na terenach zamkniętych i terenach, o których mowa w art. <a href="../rozdzial-8/#arti-82" class="prawo-ref-art">82 ust. 3 pkt 1</a>, postanowienie o uzgodnieniu z organem administracji architektoniczno-budowlanej, o którym mowa w art. <a href="../rozdzial-8/#arti-82" class="prawo-ref-art">82 ust. 2</a>, projektowanych rozwiązań w zakresie:</p>
+    <p class="prawo-litera" data-lit="a">a) linii zabudowy oraz elewacji obiektów budowlanych projektowanych od strony dróg, ulic, placów i innych miejsc publicznych,</p>
+    <p class="prawo-litera" data-lit="b">b) przebiegu i charakterystyki technicznej dróg, linii komunikacyjnych oraz sieci uzbrojenia terenu, wyprowadzonych poza granice terenu zamkniętego, portów morskich i przystani morskich, a także podłączeń tych obiektów do sieci użytku publicznego;</p>
+    <p class="prawo-punkt" data-pkt="7a">7a) w przypadku drogi krajowej lub jej odcinka innych niż wymienione w art. 24ga ust. 1 pkt 1 i 2 ustawy z dnia 21 marca 1985 r. o drogach publicznych albo drogi wojewódzkiej lub jej odcinka należy ponadto przedstawić:</p>
+    <p class="prawo-litera" data-lit="a">a) wynik audytu bezpieczeństwa ruchu drogowego, o którym mowa w art. 24l ust. 1 ustawy z dnia 21 marca 1985 r. o drogach publicznych, a także uzasadnienie zarządcy drogi, o którym mowa w art. 24l ust. 4 tej ustawy, albo</p>
+    <p class="prawo-litera" data-lit="b">b) oświadczenie zarządcy drogi, że nie ubiega się i nie będzie się ubiegał o dofinansowanie zamierzenia budowlanego z budżetu Unii Europejskiej;</p>
+    <p class="prawo-punkt" data-pkt="8">8) umowę urbanistyczną, jeżeli jej zawarcie jest wymagane zgodnie z miejscowym planem rewitalizacji;</p>
+    <p class="prawo-punkt" data-pkt="10">10) w przypadku obiektu budowlanego, w którym przewidywane jest wykorzystywanie ciepła na potrzeby ogrzewania lub podgrzewania ciepłej wody użytkowej – oświadczenie projektanta posiadającego uprawnienia budowlane w specjalności, o której mowa w art. <a href="../rozdzial-2/#arti-14" class="prawo-ref-art">14 ust. 1 pkt 4 lit. b</a>, dotyczące możliwości podłączenia projektowanego obiektu budowlanego do istniejącej sieci ciepłowniczej, zgodnie z warunkami określonymi w art. 7b ustawy z dnia 10 kwietnia 1997 r. – Prawo energetyczne, złożone pod rygorem odpowiedzialności karnej za złożenie fałszywego oświadczenia wynikającej z art. 233 § 6 ustawy z dnia 6 czerwca 1997 r. – Kodeks karny; składający oświadczenie jest obowiązany do zawarcia w nim klauzuli o następującej treści: „Jestem świadomy(-ma) odpowiedzialności karnej za złożenie fałszywego oświadczenia.”; klauzula ta zastępuje pouczenie organu o odpowiedzialności karnej za składanie fałszywych oświadczeń;</p>
+    <p class="prawo-punkt" data-pkt="11">11) w przypadku zamierzenia budowlanego, poprzedzonego decyzją o środowiskowych uwarunkowaniach wydaną w postępowaniu wymagającym udziału społeczeństwa – załącznik graficzny określający przewidywany teren, na którym będzie realizowane przedsięwzięcie, oraz przewidywany obszar, na który będzie oddziaływać przedsięwzięcie, o ile dołączenie tego załącznika było wymagane przez przepisy obowiązujące w dniu złożenia wniosku o wydanie decyzji o środowiskowych uwarunkowaniach, w szczególności mapę, o której mowa w art. <a href="../rozdzial-7/#arti-74" class="prawo-ref-art">74 ust. 1 pkt 3a</a> ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko;</p>
+    <p class="prawo-punkt" data-pkt="12">12) w przypadku linii bezpośredniej, numer wpisu do wykazu linii bezpośrednich, o którym mowa w art. 7aa ust. 9 ustawy z dnia 10 kwietnia 1997 r. – Prawo energetyczne;</p>
+    <p class="prawo-punkt" data-pkt="13">13) <sup class="fn-ref"><a href="#fn-55">[55]</a></sup> w przypadku obiektu budowlanego, o którym mowa w art. 93–95 ustawy z dnia 5 grudnia 2024 r. o ochronie ludności i obronie cywilnej – oświadczenie inwestora o obowiązku wykonania budowli ochronnej o określonej kategorii odporności i pojemności lub wykonania obiektu budowlanego w sposób umożliwiający zorganizowanie w nim miejsca doraźnego schronienia o określonej pojemności albo o braku takiego obowiązku, złożone pod rygorem odpowiedzialności karnej za złożenie fałszywego oświadczenia wynikającej z art. 233 § 6 ustawy z dnia 6 czerwca 1997 r. – Kodeks karny; składający oświadczenie jest obowiązany do zawarcia w nim klauzuli o następującej treści: „Jestem świadomy(-ma) odpowiedzialności karnej za złożenie fałszywego oświadczenia.”; klauzula ta zastępuje pouczenie organu o odpowiedzialności karnej za składanie fałszywych oświadczeń.</p>
+    <p class="prawo-ustep" data-ust="2a">2a. Na postanowienie, o którym mowa w ust. 2 pkt 4, nie przysługuje zażalenie.</p>
+    <p class="prawo-ustep" data-ust="2b">2b. Do wniosku o pozwolenie na budowę, zamiast oryginałów, można dołączyć kopie dokumentów, o których mowa w ust. 2 pkt 3, 4 i 7–10.</p>
+    <p class="prawo-ustep" data-ust="2c">2c. Wniosek o pozwolenie na budowę składa się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="2d">2d. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza wniosku o pozwolenie na budowę, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="2e">2e. Formularz wniosku, o którym mowa w ust. 2c, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="3">3. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="4">4. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="5">5. Projekt budowlany i inne dokumenty, o których mowa w ust. 2–3, zawierające informacje niejawne mogą być za zgodą organu administracji architektoniczno-budowlanej przechowywane przez inwestora.</p>
+    <p class="prawo-ustep" data-ust="6">6. W przypadku wezwania do usunięcia braków innych niż braki, o których mowa w art. <a href="#arti-35" class="prawo-ref-art">35 ust. 1</a>, stosuje się art. <a href="../rozdzial-6/#arti-64" class="prawo-ref-art">64</a> § 2 Kodeksu postępowania administracyjnego, z tym że wezwanie wnoszącego do usunięcia braków nie powinno nastąpić później niż po upływie 14 dni od dnia wpływu wniosku.</p>
+    <p id="arti-34" class="prawo-paragraf prawo-artykul" data-art="34"><a href="#arti-34" class="ref-paragraf">Art. <a href="#arti-34" class="prawo-ref-art">34</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Projekt budowlany powinien spełniać wymagania określone w decyzji o warunkach zabudowy i zagospodarowania terenu, jeżeli jest ona wymagana zgodnie z przepisami o planowaniu i zagospodarowaniu przestrzennym, lub w pozwoleniach, o których mowa w art. <a href="../rozdzial-3/#arti-23" class="prawo-ref-art">23 ust. 1</a> i art. <a href="../rozdzial-3/#arti-26" class="prawo-ref-art">26 ust. 1</a>, oraz decyzji, o której mowa w art. <a href="../rozdzial-3/#arti-27" class="prawo-ref-art">27 ust. 1</a> ustawy z dnia 21 marca 1991 r. o obszarach morskich Rzeczypospolitej Polskiej i administracji morskiej, jeżeli są one wymagane.</p>
+    <p class="prawo-ustep" data-ust="2">2. Zakres i treść projektu budowlanego powinny być dostosowane do specyfiki i charakteru obiektu, stopnia skomplikowania robót budowlanych oraz w zależności od przeznaczenia projektowanego obiektu określać niezbędne warunki do korzystania z obiektu przez osoby ze szczególnymi potrzebami, o których mowa w ustawie z dnia 19 lipca 2019 r. o zapewnianiu dostępności osobom ze szczególnymi potrzebami.</p>
+    <p class="prawo-ustep" data-ust="2a">2a. <sup class="fn-ref"><a href="#fn-56">[56]</a></sup> Zakres i treść projektu budowlanego uwzględniają warunki ochrony przeciwpożarowej, a także warunki ochrony ludności – w przypadku budowli ochronnej lub obiektu budowlanego projektowanego w sposób umożliwiający zorganizowanie w nim miejsca doraźnego schronienia.</p>
+    <p class="prawo-ustep" data-ust="2b">2b. Uprawnienia budowlane do projektowania w odpowiedniej specjalności, o których mowa w art. <a href="../rozdzial-2/#arti-15a" class="prawo-ref-art">15a</a>, uprawniają do sporządzania projektu budowlanego w zakresie tej specjalności.</p>
+    <p class="prawo-ustep" data-ust="2c">2c. Uprawnienia budowlane do projektowania w specjalności:</p>
+    <p class="prawo-punkt" data-pkt="1">1) architektonicznej lub</p>
+    <p class="prawo-punkt" data-pkt="2">2) konstrukcyjno-budowlanej uprawniające do sporządzania projektów w zakresie rozwiązań architektonicznych – uprawniają do sporządzania projektu zagospodarowania działki lub terenu w odniesieniu do budynków, o których mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1a</a>.</p>
+    <p class="prawo-ustep" data-ust="3">3. Projekt budowlany zawiera:</p>
+    <p class="prawo-punkt" data-pkt="1">1) projekt zagospodarowania działki lub terenu sporządzony na aktualnej mapie do celów projektowych lub jej kopii, obejmujący:</p>
+    <p class="prawo-litera" data-lit="a">a) określenie granic działki lub terenu,</p>
+    <p class="prawo-litera" data-lit="b">b) usytuowanie, obrys i układy istniejących i projektowanych obiektów budowlanych, w tym sieci uzbrojenia terenu, oraz urządzeń budowlanych sytuowanych poza obiektem budowlanym,</p>
+    <p class="prawo-litera" data-lit="c">c) sposób odprowadzania lub oczyszczania ścieków,</p>
+    <p class="prawo-litera" data-lit="d">d) układ komunikacyjny i układ zieleni, ze wskazaniem charakterystycznych elementów, wymiarów, rzędnych i wzajemnych odległości obiektów, w nawiązaniu do istniejącej i projektowanej zabudowy terenów sąsiednich,</p>
+    <p class="prawo-litera" data-lit="e">e) informację o obszarze oddziaływania obiektu;</p>
+    <p class="prawo-punkt" data-pkt="2">2) projekt architektoniczno-budowlany obejmujący:</p>
+    <p class="prawo-litera" data-lit="a">a) układ przestrzenny oraz formę architektoniczną istniejących i projektowanych obiektów budowlanych,</p>
+    <p class="prawo-litera" data-lit="b">b) zamierzony sposób użytkowania obiektów budowlanych, w tym liczbę projektowanych do wydzielenia lokali, z wyszczególnieniem lokali mieszkalnych,</p>
+    <p class="prawo-litera" data-lit="c">c) charakterystyczne parametry techniczne obiektów budowlanych,</p>
+    <p class="prawo-litera" data-lit="d">d) opinię geotechniczną oraz informację o sposobie posadowienia obiektu budowlanego,</p>
+    <p class="prawo-litera" data-lit="e">e) projektowane rozwiązania materiałowe i techniczne mające wpływ na otoczenie, w tym środowisko,</p>
+    <p class="prawo-litera" data-lit="f">f) charakterystykę ekologiczną,</p>
+    <p class="prawo-litera" data-lit="g">g) informację o wyposażeniu technicznym budynku, w tym projektowanym źródle lub źródłach ciepła do ogrzewania i przygotowania ciepłej wody użytkowej,</p>
+    <p class="prawo-litera" data-lit="h">h) opis dostępności dla osób niepełnosprawnych, o których mowa w art. <a href="../rozdzial-1/#arti-1" class="prawo-ref-art">1</a> Konwencji o prawach osób niepełnosprawnych, sporządzonej w Nowym Jorku dnia 13 grudnia 2006 r., w tym osób starszych – w przypadku obiektów budowlanych, o których mowa w art. <a href="../rozdzial-1/#arti-5" class="prawo-ref-art">5 ust. 1 pkt 4</a>,</p>
+    <p class="prawo-litera" data-lit="i">i) informację o minimalnym udziale lokali mieszkalnych, o których mowa w art. <a href="../rozdzial-1/#arti-5" class="prawo-ref-art">5 ust. 1 pkt 4a</a> – w przypadku budynków mieszkalnych wielorodzinnych,</p>
+    <p class="prawo-litera" data-lit="j">j) postanowienie udzielające zgody na odstępstwo, o którym mowa w art. <a href="../rozdzial-1/#arti-9" class="prawo-ref-art">9</a>, jeżeli zostało wydane;</p>
+    <p class="prawo-punkt" data-pkt="3">3) projekt techniczny obejmujący:</p>
+    <p class="prawo-litera" data-lit="a">a) projektowane rozwiązania konstrukcyjne obiektu wraz z wynikami obliczeń statyczno-wytrzymałościowych,</p>
+    <p class="prawo-litera" data-lit="b">b) charakterystykę energetyczną – w przypadku budynków,</p>
+    <p class="prawo-litera" data-lit="c">c) projektowane niezbędne rozwiązania techniczne oraz materiałowe,</p>
+    <p class="prawo-litera" data-lit="d">d) w zależności od potrzeb – dokumentację geologiczno-inżynierską lub geotechniczne warunki posadowienia obiektów budowlanych,</p>
+    <p class="prawo-litera" data-lit="e">e) inne opracowania projektowe;</p>
+    <p class="prawo-punkt" data-pkt="4">4) w zależności od potrzeb – w przypadku drogi krajowej lub wojewódzkiej – oświadczenie właściwego zarządcy drogi o możliwości połączenia działki z drogą, zgodnie z przepisami o drogach publicznych;</p>
+    <p class="prawo-punkt" data-pkt="5">5) opinie, uzgodnienia, pozwolenia i inne dokumenty, o których mowa w art. 33 ust. 2 pkt 1.</p>
+    <p class="prawo-ustep" data-ust="3a">3a. Przepisu ust. 3 pkt 1 nie stosuje się do projektu budowlanego przebudowy lub montażu obiektu budowlanego, jeżeli, zgodnie z przepisami o zagospodarowaniu przestrzennym, nie jest wymagane ustalenie warunków zabudowy i zagospodarowania terenu.</p>
+    <p class="prawo-ustep" data-ust="3b">3b. Przepisów ust. 3 pkt 2 i 3 nie stosuje się do projektu budowlanego budowy lub przebudowy urządzeń budowlanych oraz sieci uzbrojenia terenu, jeżeli całość problematyki może być przedstawiona w projekcie zagospodarowania działki lub terenu.</p>
+    <p class="prawo-ustep" data-ust="3c">3c. Projekt techniczny musi być zgodny z projektem zagospodarowania działki lub terenu oraz projektem architektoniczno-budowlanym.</p>
+    <p class="prawo-ustep" data-ust="3d">3d. Do projektu zagospodarowania działki lub terenu, projektu architektoniczno-budowlanego oraz projektu technicznego dołącza się:</p>
+    <p class="prawo-punkt" data-pkt="1">1) kopię decyzji o nadaniu projektantowi lub projektantowi sprawdzającemu, jeżeli jest wymagany, uprawnień budowlanych w odpowiedniej specjalności potwierdzoną za zgodność z oryginałem przez sporządzającego projekt;</p>
+    <p class="prawo-punkt" data-pkt="2">2) kopię zaświadczenia, o którym mowa w art. <a href="../rozdzial-2/#arti-12" class="prawo-ref-art">12 ust. 7</a>, aktualnego na dzień:</p>
+    <p class="prawo-litera" data-lit="a">a) opracowania projektu – w przypadku projektanta,</p>
+    <p class="prawo-litera" data-lit="b">b) sprawdzenia projektu – w przypadku projektanta sprawdzającego;</p>
+    <p class="prawo-punkt" data-pkt="3">3) oświadczenie projektanta o sporządzeniu projektu zgodnie z obowiązującymi przepisami i zasadami wiedzy technicznej.</p>
+    <p class="prawo-ustep" data-ust="3da">3da. Wymogu dołączenia kopii:</p>
+    <p class="prawo-punkt" data-pkt="1">1) uprawnień budowlanych w odpowiedniej specjalności, o którym mowa w ust. 3d pkt 1 – nie stosuje się do uprawnień budowlanych wpisanych do centralnego rejestru osób posiadających uprawnienia budowlane;</p>
+    <p class="prawo-punkt" data-pkt="2">2) zaświadczenia, o którym mowa w ust. 3d pkt 2 – nie stosuje się do osób wpisanych do centralnego rejestru osób posiadających uprawnienia budowlane.</p>
+    <p class="prawo-ustep" data-ust="3e">3e. W oświadczeniu, o którym mowa w ust. 3d pkt 3, wskazuje się również imiona, nazwiska, numer uprawnień budowlanych lub numer decyzji o nadaniu uprawnień budowlanych:</p>
+    <p class="prawo-punkt" data-pkt="1">1) osób, o których mowa w art. <a href="../rozdzial-3/#arti-20" class="prawo-ref-art">20 ust. 1 pkt 1a</a>, biorących udział w opracowaniu projektu, do którego dołączone jest oświadczenie;</p>
+    <p class="prawo-punkt" data-pkt="2">2) projektantów sprawdzających, którzy dokonali sprawdzenia projektu, do którego dołączone jest oświadczenie.</p>
+    <p class="prawo-ustep" data-ust="3f">3f. Projekt budowlany, w tym projekt zagospodarowania działki lub terenu, projekt architektoniczno-budowlany oraz projekt techniczny, sporządza się w postaci:</p>
+    <p class="prawo-punkt" data-pkt="1">1) papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) elektronicznej.</p>
+    <p class="prawo-ustep" data-ust="4">4. Projekt zagospodarowania działki lub terenu oraz projekt architektoniczno-budowlany podlegają zatwierdzeniu w decyzji o pozwoleniu na budowę.</p>
+    <p class="prawo-ustep" data-ust="4a">4a. W przypadku sporządzenia projektu zagospodarowania działki lub terenu oraz projektu architektoniczno-budowlanego w postaci papierowej zatwierdzeniu podlegają po trzy egzemplarze tych projektów, z których jeden egzemplarz przeznaczony jest dla inwestora, jeden egzemplarz dla organu zatwierdzającego projekt oraz jeden egzemplarz dla właściwego organu nadzoru budowlanego.</p>
+    <p class="prawo-ustep" data-ust="4b">4b. W przypadku sporządzenia projektu zagospodarowania działki lub terenu oraz projektu architektoniczno-budowlanego w postaci elektronicznej zatwierdzenie polega na opatrzeniu projektów kwalifikowanym podpisem elektronicznym, podpisem zaufanym, podpisem osobistym lub kwalifikowaną pieczęcią elektroniczną organu zatwierdzającego projekt. Zatwierdzony projekt przekazuje się inwestorowi.</p>
+    <p class="prawo-ustep" data-ust="5">5. Inwestor, spełniający warunki do uzyskania decyzji o pozwoleniu na budowę, może żądać wydania odrębnej decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego poprzedzającej wydanie decyzji o pozwoleniu na budowę. Decyzja jest ważna przez czas w niej oznaczony, jednak niedłużej niż rok.</p>
+    <p class="prawo-ustep" data-ust="5a">5a. Wniosek o wydanie odrębnej decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego składa się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="5b">5b. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza wniosku o wydanie odrębnej decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="5c">5c. Formularz wniosku, o którym mowa w ust. 5a, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="6">6. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia:</p>
+    <p class="prawo-punkt" data-pkt="1">1) szczegółowy zakres i formę projektu budowlanego, uwzględniając zawartość projektu budowlanego w celu zapewnienia czytelności danych;</p>
+    <p class="prawo-punkt" data-pkt="2">2) szczegółowe zasady ustalania geotechnicznych warunków posadawiania obiektów budowlanych, uwzględniając przydatność gruntu na potrzeby projektowanego obiektu i jego charakteru oraz zakwalifikowania go do odpowiedniej kategorii geotechnicznej.</p>
+    <p class="prawo-ustep" data-ust="7">7. Do decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego, poprzedzonych decyzją o środowiskowych uwarunkowaniach, stosuje się przepisy art. <a href="../rozdzial-6/#arti-72" class="prawo-ref-art">72 ust. 6</a> i 6a ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko.</p>
+    <p class="prawo-ustep" data-ust="8">8. Do postępowań w sprawach wydania decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego, poprzedzonych decyzją o środowiskowych uwarunkowaniach, stosuje się przepisy art. 86f ust. 6, art. 86g oraz art. 86h ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko.</p>
+    <p id="arti-34a" class="prawo-paragraf prawo-artykul" data-art="34a"><a href="#arti-34a" class="ref-paragraf">Art. <a href="#arti-34a" class="prawo-ref-art">34a</a>.</a></p>
+    <p class="prawo-paragraf-tresc">Organ administracji architektoniczno-budowlanej zamieszcza w Biuletynie Informacji Publicznej na stronie podmiotowej obsługującego go urzędu informację o wszczęciu postępowania w sprawie pozwolenia na budowę dotyczącego realizacji inwestycji celu publicznego z zakresu łączności publicznej oraz informuje o tym postępowaniu w sposób zwyczajowo przyjęty na obszarze właściwości tego organu. Do informacji stosuje się odpowiednio przepis art. <a href="#arti-30a" class="prawo-ref-art">30a pkt 1</a>.</p>
+    <p id="arti-34b" class="prawo-paragraf prawo-artykul" data-art="34b"><a href="#arti-34b" class="ref-paragraf">Art. <a href="#arti-34b" class="prawo-ref-art">34b</a>.</a></p>
+    <p class="prawo-paragraf-tresc">Mapy do celów projektowych wykorzystywane w procesie budowlanym powinny być opatrzone klauzulą urzędową określoną w przepisach prawa geodezyjnego i kartograficznego stanowiącą potwierdzenie przyjęcia materiałów lub zbiorów danych, w oparciu o które mapy te zostały sporządzone, do państwowego zasobu geodezyjnego i kartograficznego albo oświadczeniem wykonawcy prac geodezyjnych o uzyskaniu pozytywnego wyniku weryfikacji.</p>
+    <p id="arti-35" class="prawo-paragraf prawo-artykul" data-art="35"><a href="#arti-35" class="ref-paragraf">Art. <a href="#arti-35" class="prawo-ref-art">35</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Przed wydaniem decyzji o pozwoleniu na budowę lub odrębnej decyzji o zatwierdzeniu projektu zagospodarowania działki lub terenu oraz projektu architektoniczno-budowlanego organ administracji architektoniczno-budowlanej sprawdza:</p>
+    <p class="prawo-punkt" data-pkt="1">1) zgodność projektu zagospodarowania działki lub terenu oraz projektu architektoniczno-budowlanego z:</p>
+    <p class="prawo-litera" data-lit="a">a) ustaleniami miejscowego planu zagospodarowania przestrzennego i innymi aktami prawa miejscowego albo decyzji o warunkach zabudowy i zagospodarowania terenu w przypadku braku miejscowego planu,</p>
+    <p class="prawo-litera" data-lit="b">b) wymaganiami ochrony środowiska, w szczególności określonymi w decyzji o środowiskowych uwarunkowaniach, o której mowa w art. <a href="../rozdzial-6/#arti-71" class="prawo-ref-art">71 ust. 1</a> ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko, c)<sup class="fn-ref"><a href="#fn-57">[57]</a></sup> ustaleniami uchwały o ustaleniu lokalizacji inwestycji mieszkaniowej;</p>
+    <p class="prawo-litera" data-lit="c">c) (uchylona)<sup class="fn-ref"><a href="#fn-58">[58]</a></sup></p>
+    <p class="prawo-punkt" data-pkt="2">2) zgodność projektu zagospodarowania działki lub terenu z przepisami, w tym techniczno-budowlanymi;</p>
+    <p class="prawo-punkt" data-pkt="3">3) kompletność projektu zagospodarowania działki lub terenu oraz projektu architektoniczno-budowlanego, w tym dołączenie:</p>
+    <p class="prawo-litera" data-lit="a">a) (uchylona)</p>
+    <p class="prawo-litera" data-lit="b">b) (uchylona)</p>
+    <p class="prawo-litera" data-lit="c">c) kopii zaświadczenia, o którym mowa w art. <a href="../rozdzial-2/#arti-12" class="prawo-ref-art">12 ust. 7</a>, dotyczącego projektanta i projektanta sprawdzającego;</p>
+    <p class="prawo-litera" data-lit="d">d) (uchylona)</p>
+    <p class="prawo-punkt" data-pkt="3a">3a) dołączenie:</p>
+    <p class="prawo-litera" data-lit="a">a) wymaganych opinii, uzgodnień, pozwoleń i sprawdzeń, b)<sup class="fn-ref"><a href="#fn-59">[59]</a></sup> oświadczeń, o których mowa w art. 33 ust. 2 pkt 10 i 13;</p>
+    <p class="prawo-punkt" data-pkt="4">4) posiadanie przez projektanta i projektanta sprawdzającego odpowiednich uprawnień budowlanych na podstawie:</p>
+    <p class="prawo-litera" data-lit="a">a) kopii dokumentów, o których mowa w art. <a href="#arti-34" class="prawo-ref-art">34 ust. 3d pkt 1</a> – w przypadku uprawnień niewpisanych do centralnego rejestru osób posiadających uprawnienia budowlane,</p>
+    <p class="prawo-litera" data-lit="b">b) danych w centralnym rejestrze osób posiadających uprawnienia budowlane – w przypadku uprawnień wpisanych do tego rejestru;</p>
+    <p class="prawo-punkt" data-pkt="4a">4a) przynależność projektanta i projektanta sprawdzającego do właściwej izby samorządu zawodowego na podstawie:</p>
+    <p class="prawo-litera" data-lit="a">a) zaświadczenia, o którym mowa w art. <a href="../rozdzial-2/#arti-12" class="prawo-ref-art">12 ust. 7</a> – w przypadku osób niewpisanych do centralnego rejestru osób posiadających uprawnienia budowlane,</p>
+    <p class="prawo-litera" data-lit="b">b) danych w centralnym rejestrze osób posiadających uprawnienia budowlane – w przypadku osób wpisanych do tego rejestru.</p>
+    <p class="prawo-punkt" data-pkt="1">1) w przypadku niewykonania, w wyznaczonym terminie, postanowienia, o którym mowa w ust. 3;</p>
+    <p class="prawo-punkt" data-pkt="2">2) w przypadku wykonywania robót budowlanych przed uzyskaniem decyzji o pozwoleniu na budowę;</p>
+    <p class="prawo-punkt" data-pkt="3">3) jeżeli na terenie, którego dotyczy projekt zagospodarowania działki lub terenu, znajduje się obiekt budowlany, w stosunku do którego wydano ostateczną decyzję o nakazie rozbiórki.</p>
+    <p class="prawo-ustep" data-ust="6">6. W przypadku gdy organ administracji architektoniczno-budowlanej nie wyda decyzji w sprawie pozwolenia na budowę:</p>
+    <p class="prawo-punkt" data-pkt="1">1) w terminie 65 dni od dnia złożenia wniosku o wydanie takiej decyzji albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) w zakresie realizacji inwestycji kolejowej lub inwestycji w zakresie biogazowni rolniczej spełniającej warunki określone w art. <a href="../rozdzial-1/#arti-4" class="prawo-ref-art">4 ust. 1</a> ustawy z dnia 13 lipca 2023 r. o ułatwieniach w przygotowaniu i realizacji inwestycji w zakresie biogazowni rolniczych, a także ich funkcjonowaniu (Dz. U. z 2026 r. poz. 52), w terminie 45 dni od dnia złożenia wniosku o wydanie takiej decyzji,</p>
+    <p class="prawo-punkt" data-pkt="3">3) w terminie 30 dni od dnia złożenia wniosku o wydanie takiej decyzji w zakresie:</p>
+    <p class="prawo-litera" data-lit="a">a) realizacji inwestycji zlokalizowanych na terenach zamkniętych ustalonych decyzją Ministra Obrony Narodowej, służących bezpieczeństwu i obronności państwa,</p>
+    <p class="prawo-litera" data-lit="b">b) instalowania na budynku instalacji odnawialnego źródła energii wykorzystującej do wytwarzania energii energię promieniowania słonecznego o mocy zainstalowanej elektrycznej większej niż 150 kW oraz wchodzących w jej skład magazynów energii elektrycznej w rozumieniu art. <a href="../rozdzial-1/#arti-3" class="prawo-ref-art">3 pkt 10k</a> ustawy z dnia 10 kwietnia 1997 r. – Prawo energetyczne,</p>
+    <p class="prawo-litera" data-lit="c">c) nadbudowy, rozbudowy, przebudowy lub remontu: – instalacji odnawialnego źródła energii, – urządzeń i instalacji w rozumieniu art. <a href="../rozdzial-1/#arti-3" class="prawo-ref-art">3</a> odpowiednio pkt 9 i 10 ustawy z dnia 10 kwietnia 1997 r. – Prawo energetyczne, niezbędnych do przyłączenia do sieci instalacji odnawialnego źródła energii – organ wyższego stopnia wymierza temu organowi, w drodze postanowienia, na które przysługuje zażalenie, karę w wysokości 500 zł za każdy dzień zwłoki. Wpływy z kar stanowią dochód budżetu państwa.</p>
+    <p class="prawo-ustep" data-ust="6a">6a. Przepisu ust. 6 nie stosuje się do pozwolenia na budowę wydawanego dla przedsięwzięcia podlegającego ocenie oddziaływania przedsięwzięcia na środowisko albo ocenie oddziaływania przedsięwzięcia na obszar Natura 2000.</p>
+    <p class="prawo-ustep" data-ust="6b">6b. <sup class="fn-ref"><a href="#fn-60">[60]</a></sup> Przepisu ust. 1 pkt 1 lit. a nie stosuje się do tymczasowych obiektów budowlanych stanowiących urządzenia infrastruktury technicznej, służące do pomiaru wietrzności na terenach, dla których w planie miejscowym ustalono przeznaczenie umożliwiające realizację produkcji, górnictwa i wydobycia lub gospodarowania odpadami w rozumieniu przepisów wydanych na podstawie art. <a href="../rozdzial-2/#arti-16" class="prawo-ref-art">16 ust. 2</a> ustawy z dnia 27 marca 2003 r. o planowaniu i zagospodarowaniu przestrzennym.</p>
+    <p class="prawo-ustep" data-ust="7">7. Karę uiszcza się w terminie 14 dni od dnia doręczenia postanowienia, o którym mowa w ust.</p>
+    <p class="prawo-ustep" data-ust="6">6. W przypadku nieuiszczenia kary, o której mowa w ust. 6, podlega ona ściągnięciu w trybie przepisów o postępowaniu egzekucyjnym w administracji.</p>
+    <p class="prawo-ustep" data-ust="8">8. Do terminu, o którym mowa w ust. 6, nie wlicza się terminów przewidzianych w przepisach prawa do dokonania określonych czynności, okresów zawieszenia postępowania oraz okresów opóźnień spowodowanych z winy strony, albo z przyczyn niezależnych od organu.</p>
+    <p class="prawo-ustep" data-ust="9">9. Do decyzji o pozwoleniu na budowę, poprzedzonej decyzją o środowiskowych uwarunkowaniach, stosuje się przepisy art. <a href="../rozdzial-6/#arti-72" class="prawo-ref-art">72 ust. 6</a> i 6a ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko.</p>
+    <p id="arti-35a" class="prawo-paragraf prawo-artykul" data-art="35a"><a href="#arti-35a" class="ref-paragraf">Art. <a href="#arti-35a" class="prawo-ref-art">35a</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. W przypadku wniesienia skargi do sądu administracyjnego na decyzję o pozwoleniu na budowę wstrzymanie wykonania tej decyzji na wniosek skarżącego sąd może uzależnić od złożenia przez skarżącego kaucji na zabezpieczenie roszczeń inwestora z powodu wstrzymania wykonania decyzji.</p>
+    <p class="prawo-ustep" data-ust="2">2. W przypadku uznania skargi za słuszną w całości lub w części kaucja podlega zwrotowi.</p>
+    <p class="prawo-ustep" data-ust="3">3. W przypadku oddalenia skargi kaucję przeznacza się na zaspokojenie roszczeń inwestora.</p>
+    <p class="prawo-ustep" data-ust="4">4. W sprawach kaucji stosuje się odpowiednio przepisy Kodeksu postępowania cywilnego o zabezpieczeniu roszczeń.</p>
+    <p id="arti-36" class="prawo-paragraf prawo-artykul" data-art="36"><a href="#arti-36" class="ref-paragraf">Art. <a href="#arti-36" class="prawo-ref-art">36</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. W decyzji o pozwoleniu na budowę organ administracji architektoniczno-budowlanej, w razie potrzeby:</p>
+    <p class="prawo-punkt" data-pkt="1">1) określa szczególne warunki zabezpieczenia terenu budowy i prowadzenia robót budowlanych;</p>
+    <p class="prawo-punkt" data-pkt="2">2) określa czas użytkowania tymczasowych obiektów budowlanych;</p>
+    <p class="prawo-punkt" data-pkt="3">3) określa terminy rozbiórki:</p>
+    <p class="prawo-litera" data-lit="a">a) istniejących obiektów budowlanych nieprzewidzianych do dalszego użytkowania,</p>
+    <p class="prawo-litera" data-lit="b">b) tymczasowych obiektów budowlanych;</p>
+    <p class="prawo-punkt" data-pkt="4">4) określa szczegółowe wymagania dotyczące nadzoru na budowie;</p>
+    <p class="prawo-punkt" data-pkt="5">5) zamieszcza informację o obowiązkach i warunkach, wynikających z art. <a href="../rozdzial-5c/#arti-54" class="prawo-ref-art">54</a> lub art. <a href="../rozdzial-5c/#arti-55" class="prawo-ref-art">55</a>.</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="1c">1c. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza wniosku o zmianę pozwolenia na budowę, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="1d">1d. Formularz wniosku, o którym mowa w ust. 1b, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="2">2. Organ administracji architektoniczno-budowlanej uchyla decyzje o pozwoleniu na budowę, w przypadku wydania decyzji, o której mowa w art. <a href="../rozdzial-5b/#arti-51" class="prawo-ref-art">51 ust. 1 pkt 3</a>.</p>
+    <p class="prawo-ustep" data-ust="3">3. W postępowaniu w sprawie zmiany decyzji o pozwoleniu na budowę, przepisy art. 32–35 stosuje się odpowiednio do zakresu tej zmiany.</p>
+    <p class="prawo-ustep" data-ust="3a">3a. W przypadku ponownego zgłoszenia, o którym mowa w ust. 1a, przepisy art. <a href="#arti-30" class="prawo-ref-art">30</a> stosuje się odpowiednio do zakresu zmiany wynikającej z odstąpienia.</p>
+    <p class="prawo-ustep" data-ust="4">4. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="5">5. Istotne odstąpienie od zatwierdzonego projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego lub innych warunków pozwolenia na budowę stanowi odstąpienie w zakresie:</p>
+    <p class="prawo-punkt" data-pkt="1">1) projektu zagospodarowania działki lub terenu, w przypadku zwiększenia obszaru oddziaływania obiektu poza działkę, na której obiekt budowlany został zaprojektowany;</p>
+    <p class="prawo-punkt" data-pkt="2">2) charakterystycznych parametrów obiektu budowlanego dotyczących:</p>
+    <p class="prawo-litera" data-lit="a">a) powierzchni zabudowy w zakresie przekraczającym 5 %,</p>
+    <p class="prawo-litera" data-lit="b">b) wysokości, długości lub szerokości w zakresie przekraczającym 2 %,</p>
+    <p class="prawo-litera" data-lit="c">c) liczby kondygnacji;</p>
+    <p class="prawo-punkt" data-pkt="3">3) warunków niezbędnych do korzystania z obiektu budowlanego przez osoby niepełnosprawne, o których mowa w art. <a href="../rozdzial-1/#arti-1" class="prawo-ref-art">1</a> Konwencji o prawach osób niepełnosprawnych, sporządzonej w Nowym Jorku dnia 13 grudnia 2006 r., w tym osoby starsze;</p>
+    <p class="prawo-punkt" data-pkt="4">4) zmiany zamierzonego sposobu użytkowania obiektu budowlanego lub jego części;</p>
+    <p class="prawo-punkt" data-pkt="5">5) ustaleń miejscowego planu zagospodarowania przestrzennego, innych aktów prawa miejscowego lub decyzji o warunkach zabudowy i zagospodarowania terenu;</p>
+    <p class="prawo-punkt" data-pkt="6">6) wymagającym uzyskania lub zmiany decyzji, pozwoleń lub uzgodnień, które są wymagane do uzyskania decyzji o pozwoleniu na budowę lub do dokonania zgłoszenia: 61) wymagającym uzyskania lub zmiany decyzji, pozwoleń, uzgodnień lub zgłoszeń, które są wymagane do uzyskania decyzji o pozwoleniu na budowę lub do dokonania zgłoszenia: 62)</p>
+    <p class="prawo-litera" data-lit="a">a) budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1</a>–4, lub</p>
+    <p class="prawo-litera" data-lit="b">b) przebudowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 1 lit. a</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. d</a>;</p>
+    <p class="prawo-punkt" data-pkt="7">7) zmiany źródła ciepła do ogrzewania lub przygotowania ciepłej wody użytkowej, ze źródła zasilanego paliwem ciekłym, gazowym, odnawialnym źródłem energii lub z sieci ciepłowniczej, na źródło opalane paliwem stałym.</p>
+    <p class="prawo-ustep" data-ust="5a">5a. (uchylony)</p>
+    <p class="prawo-ustep" data-ust="5b">5b. Przepisów ust. 5:</p>
+    <p class="prawo-punkt" data-pkt="1">1) pkt 1 nie stosuje się do urządzeń budowlanych oraz obiektów małej architektury;</p>
+    <p class="prawo-punkt" data-pkt="2">2) pkt 6 nie stosuje się w zakresie odstąpienia od:</p>
+    <p class="prawo-litera" data-lit="a">a) projektowanych warunków ochrony przeciwpożarowej, jeżeli odstąpienie zostało uzgodnione pod względem ochrony przeciwpożarowej, b)<sup class="fn-ref"><a href="#fn-63">[63]</a></sup> wymagań zawartych w pozwoleniu właściwego konserwatora zabytków wydanego na podstawie przepisów o ochronie zabytków i opiece nad zabytkami, jeżeli odstąpienie zostało uzgodnione z właściwym wojewódzkim konserwatorem zabytków. b)<sup class="fn-ref"><a href="#fn-64">[64]</a></sup> wymagań zawartych w pozwoleniu właściwego konserwatora zabytków wydanym na podstawie przepisów o ochronie zabytków i opiece nad zabytkami albo od treści zgłoszenia dokonanego do wojewódzkiego konserwatora zabytków, wobec którego wojewódzki konserwator zabytków nie wniósł sprzeciwu, jeżeli odstąpienie zostało uzgodnione z właściwym wojewódzkim konserwatorem zabytków.</p>
+    <p class="prawo-litera" data-lit="c">c) (uchylona)</p>
+    <p class="prawo-ustep" data-ust="6">6. Projektant dokonuje kwalifikacji zamierzonego odstąpienia od projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego lub innych warunków decyzji o pozwoleniu na budowę, a w przypadku uznania, że jest ono nieistotne, dołącza do dokumentacji budowy odpowiednie informacje (rysunek i opis) dotyczące tego odstąpienia. Nieistotne odstąpienie od zatwierdzonego projektu zagospodarowania działki lub terenu lub projektu architektoniczno-budowlanego, lub innych warunków decyzji o pozwoleniu na budowę nie wymaga uzyskania decyzji o zmianie pozwolenia na budowę oraz ponownego zgłoszenia.</p>
+    <p id="arti-36b" class="prawo-paragraf prawo-artykul" data-art="36b"><a href="#arti-36b" class="ref-paragraf">Art. <a href="#arti-36b" class="prawo-ref-art">36b</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Wprowadzanie zmian w projekcie technicznym dotyczących rozwiązań, które podlegały uzgodnieniom, wymaga ponownego uzyskania tych uzgodnień.</p>
+    <p class="prawo-ustep" data-ust="2">2. Odstąpienie od projektu technicznego jest dopuszczalne po dokonaniu przez projektanta zmian w tym projekcie oraz sprawdzeniu tych zmian przez projektanta sprawdzającego, o ile to sprawdzenie jest wymagane.</p>
+    <p class="prawo-ustep" data-ust="3">3. Kierownik budowy okazuje aktualny projekt budowlany na każde żądanie organu nadzoru budowlanego.</p>
+    <p id="arti-37" class="prawo-paragraf prawo-artykul" data-art="37"><a href="#arti-37" class="ref-paragraf">Art. <a href="#arti-37" class="prawo-ref-art">37</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Decyzja o pozwoleniu na budowę wygasa, jeżeli budowa nie została rozpoczęta przed upływem 3 lat od dnia, w którym decyzja ta stała się ostateczna lub budowa została przerwana na czas dłuższy niż 3 lata.</p>
+    <p class="prawo-ustep" data-ust="2">2. W przypadku:</p>
+    <p class="prawo-punkt" data-pkt="1">1) określonym w ust. 1 albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) stwierdzenia nieważności albo uchylenia decyzji o pozwoleniu na budowę – rozpoczęcie albo wznowienie budowy może nastąpić po wydaniu decyzji o pozwoleniu na budowę, o której mowa w art. <a href="#arti-28" class="prawo-ref-art">28</a> ust.</p>
+    <p class="prawo-ustep" data-ust="1">1. Decyzję o pozwoleniu na budowę wydaje się również w przypadku zakończenia robót budowlanych.</p>
+    <p class="prawo-ustep" data-ust="3">3. W przypadku, o którym mowa w art. 36a ust. 2, wznowienie budowy może nastąpić po wydaniu decyzji o pozwoleniu na wznowienie robót budowlanych, o której mowa w art. <a href="../rozdzial-5b/#arti-51" class="prawo-ref-art">51 ust. 4</a>.</p>
+    <p id="arti-37a" class="prawo-paragraf prawo-artykul" data-art="37a"><a href="#arti-37a" class="ref-paragraf">Art. <a href="#arti-37a" class="prawo-ref-art">37a</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Inwestor może, przed upływem 180 dni od dnia rozpoczęcia budowy określonego w zgłoszeniu, złożyć wniosek o wydanie decyzji o pozwoleniu na budowę tymczasowego obiektu budowlanego, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 7</a>, lub przed upływem 2 lat, w przypadku, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 30a</a>. Przepisy art. 32–36 stosuje się.</p>
+    <p class="prawo-ustep" data-ust="1a">1a. Wniosek o wydanie pozwolenia na budowę tymczasowego obiektu budowlanego składa się w:</p>
+    <p class="prawo-punkt" data-pkt="1">1) postaci papierowej albo</p>
+    <p class="prawo-punkt" data-pkt="2">2) formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="1b">1b. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzór formularza wniosku o wydanie pozwolenia na budowę tymczasowego obiektu budowlanego, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy jego wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="1c">1c. Formularz wniosku, o którym mowa w ust. 1a, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="2">2. W przypadku złożenia wniosku, o którym mowa w ust. 1, inwestor może powstrzymać się od rozbiórki lub przeniesienia w inne miejsce tymczasowego obiektu budowlanego, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 7</a> oraz w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 30a</a>, do czasu zakończenia postępowania w przedmiocie pozwolenia na budowę.</p>
+    <p id="arti-37b" class="prawo-paragraf prawo-artykul" data-art="37b"><a href="#arti-37b" class="ref-paragraf">Art. <a href="#arti-37b" class="prawo-ref-art">37b</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Nie stwierdza się nieważności decyzji o pozwoleniu na budowę, jeżeli od dnia jej doręczenia lub ogłoszenia upłynęło 5 lat.</p>
+    <p class="prawo-ustep" data-ust="2">2. W przypadku, o którym mowa w ust. 1, przepis art. 158 § 2 Kodeksu postępowania administracyjnego stosuje się odpowiednio.</p>
+    <p id="arti-38" class="prawo-paragraf prawo-artykul" data-art="38"><a href="#arti-38" class="ref-paragraf">Art. <a href="#arti-38" class="prawo-ref-art">38</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Decyzję o pozwoleniu na budowę lub kopię zgłoszenia budowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 1 pkt 1</a>–4, lub kopię zgłoszenia przebudowy, o której mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 1 lit. a</a>, oraz instalowania, o którym mowa w art. <a href="#arti-29" class="prawo-ref-art">29 ust. 3 pkt 3 lit. d</a>, wraz z adnotacją o niewniesieniu sprzeciwu organ administracji architektoniczno-budowlanej przesyła niezwłocznie wójtowi, burmistrzowi, prezydentowi miasta albo organowi, który wydał decyzję o warunkach zabudowy i zagospodarowania terenu, decyzję o środowiskowych uwarunkowaniach, o której mowa w art. <a href="../rozdzial-6/#arti-71" class="prawo-ref-art">71 ust. 1</a> ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko, lub pozwolenie, o którym mowa w art. <a href="../rozdzial-3/#arti-23" class="prawo-ref-art">23</a>, art. <a href="../rozdzial-3/#arti-26" class="prawo-ref-art">26</a> i art. <a href="../rozdzial-3/#arti-27" class="prawo-ref-art">27</a> ustawy z dnia 21 marca 1991 r. o obszarach morskich Rzeczypospolitej Polskiej i administracji morskiej.</p>
+    <p class="prawo-ustep" data-ust="2">2. Organ administracji architektoniczno-budowlanej przechowuje zatwierdzone projekty budowlane, projekty budowlane załączone do zgłoszenia, w stosunku do którego organ nie wniósł sprzeciwu, a także inne dokumenty objęte pozwoleniem na budowę lub tym zgłoszeniem, co najmniej przez okres istnienia obiektu budowlanego.</p>
+    <p class="prawo-ustep" data-ust="3">3. Organ administracji architektoniczno-budowlanej w decyzji o pozwoleniu na budowę obiektu budowlanego na terenie zamkniętym niezbędnym na cele obronności lub bezpieczeństwa państwa może wyrazić zgodę, aby zatwierdzony projekt budowlany, a także inne dokumenty objęte pozwoleniem na budowę zawierające informacje niejawne przechowywane były przez użytkownika obiektu budowlanego.</p>
+    <p class="prawo-ustep" data-ust="4">4. Przepisy ustawy z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko wskazują przypadki, gdy informacje o wydanych decyzjach o pozwoleniu na budowę podaje się do publicznej wiadomości oraz gdy dane o tych decyzjach zamieszcza się w publicznie dostępnych wykazach.</p>
+    <p id="arti-39" class="prawo-paragraf prawo-artykul" data-art="39"><a href="#arti-39" class="ref-paragraf">Art. <a href="#arti-39" class="prawo-ref-art">39</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. <sup class="fn-ref"><a href="#fn-65">[65]</a></sup> Prowadzenie robót budowlanych przy obiekcie budowlanym wpisanym do rejestru zabytków lub na obszarze wpisanym do rejestru zabytków wymaga, przed wydaniem decyzji o pozwoleniu na budowę, uzyskania pozwolenia na prowadzenie tych robót, wydanego przez właściwego wojewódzkiego konserwatora zabytków.</p>
+    <p class="prawo-ustep" data-ust="1">1. <sup class="fn-ref"><a href="#fn-66">[66]</a></sup> Prowadzenie robót budowlanych przy obiekcie budowlanym wpisanym do rejestru zabytków lub na obszarze wpisanym do rejestru zabytków wymaga, przed wydaniem decyzji o pozwoleniu na budowę albo przed dokonaniem zgłoszenia właściwemu organowi administracji architektoniczno-budowlanej, uzyskania odpowiednio pozwolenia na prowadzenie tych robót wydanego przez właściwego wojewódzkiego konserwatora zabytków albo dokonania do wojewódzkiego konserwatora zabytków zgłoszenia prowadzenia robót, wobec którego wojewódzki konserwator zabytków nie wniósł sprzeciwu.</p>
+    <p class="prawo-ustep" data-ust="2">2. Decyzja o pozwoleniu na rozbiórkę obiektu budowlanego wpisanego do rejestru zabytków może być wydana po uzyskaniu decyzji Generalnego Konserwatora Zabytków działającego w imieniu ministra właściwego do spraw kultury i ochrony dziedzictwa narodowego o skreśleniu tego obiektu z rejestru zabytków.</p>
+    <p class="prawo-ustep" data-ust="3">3. W stosunku do obiektów budowlanych oraz obszarów niewpisanych do rejestru zabytków, a ujętych w gminnej ewidencji zabytków, pozwolenie na budowę lub rozbiórkę obiektu budowlanego wydaje organ administracji architektoniczno-budowlanej w uzgodnieniu z wojewódzkim konserwatorem zabytków.</p>
+    <p class="prawo-ustep" data-ust="4">4. Wojewódzki konserwator zabytków jest obowiązany zająć stanowisko w sprawie wniosku o pozwolenie na budowę lub rozbiórkę obiektów budowlanych, o których mowa w ust. 3, w terminie 30 dni od dnia jego doręczenia. Niezajęcie stanowiska w tym terminie uznaje się jako brak zastrzeżeń do przedstawionych we wniosku rozwiązań projektowych.</p>
+    <p id="arti-39a" class="prawo-paragraf prawo-artykul" data-art="39a"><a href="#arti-39a" class="ref-paragraf">Art. <a href="#arti-39a" class="prawo-ref-art">39a</a>.</a></p>
+    <p class="prawo-paragraf-tresc">Budowa obiektu budowlanego, tymczasowego obiektu budowlanego i urządzenia budowlanego na obszarze Pomnika Zagłady lub jego strefy ochronnej w rozumieniu ustawy z dnia 7 maja 1999 r. o ochronie terenów byłych hitlerowskich obozów zagłady (Dz. U. z 2015 r. poz. 2120) wymaga, przed wydaniem decyzji o pozwoleniu na budowę, uzyskania zgody właściwego wojewody.</p>
+    <p id="arti-40" class="prawo-paragraf prawo-artykul" data-art="40"><a href="#arti-40" class="ref-paragraf">Art. <a href="#arti-40" class="prawo-ref-art">40</a>.</a></p>
+    <p class="prawo-ustep" data-ust="1">1. Organ, który wydał decyzję o pozwoleniu na budowę, jest obowiązany, w drodze decyzji, przenieść to pozwolenie na wniosek nowego inwestora, jeżeli do wniosku inwestor dołączy:</p>
+    <p class="prawo-punkt" data-pkt="1">1) oświadczenie:</p>
+    <p class="prawo-litera" data-lit="a">a) o przejęciu warunków zawartych w decyzji o pozwoleniu na budowę,</p>
+    <p class="prawo-litera" data-lit="b">b) o którym mowa w art. <a href="#arti-32" class="prawo-ref-art">32 ust. 4 pkt 2</a>;</p>
+    <p class="prawo-punkt" data-pkt="2">2) zgodę dotychczasowego inwestora, na rzecz którego decyzja została wydana, lub kopię tej zgody.</p>
+    <p class="prawo-ustep" data-ust="1a">1a. Zgoda, o której mowa w ust. 1 pkt 2, nie jest wymagana, jeżeli własność nieruchomości lub uprawnienia wynikające z użytkowania wieczystego dotyczącego nieruchomości, objęte decyzją o pozwoleniu na budowę po wydaniu tego pozwolenia przeszły z dotychczasowego inwestora na nowego inwestora wnioskującego o przeniesienie pozwolenia na budowę.</p>
+    <p class="prawo-ustep" data-ust="2">2. Przepisy ust. 1 i 1a stosuje się odpowiednio do decyzji o pozwoleniu na wznowienie robót budowlanych, o której mowa w art. <a href="../rozdzial-5b/#arti-51" class="prawo-ref-art">51 ust. 4</a>.</p>
+    <p class="prawo-ustep" data-ust="2a">2a. W przypadku wydania pozwolenia na budowę dla obiektu liniowego, o którym mowa w art. <a href="#arti-32" class="prawo-ref-art">32 ust. 4 pkt 3</a>, przepisów ust. 1–2 nie stosuje się.</p>
+    <p class="prawo-ustep" data-ust="3">3. Stronami w postępowaniu o przeniesienie pozwolenia na budowę są wyłącznie dotychczasowy i nowy inwestor.</p>
+    <p class="prawo-ustep" data-ust="4">4. Prawa i obowiązki wynikające ze zgłoszenia, wobec którego organ nie wniósł sprzeciwu, mogą być przeniesione na rzecz innej osoby w drodze decyzji. Przepisy ust. 1, 1a i 3 stosuje się odpowiednio.</p>
+    <p class="prawo-ustep" data-ust="5">5. Wniosek o przeniesienie:</p>
+    <p class="prawo-punkt" data-pkt="1">1) decyzji o pozwoleniu na budowę,</p>
+    <p class="prawo-punkt" data-pkt="2">2) decyzji o pozwoleniu na wznowienie robót budowlanych, o której mowa w art. <a href="../rozdzial-5b/#arti-51" class="prawo-ref-art">51 ust. 4</a>,</p>
+    <p class="prawo-punkt" data-pkt="3">3) praw i obowiązków wynikających ze zgłoszenia, wobec którego organ nie wniósł sprzeciwu – składa się w postaci papierowej albo w formie dokumentu elektronicznego za pośrednictwem portalu e-Budownictwo.</p>
+    <p class="prawo-ustep" data-ust="6">6. Minister właściwy do spraw budownictwa, planowania i zagospodarowania przestrzennego oraz mieszkalnictwa określi, w drodze rozporządzenia, wzory formularzy wniosków, o których mowa w ust. 5 pkt 1–3, w tym w formie dokumentu elektronicznego w rozumieniu ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne mając na względzie konieczność zapewnienia przejrzystości danych zamieszczanych przy ich wypełnianiu.</p>
+    <p class="prawo-ustep" data-ust="7">7. Formularze wniosków, o których mowa w ust. 5, w formie dokumentu elektronicznego Główny Inspektor Nadzoru Budowlanego udostępnia na portalu e-Budownictwo.</p>
+    <p id="arti-40a" class="prawo-paragraf prawo-artykul" data-art="40a"><a href="#arti-40a" class="ref-paragraf">Art. <a href="#arti-40a" class="prawo-ref-art">40a</a>.</a></p>
+    <p class="prawo-paragraf-tresc"><sup class="fn-ref"><a href="#fn-67">[67]</a></sup> Ilekroć w przepisach niniejszego rozdziału jest mowa o decyzji o warunkach zabudowy i zagospodarowania terenu, rozumie się przez to także decyzję o ustaleniu lokalizacji linii kolejowej w rozumieniu ustawy z dnia 28 marca 2003 r. o transporcie kolejowym.</p>
+
+    <hr class="prawo-przypisy-hr">
+    <div class="prawo-przypisy">
+      <p class="prawo-przypisy-tytul">Przypisy</p>
+      <p class="prawo-przypis" id="fn-1"><sup>[1]</sup> (uchylony)</p>
+      <p class="prawo-przypis" id="fn-2"><sup>[2]</sup> (uchylony) 2a) wykonuje roboty budowlane, naruszając przepisy art. 28 ust. 1 lub art. 29 ust. 1, 3, 6 i 7,</p>
+      <p class="prawo-przypis" id="fn-3"><sup>[3]</sup> prowadzi, w systemie e-CRUB, będącym systemem teleinformatycznym w rozumieniu art. 3 pkt 3 ustawy z dnia 17 lutego 2005 r. o informatyzacji działalności podmiotów realizujących zadania publiczne, centralne rejestry: a) osób posiadających uprawnienia budowlane, b) (uchylona) c) ukaranych z tytułu odpowiedzialności zawodowej w budownictwie. 2. W rejestrach, o których mowa w ust. 1 pkt 3, zamieszcza się następujące dane:</p>
+      <p class="prawo-przypis" id="fn-4"><sup>[4]</sup> (uchylony) 2. Dane identyfikujące decyzję o ukaraniu z tytułu odpowiedzialności zawodowej w budownictwie oraz dane dotyczące osoby ukaranej podlegają wpisowi do centralnego rejestru ukaranych z tytułu odpowiedzialności zawodowej w budownictwie. 3. Dane, o których mowa w ust. 2, wraz z kopią decyzji o ukaraniu z tytułu odpowiedzialności zawodowej w budownic- twie, organy samorządu zawodowego przekazują Głównemu Inspektorowi Nadzoru Budowlanego, za pomocą systemu e-CRUB, w terminie 14 dni od dnia, w którym decyzja ta stała się ostateczna. 4. Dane, o których mowa w ust. 2, przekazuje się za pomocą formularzy, których wzory zostały określone w przepisach wydanych na podstawie art. 88a ust. 6. 5. W przypadku stwierdzenia nieprawidłowości w zakresie danych, o których mowa w ust. 2, przekazanych za pomocą systemu e-CRUB, Główny Inspektor Nadzoru Budowlanego występuje do organów, o których mowa w ust. 3, o weryfikację tych danych, wskazując stwierdzone nieprawidłowości, które wymagają wyjaśnienia. Art. 100. Nie można wszcząć postępowania z tytułu odpowiedzialności zawodowej w budownictwie po upływie 6 miesięcy od dnia powzięcia przez organy nadzoru budowlanego wiadomości o popełnieniu czynu, powodującego tę od- powiedzialność i niepóźniej niż po upływie 3 lat od dnia zakończenia robót budowlanych albo zawiadomienia o zakończeniu budowy lub wydania decyzji o pozwoleniu na użytkowanie obiektu budowlanego. Art. 101. 1. Organ, który orzekał w I instancji o odpowiedzialności zawodowej w budownictwie, na wniosek ukara- nego, orzeka o zatarciu kary, jeżeli ukarany:</p>
+      <p class="prawo-przypis" id="fn-5"><sup>[5]</sup> (uchylony)</p>
+      <p class="prawo-przypis" id="fn-6"><sup>[6]</sup> (uchylony) 4. Rada Ministrów może określić, w drodze rozporządzenia, także inne niż wymienione w ust. 3 obiekty i roboty budowlane, w sprawach których organem pierwszej instancji jest wojewoda. Art. 82a. Starosta nie może powierzyć gminom, w drodze porozumienia, sprawy z zakresu swojej właściwości jako organu administracji architektoniczno-budowlanej. Przepisu art. 5 ust. 2 ustawy z dnia 5 czerwca 1998 r. o samorządzie powiatowym (Dz. U. z 2025 r. poz. 1684 oraz z 2026 r. poz. 252) nie stosuje się. Art. 82b. 1. Organy administracji architektoniczno-budowlanej:</p>
+      <p class="prawo-przypis" id="fn-15"><sup>[15]</sup> Dodany przez art. 1 pkt 6 lit. a tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-16"><sup>[16]</sup> Dodany przez art. 1 pkt 6 lit. a tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-17"><sup>[17]</sup> Dodany przez art. 1 pkt 6 lit. a tiret trzecie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-19"><sup>[19]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. a tiret piąte ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-20"><sup>[20]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. a tiret szóste ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-21"><sup>[21]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. a tiret siódme ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-22"><sup>[22]</sup> Dodana przez art. 1 pkt 6 lit. a tiret ósme ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-23"><sup>[23]</sup> Dodany przez art. 1 pkt 6 lit. a tiret dziewiąte ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-24"><sup>[24]</sup> Dodana przez art. 1 pkt 6 lit. b tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-25"><sup>[25]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. b tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-26"><sup>[26]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. b tiret trzecie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-27"><sup>[27]</sup> Dodany przez art. 1 pkt 6 lit. b tiret czwarte ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-28"><sup>[28]</sup> W brzmieniu ustalonym przez art. 41 pkt 1 lit. a tiret pierwsze ustawy z dnia 25 lipca 2025 r. o szczególnych zasadach przygotowania i realizacji strategicznych inwestycji w zakresie potrzeb obronności państwa lub kluczowych inwestycji w zakresie potrzeb obronności państwa lub bezpieczeństwa publicznego oraz ustanawiania stref ochronnych terenów zamkniętych (Dz. U. poz. 1080), która weszła w życie z dniem 7 września 2025 r.</p>
+      <p class="prawo-przypis" id="fn-29"><sup>[29]</sup> W brzmieniu ustalonym przez art. 41 pkt 1 lit. a tiret drugie ustawy, o której mowa w odnośniku 28.</p>
+      <p class="prawo-przypis" id="fn-30"><sup>[30]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. b tiret piąte ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-31"><sup>[31]</sup> Dodany przez art. 1 pkt 6 lit. b tiret szóste ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-32"><sup>[32]</sup> Dodana przez art. 1 pkt 6 lit. c tiret pierwsze podwójne tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-33"><sup>[33]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. c tiret pierwsze podwójne tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-34"><sup>[34]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. c tiret drugie podwójne tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-35"><sup>[35]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. c tiret drugie podwójne tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-36"><sup>[36]</sup> Dodana przez art. 1 pkt 6 lit. c tiret drugie podwójne tiret trzecie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-37"><sup>[37]</sup> Dodana przez art. 1 pkt 6 lit. d tiret pierwsze podwójne tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-38"><sup>[38]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. d tiret pierwsze podwójne tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-39"><sup>[39]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. d tiret drugie podwójne tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-40"><sup>[40]</sup> W brzmieniu ustalonym przez art. 1 pkt 6 lit. d tiret drugie podwójne tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-41"><sup>[41]</sup> Dodana przez art. 1 pkt 6 lit. d tiret drugie podwójne tiret trzecie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-42"><sup>[42]</sup> W brzmieniu ustalonym przez art. 41 pkt 1 lit. b ustawy, o której mowa w odnośniku 28.</p>
+      <p class="prawo-przypis" id="fn-43"><sup>[43]</sup> Część wspólna w tym brzmieniu obowiązuje do wejścia w życie zmiany, o której mowa w odnośniku 44.</p>
+      <p class="prawo-przypis" id="fn-44"><sup>[44]</sup> Część wspólna ze zmianą wprowadzoną przez art. 2 pkt 1 ustawy z dnia 9 października 2025 r. o zmianie ustawy o ochronie zabytków i opiece nad zabytkami oraz niektórych innych ustaw (Dz. U. poz. 1673), która wejdzie w życie z dniem 3 czerwca 2026 r.</p>
+      <p class="prawo-przypis" id="fn-45"><sup>[45]</sup> Dodany przez art. 1 pkt 7 lit. a tiret pierwsze ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-46"><sup>[46]</sup> W brzmieniu ustalonym przez art. 1 pkt 7 lit. a tiret drugie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-47"><sup>[47]</sup> Dodany przez art. 1 pkt 7 lit. a tiret trzecie ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-48"><sup>[48]</sup> W brzmieniu ustalonym przez art. 1 pkt 7 lit. a tiret czwarte ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-49"><sup>[49]</sup> W brzmieniu ustalonym przez art. 1 pkt 7 lit. b ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-50"><sup>[50]</sup> Dodany przez art. 1 pkt 7 lit. c ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-51"><sup>[51]</sup> Zdanie pierwsze w brzmieniu ustalonym przez art. 1 pkt 7 lit. d ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-52"><sup>[52]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 8 ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-53"><sup>[53]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 9 ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-55"><sup>[55]</sup> Dodany przez art. 1 pkt 10 lit. b ustawy, o której mowa w odnośniku 2; weszła w życie z dniem 1 stycznia 2026 r.</p>
+      <p class="prawo-przypis" id="fn-56"><sup>[56]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 11 ustawy, o której mowa w odnośniku 2; wszedł w życie z dniem 1 stycznia 2026 r.</p>
+      <p class="prawo-przypis" id="fn-57"><sup>[57]</sup> W tym brzmieniu obowiązuje do wejścia w życie zmiany, o której mowa w odnośniku 58.</p>
+      <p class="prawo-przypis" id="fn-58"><sup>[58]</sup> Przez art. 12 pkt 1 ustawy z dnia 7 lipca 2023 r. o zmianie ustawy o planowaniu i zagospodarowaniu przestrzennym oraz niektórych innych ustaw (Dz. U. poz. 1688, z 2024 r. poz. 1824 oraz z 2025 r. poz. 527), która weszła w życie z dniem 24 września 2023 r.; wejdzie w życie z dniem 1 lipca 2026 r.</p>
+      <p class="prawo-przypis" id="fn-59"><sup>[59]</sup> W brzmieniu ustalonym przez art. 1 pkt 12 lit. a ustawy, o której mowa w odnośniku 2; weszła w życie z dniem 1 stycznia 2026 r.</p>
+      <p class="prawo-przypis" id="fn-60"><sup>[60]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 12 lit. b ustawy, o której mowa w odnośniku 2.</p>
+      <p class="prawo-przypis" id="fn-63"><sup>[63]</sup> W tym brzmieniu obowiązuje do wejścia w życie zmiany, o której mowa w odnośniku 64.</p>
+      <p class="prawo-przypis" id="fn-64"><sup>[64]</sup> W brzmieniu ustalonym przez art. 2 pkt 2 lit. b ustawy, o której mowa w odnośniku 44.</p>
+      <p class="prawo-przypis" id="fn-65"><sup>[65]</sup> W tym brzmieniu obowiązuje do wejścia w życie zmiany, o której mowa w odnośniku 66.</p>
+      <p class="prawo-przypis" id="fn-66"><sup>[66]</sup> W brzmieniu ustalonym przez art. 2 pkt 3 ustawy, o której mowa w odnośniku 44.</p>
+      <p class="prawo-przypis" id="fn-67"><sup>[67]</sup> Ze zmianą wprowadzoną przez art. 1 pkt 13 ustawy, o której mowa w odnośniku 2.</p>
+    </div>
+  </article>
+</div>
+
+<div class="prawo-nav-buttons">
+  <a href="../rozdzial-3/" class="prawo-nav-btn prawo-nav-prev">
+    <span class="nav-arrow">←</span>
+    <span class="nav-label">Poprzedni</span>
+    <span class="nav-title">Rozdział 3. Prawa i obowiązki uczestników procesu budowlanego</span>
+  </a>
+  <a href="../rozdzial-5/" class="prawo-nav-btn prawo-nav-next">
+    <span class="nav-label">Następny</span>
+    <span class="nav-title">Rozdział 5. Rozpoczęcie i prowadzenie robót budowlanych</span>
+    <span class="nav-arrow">→</span>
+  </a>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2025 Industry Architecture iABIM &bull; <a href='/polityka-prywatnosci/'>Polityka prywatności</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.sections", "navigation.top", "content.code.copy", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+      
+        <script src="../../../js/lightbox.js?v=5"></script>
+      
+        <script src="../../../js/wiedza-filter.js"></script>
+      
+        <script src="../../../js/slider.js"></script>
+      
+        <script src="../../../js/prawo-toc.js?v=2"></script>
+      
+        <script src="../../../js/mermaid-init.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
