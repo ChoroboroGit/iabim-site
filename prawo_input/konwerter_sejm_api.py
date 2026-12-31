@@ -12,11 +12,34 @@ import re
 import os
 import json
 import argparse
+import unicodedata
 from datetime import date
 from bs4 import BeautifulSoup, NavigableString
 from pathlib import Path
 from dataclasses import dataclass, field
 from typing import List, Optional, Dict
+
+
+def normalize_polish(text: str) -> str:
+    """Zamienia polskie znaki diakrytyczne na ASCII (ą→a, ż→z, itd.)."""
+    # Mapowanie polskich znaków
+    polish_map = {
+        'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n',
+        'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z',
+        'Ą': 'A', 'Ć': 'C', 'Ę': 'E', 'Ł': 'L', 'Ń': 'N',
+        'Ó': 'O', 'Ś': 'S', 'Ź': 'Z', 'Ż': 'Z',
+    }
+    for pl, ascii_char in polish_map.items():
+        text = text.replace(pl, ascii_char)
+    return text
+
+
+def tytul_do_slug_global(tytul: str) -> str:
+    """Konwertuje tytuł na slug URL-friendly (bez polskich znaków)."""
+    slug = normalize_polish(tytul.lower())
+    slug = re.sub(r'[^\w\s-]', '', slug)
+    slug = re.sub(r'\s+', '-', slug.strip())
+    return slug
 
 # PDF support
 try:
@@ -64,6 +87,8 @@ def ekstrakcja_krotki_tytul(tytul: str, typ: str = "") -> str:
         'odnawialnych źródłach energii': 'Odnawialne źródła energii',
         'efektywności energetycznej': 'Efektywność energetyczna',
         'wyrobach budowlanych': 'Wyroby budowlane',
+        'ochrony przeciwpożarowej budynków': 'Ochrona przeciwpożarowa budynków',
+        'ustalania geotechnicznych warunków posadawiania': 'Geotechniczne warunki posadawiania',
     }
 
     if not tytul:
@@ -203,7 +228,8 @@ class AktPrawny:
     zalaczniki: List[Dict]
     dzialy: List[Dzial] = None  # Główna struktura dla aktów z działami
     paragrafy_bezposrednie: List[str] = None  # Dla aktów bez rozdziałów (np. krótkie rozporządzenia)
-    przypisy: Dict[str, str] = None  # Przypisy dla aktów z bezpośrednimi paragrafami
+    tytul_pelny_html: str = None  # Pełny tytuł z HTML (w tym przypisy <sup>)
+    przypisy: Dict[str, str] = None  # Przypisy globalne (z całego dokumentu, w tym tytułu)
     meta_rozszerzone: Optional[MetadaneRozszerzone] = None
 
 
@@ -269,6 +295,175 @@ def pobierz_metadane_rozszerzone(metadane: dict) -> MetadaneRozszerzone:
     return meta
 
 
+# =============================================================================
+# FUNKCJE DO ROZDZIELANIA PUNKTÓW (przeniesione z konwerter_pb.py)
+# =============================================================================
+
+def rozpoznaj_typ_jednostki(text: str) -> tuple:
+    """Rozpoznaje typ jednostki redakcyjnej z tekstu.
+
+    Zwraca: (typ, numer, tekst) gdzie typ to:
+    - 'artykul', 'ustep', 'punkt', 'punkt_literkowy', 'litera', 'tiret', 'tekst'
+    """
+    text = text.strip()
+
+    # Artykuł: Art. 1., Art. 5a.
+    match = re.match(r'^Art\.\s+(\d+[a-z]?)\.\s*$', text)
+    if match:
+        return ('artykul', match.group(1), text)
+
+    # Artykuł z treścią: Art. 1. Treść...
+    match = re.match(r'^Art\.\s+(\d+[a-z]?)\.\s+(.+)', text)
+    if match:
+        return ('artykul', match.group(1), text)
+
+    # Ustęp: 2. Treść...
+    match = re.match(r'^(\d+)\.\s+(.+)', text)
+    if match:
+        return ('ustep', match.group(1), text)
+
+    # Punkt z literą: 2a) Treść..., 12b) Treść...
+    match = re.match(r'^(\d+[a-z])\)\s*(.+)', text)
+    if match:
+        return ('punkt_literkowy', match.group(1), text)
+
+    # Punkt: 1) Treść...
+    match = re.match(r'^(\d+)\)\s*(.+)', text)
+    if match:
+        return ('punkt', match.group(1), text)
+
+    # Litera: a) Treść...
+    match = re.match(r'^([a-z])\)\s*(.+)', text)
+    if match:
+        return ('litera', match.group(1), text)
+
+    # Tiret
+    if text.startswith('–') or text.startswith('-'):
+        return ('tiret', None, text)
+
+    return ('tekst', None, text)
+
+
+def rozdziel_polaczone_punkty(tekst: str) -> List[str]:
+    """Rozdziela połączone punkty w jednej linii na osobne elementy.
+
+    Obsługuje wzorce:
+    - "1) tekst; 2) tekst" -> ["1) tekst;", "2) tekst"]
+    - "1) tekst. 2) tekst" -> ["1) tekst.", "2) tekst"]
+    - "2a) tekst; 2b) tekst" -> ["2a) tekst;", "2b) tekst"]
+    """
+    # Wzorzec: ; X) lub . X) lub ; Xa) gdzie X to cyfra
+    if not re.search(r'[;.]\s*\d+[a-z]?\)\s+', tekst):
+        return [tekst]
+
+    # Rozdziel zachowując separator przy poprzednim elemencie
+    # (?<=[;.]) - lookbehind po ; lub .
+    # \s* - opcjonalne spacje
+    # (?=\d+[a-z]?\)\s+) - lookahead przed punktem
+    parts = re.split(r'(?<=[;.])\s*(?=\d+[a-z]?\)\s+)', tekst)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def przetworz_przypisy_w_tekscie(tekst: str, przypisy_dict: Dict[str, str]) -> str:
+    """Przetwarza wzorce przypisów w tekście na linki HTML.
+
+    Obsługuje wzorce z konwerter_pb.py:
+    - Wzorzec A: X)) -> X) z przypisem (podwójne zamknięcie)
+    - Wzorzec B: )X) -> ) z przypisem X (np. "2b)2)" -> "2b)[2]")
+    - Wzorzec C: X.Y) -> X. z przypisem Y (np. "8.10) Treść")
+    - Wzorzec F: słowoX) -> słowo (usuń X) jeśli już dodany)
+    """
+    if not przypisy_dict:
+        return tekst
+
+    used_footnotes = set()
+
+    # Wzorzec B: )X) -> ) z przypisem X (np. "2b)2)" -> "2b)[2]")
+    def replace_manual_fn(m):
+        prefix = m.group(1)  # ")"
+        fn_num = m.group(2)  # numer przypisu
+        if fn_num in przypisy_dict and fn_num not in used_footnotes:
+            used_footnotes.add(fn_num)
+            return f'{prefix}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+        return prefix  # Usuń X) jeśli przypis nieznany lub już użyty
+
+    tekst = re.sub(r'(\))(\d+)\)', replace_manual_fn, tekst)
+
+    # Wzorzec C: X.Y) na początku tekstu -> X. z przypisem Y
+    def replace_ustep_fn(m):
+        ustep_num = m.group(1)
+        fn_num = m.group(2)
+        rest = m.group(3)
+        if fn_num in przypisy_dict and fn_num not in used_footnotes:
+            used_footnotes.add(fn_num)
+            return f'{ustep_num}. {rest}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+        return f'{ustep_num}. {rest}'
+
+    tekst = re.sub(r'^(\d+)\.(\d+)\)\s*(.*)$', replace_ustep_fn, tekst)
+
+    # Wzorzec D: X. )Y) -> X. [Y]
+    def replace_ustep_paren_fn(m):
+        ustep_num = m.group(1)
+        fn_num = m.group(2)
+        rest = m.group(3)
+        if fn_num in przypisy_dict and fn_num not in used_footnotes:
+            used_footnotes.add(fn_num)
+            return f'{ustep_num}. {rest}<sup class="fn-ref"><a href="#fn-{fn_num}">[{fn_num}]</a></sup>'
+        return f'{ustep_num}. {rest}'
+
+    tekst = re.sub(r'^(\d+)\.\s*\)(\d+)\)\s*(.*)$', replace_ustep_paren_fn, tekst)
+
+    # Wzorzec E: X. ) -> X. (usuń zbędne ) po ustępie)
+    tekst = re.sub(r'^(\d+)\.\s*\)\s+', r'\1. ', tekst)
+
+    # Usuń podwójne )) przy punktach - np. "3))" -> "3)"
+    tekst = re.sub(r'(\d+)\)\)', r'\1)', tekst)
+
+    return tekst
+
+
+def rozdziel_i_przetworz_punkty(tekst: str, przypisy_dict: Dict[str, str] = None) -> List[Dict]:
+    """Główna funkcja - rozdziela tekst na jednostki i przetwarza przypisy.
+
+    Zwraca listę słowników: [{'typ': 'punkt', 'numer': '1', 'tekst': '...', 'html': '...'}]
+    """
+    wynik = []
+
+    # Najpierw podziel połączone punkty
+    czesci = rozdziel_polaczone_punkty(tekst)
+
+    for czesc in czesci:
+        # Przetwórz przypisy
+        if przypisy_dict:
+            czesc = przetworz_przypisy_w_tekscie(czesc, przypisy_dict)
+
+        # Rozpoznaj typ
+        typ, numer, tekst_full = rozpoznaj_typ_jednostki(czesc)
+
+        # Generuj HTML
+        if typ == 'artykul':
+            html = f'<p id="art-{numer}" class="prawo-artykul" data-art="{numer}"><a href="#art-{numer}" class="ref-artykul">Art. {numer}.</a></p>'
+        elif typ == 'ustep':
+            html = f'<p class="prawo-ustep" data-ust="{numer}">{tekst_full}</p>'
+        elif typ in ('punkt', 'punkt_literkowy'):
+            html = f'<p class="prawo-punkt" data-pkt="{numer}">{tekst_full}</p>'
+        elif typ == 'litera':
+            html = f'<p class="prawo-litera" data-lit="{numer}">{tekst_full}</p>'
+        elif typ == 'tiret':
+            html = f'<p class="prawo-tiret">{tekst_full}</p>'
+        else:
+            html = f'<p class="prawo-tekst">{tekst_full}</p>'
+
+        wynik.append({
+            'typ': typ,
+            'numer': numer,
+            'tekst': tekst_full,
+            'html': html
+        })
+
+    return wynik
+
+
 def parsuj_pdf(pdf_path: Path) -> tuple:
     """Parsuje PDF i zwraca tekst oraz słownik przypisów."""
     if not PDF_SUPPORT:
@@ -282,7 +477,8 @@ def parsuj_pdf(pdf_path: Path) -> tuple:
         'W brzmieniu', 'w brzmieniu', 'Dodany przez', 'dodany przez',
         'Ze zmianą', 'ze zmianą', 'Uchylony', 'uchylony',
         'ustawy z dnia', 'ustawy, o której mowa', 'odnośniku',
-        'dyrektywy', 'Niniejsza ustawa', 'rozporządzenia'
+        'dyrektywy', 'Niniejsza ustawa', 'rozporządzenia',
+        'Zmiany tekstu jednolitego', 'zmiany tekstu jednolitego'
     ]
 
     with pdfplumber.open(pdf_path) as pdf:
@@ -349,9 +545,34 @@ def parsuj_numer_artykulu(raw_numer: str) -> tuple:
     - "1519)" -> ("15", "1", "9")  # Art. 15¹ z przypisem 9
     - "3510" -> ("35", "10", None)  # Art. 35¹⁰
     - "100" -> ("100", None, None)  # prawdziwy Art. 100
+    - "5¹" -> ("5", "1", None)  # Art. 5¹ (z Unicode superscript)
 
     Zwraca: (numer_bazowy, indeks_gorny, numer_przypisu)
     """
+    # Mapowanie Unicode superscripts na zwykłe cyfry
+    indeksy_do_cyfr = {'¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5',
+                       '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0'}
+
+    # Usuń kropkę na końcu (przed sprawdzeniem Unicode)
+    raw_numer = raw_numer.rstrip('.')
+
+    # Obsługa HTML (np. "5<sup class='fn-ref'><a href='#fn-1'>[1]</a></sup>")
+    # Wyciągnij numer bazowy i numer przypisu z HTML
+    match_html = re.match(r'^(\d+[a-z]*)(<sup.*?\[(\d+)\].*?</sup>)$', raw_numer)
+    if match_html:
+        base = match_html.group(1)
+        przypis_nr = match_html.group(3)  # numer z [X]
+        # Zwracamy numer przypisu - formatuj_artykul_html go użyje
+        return (base, None, przypis_nr)
+
+    # Sprawdź czy numer zawiera Unicode superscripts (np. "5¹", "5²")
+    match_unicode = re.match(r'^(\d+[a-z]*)([¹²³⁴⁵⁶⁷⁸⁹⁰]+)$', raw_numer)
+    if match_unicode:
+        base = match_unicode.group(1)
+        indeks_unicode = match_unicode.group(2)
+        indeks = ''.join(indeksy_do_cyfr.get(c, c) for c in indeks_unicode)
+        return (base, indeks, None)
+
     # Usuń końcowy nawias z przypisem np. "9)" -> wyciągnij "9"
     przypis = None
     match_przypis = re.search(r'(\d+)\)\s*$', raw_numer)
@@ -437,6 +658,58 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
     # "stosuje się. Oddział 3 2 38)" → "stosuje się.\nOddział 3 2 38)"
     tekst = re.sub(r'(\.\s*)Oddział\s+(\d)', r'\1\nOddział \2', tekst)
 
+    # ==========================================================================
+    # ROZDZIELANIE POŁĄCZONYCH JEDNOSTEK NA OSOBNE LINIE
+    # ==========================================================================
+    # Wzorzec: po ; lub : lub . wstawiamy newline przed numerem punktu
+    # "tekst: 1) tekst" → "tekst:\n1) tekst" (Art. 3 - definicje)
+    # "tekst; 2) tekst" → "tekst;\n2) tekst"
+    # "tekst; 2a) tekst" → "tekst;\n2a) tekst"
+    tekst = re.sub(r':\s*(\d+[a-z]?\))', r':\n\1', tekst)  # po dwukropku
+    tekst = re.sub(r';\s*(\d+[a-z]?\))', r';\n\1', tekst)  # po średniku
+
+    # Rozdzielanie ustępów sklejonych z poprzednim tekstem
+    # "...ust. 2. 7.10) W przypadku" → "...ust. 2.\n7.10) W przypadku"
+    # "...ust. 2. 7.<sup>..." → "...ust. 2.\n7.<sup>..."
+    # Wzorzec: ". X." gdzie X to numer ustępu (1-9 lub z literą)
+    # Po numerze może być: przypis (10) lub <sup>), lub tekst zaczynający się wielką literą
+    # (?<!Art) - nie rozdzielaj "Art. 1." (artykułów!)
+    tekst = re.sub(r'(?<!Art)(\.\s+)(\d+[a-z]?\.)(\s*(?:\d+\)|<sup)|\s+[A-ZĄĆĘŁŃÓŚŹŻ])', r'\1\n\2\3', tekst)
+
+    # Rozdzielanie numeru ustępu od przypisu (gdy sklejone bez spacji)
+    # "7.10) W przypadku" → "7. 10) W przypadku" (spacja przed przypisem)
+    # Dzięki temu wzorzec ustępu ^(\d+[a-z]*)\.\s+(.*) dopasuje
+    tekst = re.sub(r'^(\d+[a-z]?\.)(\d+\))', r'\1 \2', tekst, flags=re.MULTILINE)
+
+    # Wzorzec: liczba z literą po średniku na nową linię
+    # "2b)2) budynku" → "2b) <sup>[2]</sup> budynku" - rozdzielamy punkt od przypisu
+    # Wykryj pattern X)Y) gdzie X to punkt a Y to przypis
+    def rozdziel_punkt_przypis(m):
+        punkt = m.group(1)  # np. "2b"
+        przypis = m.group(2)  # np. "2"
+        tekst_po = m.group(3)  # reszta tekstu
+        # Tworzymy pełny HTML dla przypisu
+        ref_html = f'<sup class="fn-ref"><a href="#fn-{przypis}">[{przypis}]</a></sup>'
+        return f'\n{punkt}) {ref_html} {tekst_po}'
+
+    # Wzorzec: na początku linii lub po spacji/; mamy X)Y) gdzie X to numer punktu, Y to przypis
+    tekst = re.sub(r'(?:^|[;\s])(\d+[a-z]?)\)(\d+)\)\s*([^\n])', rozdziel_punkt_przypis, tekst, flags=re.MULTILINE)
+
+    # Podziel punkty które są po średniku bez spacji
+    # "jednorodzinnym; 2b) budynku" → "jednorodzinnym;\n2b) budynku"
+    # (?<!poz) - nie rozdzielaj "poz. 188)" bo to odniesienie do Dz.U.
+    # Nie rozdzielaj jeśli numer jest znanym przypisem (np. "ust. 2.10)" gdzie 10 to przypis)
+    def rozdziel_jesli_nie_przypis(m):
+        znak = m.group(1)  # ; lub .
+        numer_z_nawiasem = m.group(2)  # np. "10) "
+        numer = re.match(r'(\d+)', numer_z_nawiasem).group(1)
+        # Jeśli to znany przypis, nie rozdzielaj
+        if przypisy_globalne and numer in przypisy_globalne:
+            return m.group(0)  # bez zmian
+        return f'{znak}\n{numer_z_nawiasem}'
+
+    tekst = re.sub(r'(?<!poz)([;.])\s*(\d+[a-z]?\)\s+)', rozdziel_jesli_nie_przypis, tekst)
+
     def zamien_rozdzial(match):
         base = match.group(1)
         indeks = match.group(2)
@@ -479,6 +752,17 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
     indeksy_do_cyfr = {'¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5',
                        '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁰': '0'}
 
+    # Konwersja [X] w artykułach na linki do przypisów
+    # PDF zawiera Art. 5[1]. (uchylony) gdzie [1] to przypis
+    def zamien_art_przypis(match):
+        numer = match.group(1)
+        przypis = match.group(2)
+        ref_html = f'<sup class="fn-ref"><a href="#fn-{przypis}">[{przypis}]</a></sup>'
+        return f'Art. {numer}{ref_html}'
+
+    # Art. 5[1] → Art. 5<sup>[1]</sup>
+    tekst = re.sub(r'Art\.\s*(\d+[a-z]*)\[(\d+)\]', zamien_art_przypis, tekst)
+
     # Wzorce do rozpoznawania struktury (z Unicode superscripts)
     wzorzec_rozdzial = re.compile(r'^Rozdział\s+(\d+[¹²³⁴⁵⁶⁷⁸⁹⁰a-z]*)\s*$', re.MULTILINE)
     # Tytuł może zaczynać się od litery lub nawiasu (uchylony)
@@ -486,17 +770,24 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
     # Wzorzec oddziału z opcjonalnym linkiem do przypisu
     wzorzec_oddzial = re.compile(r'^Oddział\s+(\d+[¹²³⁴⁵⁶⁷⁸⁹⁰a-z]*)(\s*<sup>.*?</sup>)?\s*$', re.MULTILINE)
     wzorzec_tytul_oddzialu = re.compile(r'^(\([^)]+\)|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż\s,\-\.]+)$')
-    # Rozszerzony wzorzec artykułu - łapie też zakresy (9-13), litery (8a, 37ea), indeksy i przypisy
-    wzorzec_artykul = re.compile(r'^Art\.\s*(\d+[a-z]*(?:[–-]\d+[a-z]*)?(?:\d+)?\.?\d*\)?)\s*(.*)', re.MULTILINE)
-    wzorzec_ustep = re.compile(r'^(\d+[a-z]?)\.\s+(.*)')
-    wzorzec_punkt = re.compile(r'^(\d+[a-z]?)\)\s+(.*)')
+    # Rozszerzony wzorzec artykułu - łapie też zakresy (9-13), litery (8a, 37ea), indeksy i przypisy HTML
+    # Obsługuje: Art. 5, Art. 5a, Art. 5<sup>...</sup>, Art. 9-13, Art. 37ea
+    wzorzec_artykul = re.compile(r'^Art\.\s*(\d+[a-z]*(?:<sup[^>]*>.*?</sup>)?(?:[–-]\d+[a-z]*)?\.?)\s*(.*)', re.MULTILINE)
+    wzorzec_ustep = re.compile(r'^(\d+[a-z]*)\.\s+(.*)')  # [a-z]* - może być wiele liter (4ea, 4eb)
+    wzorzec_punkt = re.compile(r'^(\d+[a-z]*)\)\s+(.*)')  # [a-z]* - może być wiele liter (2ea, 3ab)
     wzorzec_litera = re.compile(r'^([a-z])\)\s+(.*)')
     wzorzec_naglowek_du = re.compile(r'^Dziennik Ustaw\s+[–-]\s+\d+\s+[–-]\s+Poz\.\s+\d+', re.MULTILINE)
 
     # Usuń nagłówki stron (Dziennik Ustaw – X – Poz. Y)
     tekst = wzorzec_naglowek_du.sub('', tekst)
 
+    # Usuwanie treści przypisów (na dole stron PDF) - WYŁĄCZONE
+    # Te linie zawierają informacje o zmianach (np. "14) Zmiany tekstu jednolitego...")
+    # Mogą być przydatne dla użytkownika, więc nie usuwamy ich automatycznie
+
     # Konwertuj znaczniki przypisów N) na format HTML (tylko dla znanych przypisów)
+    # UWAGA: Musi być PO rozdzieleniu punktów na osobne linie, aby nie zamienić punktów na przypisy
+    # Po rozdzieleniu, punkty są na początku linii i nie pasują do wzorca (wymaga znaku przed numerem)
     if przypisy_globalne:
         def zamien_przypis(match):
             przed = match.group(1)  # znak przed przypisem (., spacja, litera)
@@ -505,9 +796,12 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
                 return f'{przed}<sup class="fn-ref"><a href="#fn-{numer}">[{numer}]</a></sup>'
             return match.group(0)  # Nie zmieniaj jeśli to nie jest znany przypis
 
-        # Wzorzec: znak (nie cyfra) + numer + ) - ale nie na początku linii
-        # Łapie: ".26)", " 20)", ")26)" ale nie "126)" ani "1)" na początku
-        tekst = re.sub(r'([.\s\)a-zA-Ząćęłńóśźż])(\d{1,3})\)', zamien_przypis, tekst)
+        # Wzorzec: znak (nie cyfra, nie newline) + numer + )
+        # Łapie: ".26)", " 20)", ")26)" ale nie "126)" ani "\n1)" na początku linii
+        # Po rozdzieleniu punktów, numery punktów są na początku linii i nie pasują
+        # Używamy [ \t] zamiast \s aby nie łapać newline
+        # (?<!poz\.) - nie łap "poz. 43)" bo to odniesienie do Dz.U., nie przypis
+        tekst = re.sub(r'(?<!poz\.)([.)\t a-zA-Ząćęłńóśźż])(\d{1,3})\)', zamien_przypis, tekst)
 
     linie = tekst.split('\n')
     i = 0
@@ -621,26 +915,59 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
             current_paragrafy.append(html_art)
 
             if tresc:
-                current_paragrafy.append(f'<p class="prawo-paragraf-tresc">{tresc}</p>')
+                # Sprawdź czy treść zawiera połączone punkty - jeśli tak, rozdziel
+                if re.search(r'[;.]\s*\d+[a-z]?\)\s+', tresc) or re.search(r'^\d+[a-z]?\)\s+', tresc):
+                    jednostki = rozdziel_i_przetworz_punkty(tresc, przypisy_globalne)
+                    for j in jednostki:
+                        current_paragrafy.append(j['html'])
+                else:
+                    current_paragrafy.append(f'<p class="prawo-paragraf-tresc">{tresc}</p>')
 
             i += 1
             continue
 
-        # Ustęp
+        # Ustęp - sprawdź czy zawiera połączone punkty
         match_ust = wzorzec_ustep.match(linia)
         if match_ust and current_rozdzial and current_paragrafy:
             numer = match_ust.group(1)
             tresc = match_ust.group(2).strip()
-            current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}. {tresc}</p>')
+            # Sprawdź czy treść ustępu zawiera połączone punkty
+            if re.search(r'[;.]\s*\d+[a-z]?\)\s+', tresc):
+                # Dodaj nagłówek ustępu, potem rozdziel resztę
+                # Znajdź tekst przed pierwszym punktem
+                split_match = re.match(r'^(.*?)\s*(\d+[a-z]?\).*)$', tresc)
+                if split_match:
+                    intro = split_match.group(1).strip()
+                    punkty_text = split_match.group(2)
+                    if intro:
+                        current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}. {intro}</p>')
+                    else:
+                        current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}.</p>')
+                    # Rozdziel połączone punkty
+                    jednostki = rozdziel_i_przetworz_punkty(punkty_text, przypisy_globalne)
+                    for j in jednostki:
+                        current_paragrafy.append(j['html'])
+                else:
+                    current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}. {tresc}</p>')
+            else:
+                current_paragrafy.append(f'<p class="prawo-ustep" data-ust="{numer}">{numer}. {tresc}</p>')
             i += 1
             continue
 
-        # Punkt
+        # Punkt - sprawdź czy zawiera więcej połączonych punktów
         match_pkt = wzorzec_punkt.match(linia)
         if match_pkt and current_rozdzial and current_paragrafy:
             numer = match_pkt.group(1)
             tresc = match_pkt.group(2).strip()
-            current_paragrafy.append(f'<p class="prawo-punkt" data-pkt="{numer}">{numer}) {tresc}</p>')
+            # Sprawdź czy są kolejne punkty w tej samej linii
+            if re.search(r'[;.]\s*\d+[a-z]?\)\s+', tresc):
+                # Pełny tekst do rozdzielenia (z obecnym punktem)
+                pelny_tekst = f'{numer}) {tresc}'
+                jednostki = rozdziel_i_przetworz_punkty(pelny_tekst, przypisy_globalne)
+                for j in jednostki:
+                    current_paragrafy.append(j['html'])
+            else:
+                current_paragrafy.append(f'<p class="prawo-punkt" data-pkt="{numer}">{numer}) {tresc}</p>')
             i += 1
             continue
 
@@ -657,11 +984,17 @@ def parsuj_strukture_z_tekstu(tekst: str, przypisy_globalne: Dict[str, str] = No
         if linia and current_rozdzial and current_paragrafy:
             # Dołącz do ostatniego paragrafu jeśli to kontynuacja
             if not any([match_rozdzial, match_oddzial, match_art, match_ust, match_pkt, match_lit]):
-                # To jest kontynuacja poprzedniej linii
-                ostatni = current_paragrafy[-1]
-                if '</p>' in ostatni:
-                    # Dołącz tekst przed zamknięciem tagu
-                    current_paragrafy[-1] = ostatni.replace('</p>', f' {linia}</p>')
+                # Sprawdź czy linia zawiera punkty - jeśli tak, rozdziel zamiast łączyć
+                if re.search(r'^\d+[a-z]?\)\s+', linia):
+                    jednostki = rozdziel_i_przetworz_punkty(linia, przypisy_globalne)
+                    for j in jednostki:
+                        current_paragrafy.append(j['html'])
+                else:
+                    # To jest kontynuacja poprzedniej linii
+                    ostatni = current_paragrafy[-1]
+                    if '</p>' in ostatni:
+                        # Dołącz tekst przed zamknięciem tagu
+                        current_paragrafy[-1] = ostatni.replace('</p>', f' {linia}</p>')
 
         i += 1
 
@@ -886,7 +1219,7 @@ def parsuj_paragraf(unit_div, typ_jednostki: str = "para") -> str:
     return '\n'.join(filter(None, linie))
 
 
-def parsuj_rozdzial(chapter_div, numer_rozdzialu: str, pelne_id: str = None) -> Rozdzial:
+def parsuj_rozdzial(chapter_div, numer_rozdzialu: str, pelne_id: str = None, przypisy_globalne: Dict[str, str] = None) -> Rozdzial:
     """Parsuje div rozdziału."""
     # Tytuł rozdziału - szukaj w h3 wewnątrz chapter
     h3 = chapter_div.find('h3')
@@ -919,8 +1252,12 @@ def parsuj_rozdzial(chapter_div, numer_rozdzialu: str, pelne_id: str = None) -> 
     else:
         slug = f"rozdzial-{numer_rozdzialu}".lower()
 
-    # Zbierz przypisy z całego rozdziału
-    przypisy = wyciagnij_przypisy(chapter_div)
+    # Zbierz przypisy z całego rozdziału + globalne (z tytułu dokumentu)
+    przypisy = {}
+    if przypisy_globalne:
+        przypisy.update(przypisy_globalne)
+    przypisy_lokalne = wyciagnij_przypisy(chapter_div)
+    przypisy.update(przypisy_lokalne)  # Lokalne nadpisują globalne jeśli są duplikaty
 
     # Paragrafy/Artykuły i oddziały
     paragrafy = []
@@ -990,7 +1327,7 @@ def parsuj_rozdzial(chapter_div, numer_rozdzialu: str, pelne_id: str = None) -> 
     return Rozdzial(numer=numer, tytul=tytul, slug=slug, paragrafy=paragrafy, oddzialy=oddzialy if oddzialy else None, przypisy=przypisy)
 
 
-def parsuj_dzial(bran_div, numer_dzialu: str) -> Dzial:
+def parsuj_dzial(bran_div, numer_dzialu: str, przypisy_globalne: Dict[str, str] = None) -> Dzial:
     """Parsuje div działu (unit_bran)."""
     # Tytuł działu - szukaj w h3
     h3 = bran_div.find('h3', recursive=False) or bran_div.find('h3')
@@ -1026,7 +1363,7 @@ def parsuj_dzial(bran_div, numer_dzialu: str) -> Dzial:
             chpt_id = chpt.get('id', '')
             match_chpt = chpt_pattern.search(chpt_id)
             chpt_numer = match_chpt.group(1) if match_chpt else str(len(rozdzialy) + 1)
-            rozdzial = parsuj_rozdzial(chpt, chpt_numer, chpt_id)
+            rozdzial = parsuj_rozdzial(chpt, chpt_numer, chpt_id, przypisy_globalne)
             rozdzialy.append(rozdzial)
     else:
         # Dział ma bezpośrednie paragrafy (bez rozdziałów)
@@ -1099,6 +1436,11 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
     """Parsuje cały akt prawny."""
     soup = BeautifulSoup(html, 'html.parser')
 
+    # GLOBALNE PRZYPISY - wyciągnij ze WSZYSTKICH sekcji dokumentu (w tym tytułu)
+    przypisy_globalne = wyciagnij_przypisy(soup)
+    if przypisy_globalne:
+        print(f"  Przypisy globalne: {list(przypisy_globalne.keys())}")
+
     rozdzialy = []
     zalaczniki = []
 
@@ -1121,6 +1463,28 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
     if main_content is None:
         main_content = soup
 
+    # Wyciągnij pełny tytuł z HTML (w tym przypisy <sup>)
+    tytul_pelny_html = None
+    h2_tytul = main_content.find('h2', class_='part')
+    if h2_tytul:
+        # Konwertuj przypisy na format HTML z linkami
+        for gloss in h2_tytul.find_all('a', class_='gloss-link'):
+            sup = gloss.find('sup')
+            if sup:
+                numer = re.search(r'(\d+)', sup.get_text())
+                if numer:
+                    nr = numer.group(1)
+                    # Zamień na prosty link do przypisu
+                    new_sup = soup.new_tag('sup', attrs={'class': 'fn-ref'})
+                    new_a = soup.new_tag('a', href=f'#fn-{nr}')
+                    new_a.string = f'[{nr}]'
+                    new_sup.append(new_a)
+                    gloss.replace_with(new_sup)
+        tytul_pelny_html = str(h2_tytul.decode_contents()).strip()
+        # Wyczyść nadmiarowe spacje i nbsp
+        tytul_pelny_html = re.sub(r'\s+', ' ', tytul_pelny_html)
+        tytul_pelny_html = tytul_pelny_html.replace('&nbsp;', ' ').strip()
+
     # Sprawdź czy są działy (unit_bran) - wielopoziomowa struktura
     dzialy = []
     bran_divs = main_content.find_all('div', class_=re.compile(r'unit_bran'), recursive=False)
@@ -1135,7 +1499,7 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
             bran_id = bran.get('id', '')
             match_bran = bran_pattern.search(bran_id)
             numer_dzialu = match_bran.group(1) if match_bran else str(len(dzialy) + 1)
-            dzial = parsuj_dzial(bran, numer_dzialu)
+            dzial = parsuj_dzial(bran, numer_dzialu, przypisy_globalne)
             dzialy.append(dzial)
 
     # Parsuj rozdziały bezpośrednio (jeśli brak działów)
@@ -1146,7 +1510,7 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
             chpt_id = chpt.get('id', '')
             match = chpt_pattern.search(chpt_id)
             numer = match.group(1) if match else str(len(rozdzialy) + 1)
-            rozdzial = parsuj_rozdzial(chpt, numer, chpt_id)
+            rozdzial = parsuj_rozdzial(chpt, numer, chpt_id, przypisy_globalne)
             rozdzialy.append(rozdzial)
 
     # Jeśli brak działów i rozdziałów - szukaj bezpośrednich paragrafów/artykułów
@@ -1313,7 +1677,8 @@ def parsuj_akt(html: str, metadane: dict) -> AktPrawny:
         zalaczniki=zalaczniki,
         dzialy=dzialy if dzialy else None,
         paragrafy_bezposrednie=paragrafy_bezposrednie if paragrafy_bezposrednie else None,
-        przypisy=przypisy_bezposrednie if przypisy_bezposrednie else None
+        tytul_pelny_html=tytul_pelny_html,
+        przypisy=przypisy_globalne if przypisy_globalne else None
     )
 
 
@@ -1379,6 +1744,109 @@ def linkuj_artykuly(tekst: str, mapa_artykulow: Dict[str, tuple], aktualny_slug:
             else:
                 # Link do innego rozdziału
                 return f'{prefix}<a href="../{slug}/#{pelne_id}" class="prawo-ref-art">{pelne_odwolanie}</a>'
+        return match.group(0)  # Nie zmieniaj jeśli nie znaleziono
+
+    return wzorzec.sub(zamien, tekst)
+
+
+def zbuduj_mape_paragrafow(akt) -> Dict[str, tuple]:
+    """Buduje mapę numer_paragrafu -> (slug_rozdzialu, pełne_id).
+
+    Skanuje wszystkie rozdziały i wyciąga numery paragrafów.
+    Obsługuje formaty: § 1, § 19, § 23a
+    """
+    mapa = {}
+
+    # Wzorzec wyciągający ID paragrafu z HTML
+    # Format: data-par="para_1" lub id="para-para_1"
+    wzorzec_par = re.compile(r'data-par="para_(\d+[a-z]*)"')
+
+    def skanuj_paragrafy(paragrafy_html: List[str], slug: str):
+        for paragraf in paragrafy_html:
+            for match in wzorzec_par.finditer(paragraf):
+                numer = match.group(1)  # "1", "19", "23a"
+                pelne_id = f"para-para_{numer}"
+                if numer not in mapa:
+                    mapa[numer] = (slug, pelne_id)
+
+    # Skanuj rozdziały bezpośrednie
+    if akt.rozdzialy:
+        for rozdzial in akt.rozdzialy:
+            skanuj_paragrafy(rozdzial.paragrafy, rozdzial.slug)
+
+    # Skanuj działy z rozdziałami
+    if akt.dzialy:
+        for dzial in akt.dzialy:
+            if dzial.rozdzialy:
+                for rozdzial in dzial.rozdzialy:
+                    skanuj_paragrafy(rozdzial.paragrafy, f"{dzial.slug}/{rozdzial.slug}")
+            elif dzial.paragrafy:
+                skanuj_paragrafy(dzial.paragrafy, dzial.slug)
+
+    return mapa
+
+
+def linkuj_paragrafy(tekst: str, mapa_paragrafow: Dict[str, tuple], aktualny_slug: str) -> str:
+    """Zamienia odwołania do paragrafów na linki wewnętrzne.
+
+    Obsługuje odwołania typu:
+    - § 19, § 23, § 24 i § 25 ust. 1
+    - § 27 ust. 1 i 2, § 28 ust. 1
+
+    BEZPIECZNE LINKOWANIE (podejście C):
+    - NIE linkuje gdy tekst zawiera odwołania do zewnętrznych aktów
+    - Frazy wykluczające: "przepisach techniczno-budowlanych", "rozporządzenia Ministra",
+      "należy rozumieć przez to określenia zawarte w §" itp.
+    """
+    # Frazy wskazujące na odwołanie do ZEWNĘTRZNEGO aktu - nie linkuj w takich paragrafach
+    frazy_zewnetrzne = [
+        'przepisach techniczno-budowlanych',
+        'przepisów techniczno-budowlanych',
+        'rozporządzenia Ministra',
+        'rozporządzeniu Ministra',
+        'należy rozumieć przez to określenia zawarte w §',
+        'należy przez to rozumieć określenia zawarte w §',
+        'należy rozumieć przez to określenie zawarte w §',
+        'należy przez to rozumieć określenie zawarte w §',
+        'w rozumieniu przepisów',
+        'o których mowa w przepisach',
+    ]
+
+    # Sprawdź czy tekst zawiera frazy zewnętrzne - jeśli tak, nie linkuj wcale
+    tekst_lower = tekst.lower()
+    for fraza in frazy_zewnetrzne:
+        if fraza.lower() in tekst_lower:
+            return tekst  # Nie linkuj - to odwołanie do zewnętrznego aktu
+
+    # Wzorzec: "§" + numer + opcjonalne ust./pkt/lit.
+    # Negative lookbehind: nie matchuj jeśli poprzedza "ref-paragraf">"
+    wzorzec = re.compile(
+        r'(?<!ref-paragraf">)(§\s*)(\d+[a-z]*)'
+        r'((?:\s+ust\.?\s*\d+[a-z]?)?)'
+        r'((?:\s+pkt\s*\d+[a-z]?)?)'
+        r'((?:\s+lit\.?\s*[a-z])?)',
+        re.IGNORECASE
+    )
+
+    def zamien(match):
+        prefix = match.group(1)  # "§ " lub "§"
+        numer = match.group(2)   # "19", "23a"
+        ust = match.group(3) or ""
+        pkt = match.group(4) or ""
+        lit = match.group(5) or ""
+
+        # Pełne odwołanie do wyświetlenia
+        pelne_odwolanie = f"{numer}{ust}{pkt}{lit}"
+
+        # Sprawdź czy mamy ten paragraf w mapie
+        if numer in mapa_paragrafow:
+            slug, pelne_id = mapa_paragrafow[numer]
+            # Jeśli to ten sam rozdział - link do kotwicy
+            if slug == aktualny_slug:
+                return f'{prefix}<a href="#{pelne_id}" class="prawo-ref-par">{pelne_odwolanie}</a>'
+            else:
+                # Link do innego rozdziału
+                return f'{prefix}<a href="../{slug}/#{pelne_id}" class="prawo-ref-par">{pelne_odwolanie}</a>'
         return match.group(0)  # Nie zmieniaj jeśli nie znaleziono
 
     return wzorzec.sub(zamien, tekst)
@@ -1852,7 +2320,15 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
         '  </div>',
         '',
         '  <article class="prawo-tresc">',
-        f'    <h1 class="prawo-dzial-header">{krotki_tytul.capitalize()}</h1>',
+    ])
+
+    # Tytuł z HTML (w tym przypisy) lub fallback na krótki tytuł
+    if akt.tytul_pelny_html:
+        linie.append(f'    <h1 class="prawo-dzial-header">{akt.tytul_pelny_html}</h1>')
+    else:
+        linie.append(f'    <h1 class="prawo-dzial-header">{krotki_tytul.capitalize()}</h1>')
+
+    linie.extend([
         f'    <p class="prawo-meta">',
         f'    {akt.typ} z dnia {akt.data_ogloszenia}<br>',
         f'    <strong>{dziennik}</strong><br>',
@@ -1960,6 +2436,23 @@ def generuj_index(akt: AktPrawny, nazwa_katalogu: str) -> str:
     linie.append('      <p class="prawo-disclaimer-note">Komentarz architektoniczny stanowi opracowanie informacyjne i nie jest indywidualną opinią prawną ani ekspertyzą dotyczącą konkretnej inwestycji.</p>')
 
     linie.append('    </div>')
+
+    # Przypisy globalne (z całego dokumentu, w tym tytułu) - wyświetl na index
+    # Dla aktów z rozdziałami pokazujemy tylko przypis z tytułu (numer 1)
+    # Dla aktów bezpośrednich - wszystkie (już obsłużone wyżej)
+    if akt.przypisy and not akt.paragrafy_bezposrednie:
+        # Sprawdź czy tytuł zawiera odniesienie do przypisu
+        if akt.tytul_pelny_html and 'fn-' in akt.tytul_pelny_html:
+            linie.append('')
+            linie.append('    <hr class="prawo-przypisy-hr">')
+            linie.append('    <div class="prawo-przypisy">')
+            linie.append('      <p class="prawo-przypisy-tytul">Przypisy</p>')
+            for numer in sorted(akt.przypisy.keys(), key=lambda x: int(x) if x.isdigit() else 0):
+                # Pokaż tylko przypisy do których jest odwołanie w tytule
+                if f'fn-{numer}' in akt.tytul_pelny_html:
+                    linie.append(f'      <p class="prawo-przypis" id="fn-{numer}"><sup>[{numer}]</sup> {akt.przypisy[numer]}</p>')
+            linie.append('    </div>')
+
     linie.append('  </article>')
     linie.append('</div>')
 
@@ -1970,36 +2463,45 @@ def zapisz_akt(akt: AktPrawny, katalog_wyjsciowy: Path):
     """Zapisuje akt do struktury katalogów."""
     katalog_wyjsciowy.mkdir(parents=True, exist_ok=True)
 
-    # Zbuduj mapę artykułów dla linkowania wewnętrznego
+    # Zbuduj mapy dla linkowania wewnętrznego
     mapa_artykulow = zbuduj_mape_artykulow(akt)
+    mapa_paragrafow = zbuduj_mape_paragrafow(akt)
     if mapa_artykulow:
         print(f"  Mapa artykułów: {len(mapa_artykulow)} artykułów")
+    if mapa_paragrafow:
+        print(f"  Mapa paragrafów: {len(mapa_paragrafow)} paragrafów")
+
+    def linkuj_wszystko(tekst: str, slug: str) -> str:
+        """Linkuje artykuły i paragrafy w tekście."""
+        tekst = linkuj_artykuly(tekst, mapa_artykulow, slug)
+        tekst = linkuj_paragrafy(tekst, mapa_paragrafow, slug)
+        return tekst
 
     # Przetwórz paragrafy przez linkowanie wewnętrzne
     if akt.dzialy:
         for dzial in akt.dzialy:
             if dzial.paragrafy:
                 dzial.paragrafy = [
-                    linkuj_artykuly(p, mapa_artykulow, dzial.slug)
+                    linkuj_wszystko(p, dzial.slug)
                     for p in dzial.paragrafy
                 ]
             if dzial.rozdzialy:
                 for rozdzial in dzial.rozdzialy:
                     rozdzial.paragrafy = [
-                        linkuj_artykuly(p, mapa_artykulow, f"{dzial.slug}/{rozdzial.slug}")
+                        linkuj_wszystko(p, f"{dzial.slug}/{rozdzial.slug}")
                         for p in rozdzial.paragrafy
                     ]
     elif akt.rozdzialy:
         for rozdzial in akt.rozdzialy:
             rozdzial.paragrafy = [
-                linkuj_artykuly(p, mapa_artykulow, rozdzial.slug)
+                linkuj_wszystko(p, rozdzial.slug)
                 for p in rozdzial.paragrafy
             ]
 
     # Przetwórz paragrafy bezpośrednie przez linkowanie (bez zmiany ścieżek, bo wszystko na jednej stronie)
     if akt.paragrafy_bezposrednie:
         akt.paragrafy_bezposrednie = [
-            linkuj_artykuly(p, mapa_artykulow, "")  # Pusty slug = ta sama strona
+            linkuj_wszystko(p, "")  # Pusty slug = ta sama strona
             for p in akt.paragrafy_bezposrednie
         ]
 
@@ -2131,6 +2633,8 @@ def generuj_kafelki_index(base_dir: Path):
         'prawo_autorskie': 'DU/2025/24',
         'o_planowaniu_zagospodarowaniu_przestrzennym': 'DU/2024/1130',
         'bezpieczenstwo_higiena_pracy': 'DU/2003/1650',
+        'ustalania-geotechnicznych-warunkow': 'DU/2012/463',
+        'ochrona_przeciwpożarowa_budynków': 'DU/2023/822',
     }
 
     kafelki = []
@@ -2371,9 +2875,41 @@ def main():
 
     print(f"Znaleziono {len(akt.rozdzialy)} rozdziałów, {len(akt.zalaczniki)} załączników")
 
-    katalog = Path(args.base_dir) / args.output
+    # Normalizuj nazwę katalogu (usuń polskie znaki)
+    output_normalized = normalize_polish(args.output)
+    if output_normalized != args.output:
+        print(f"[INFO] Znormalizowano nazwe: {args.output} -> {output_normalized}")
+
+    katalog = Path(args.base_dir) / output_normalized
     print(f"Zapisywanie do: {katalog}")
     zapisz_akt(akt, katalog)
+
+    # Generuj kafelek HTML do dodania do index.md
+    krotki_tytul = ekstrakcja_krotki_tytul(akt.tytul)
+    eli_parts = akt.eli.split('/')
+    dziennik = f"Dz.U. {eli_parts[1]} poz. {eli_parts[2]}" if len(eli_parts) == 3 else akt.eli
+
+    # Policz jednostki
+    if akt.dzialy:
+        zakres = f"{len(akt.dzialy)} Działów"
+    elif akt.rozdzialy:
+        zakres = f"{len(akt.rozdzialy)} Rozdziałów"
+    elif akt.paragrafy_bezposrednie:
+        # Wyciągnij numery paragrafów
+        numery = []
+        for p in akt.paragrafy_bezposrednie:
+            m = re.search(r'§\s*(\d+)', p)
+            if m:
+                numery.append(int(m.group(1)))
+        if numery:
+            zakres = f"§ {min(numery)}–{max(numery)}"
+        else:
+            zakres = f"{len(akt.paragrafy_bezposrednie)} Paragrafów"
+    else:
+        zakres = ""
+
+    if akt.zalaczniki:
+        zakres += f" · {len(akt.zalaczniki)} Załączników"
 
     print(f"\n[OK] Konwersja zakonczona!")
     print(f"  Rozdziały: {len(akt.rozdzialy)}")
@@ -2384,6 +2920,41 @@ def main():
         print(f"  Akt pierwotny: {meta_rozszerzone.akt_pierwotny.get('eli', '')}")
     if meta_rozszerzone.nowelizacje_po_tj:
         print(f"  [!] Uwaga: {len(meta_rozszerzone.nowelizacje_po_tj)} nowelizacji po tym tekście jednolitym")
+
+    # Automatycznie dodaj/zaktualizuj kafelek w index.md
+    kafelek_html = f'''<a href="{output_normalized}/" class="prawo-kafelek">
+  <div class="kafelek-typ">{akt.typ}</div>
+  <h3>{krotki_tytul}</h3>
+  <div class="kafelek-meta">
+    <span class="kafelek-dziennik">{dziennik}</span>
+    <span class="kafelek-data">{akt.data_ogloszenia}</span>
+  </div>
+  <div class="kafelek-zakres">{zakres}</div>
+</a>'''
+
+    index_path = Path(args.base_dir) / 'index.md'
+    if index_path.exists():
+        index_content = index_path.read_text(encoding='utf-8')
+
+        # Sprawdz czy kafelek juz istnieje
+        href_pattern = f'href="{output_normalized}/"'
+        if href_pattern in index_content:
+            # Zaktualizuj istniejacy kafelek
+            pattern = rf'<a href="{output_normalized}/" class="prawo-kafelek">.*?</a>'
+            index_content = re.sub(pattern, kafelek_html, index_content, flags=re.DOTALL)
+            print(f"\n[OK] Zaktualizowano kafelek w index.md")
+        else:
+            # Dodaj nowy kafelek przed </div> prawo-kafelki
+            index_content = index_content.replace(
+                '</div>\n\n<div class="prawo-zastrzezenia">',
+                f'\n{kafelek_html}\n</div>\n\n<div class="prawo-zastrzezenia">'
+            )
+            print(f"\n[OK] Dodano kafelek do index.md")
+
+        index_path.write_text(index_content, encoding='utf-8')
+    else:
+        print(f"\n[KAFELEK] Skopiuj do docs/prawo/index.md:")
+        print(kafelek_html)
 
 
 if __name__ == '__main__':
